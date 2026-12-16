@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>年度游戏报告 (2021–2026)</title>
 <style>
 :root {
+  color-scheme: dark;
+  accent-color: #a78bfa;
+  scrollbar-color: rgba(190, 169, 255, 0.35) #120d24;
   --bg: #120d24;
   --bg-soft: #1b1335;
   --card: rgba(45, 33, 82, 0.58);
@@ -45,13 +49,17 @@ body {
 }
 .title-block h1 {
   margin: 0;
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: clamp(1.375rem, 1rem + 1.5vw, 1.875rem);
+  line-height: 1.15;
   letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 .title-block p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 .nav-links {
   display: flex;
@@ -68,36 +76,54 @@ body {
   border: 1px solid var(--card-border);
 }
 .nav-links a:hover { background: rgba(167, 139, 250, 0.24); }
+.nav-links a:focus-visible, .year-tab:focus-visible, .filter-row input:focus-visible, .table-wrap:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
 .year-tabs {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
   margin-bottom: 20px;
   padding: 8px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--card-border);
 }
+.year-tabs::-webkit-scrollbar { display: none; }
 .year-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 10px;
   cursor: pointer;
-  transition: all .15s ease;
+  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
 .year-tab:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.07);
 }
-.year-tab.is-active {
+.year-tab.is-active, .year-tab[aria-selected="true"] {
   color: #160e2e;
   background: linear-gradient(135deg, #f5c542, #fb923c);
   box-shadow: 0 4px 14px rgba(245, 197, 66, 0.28);
+}
+.year-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 2px;
+  border-block-end: 2px solid #160e2e;
+  border-radius: 999px;
 }
 .kpi-grid {
   display: grid;
@@ -247,12 +273,18 @@ body {
   border: 1px solid rgba(167, 139, 250, 0.28);
 }
 .table-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(65vh, 640px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  container-type: inline-size;
 }
 table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
 }
 th, td {
   padding: 9px 10px;
@@ -260,9 +292,44 @@ th, td {
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   white-space: nowrap;
 }
-th {
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #231a42;
   color: var(--muted);
   font-weight: 600;
+  text-wrap: balance;
+}
+@container (width < 560px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tbody tr {
+    margin: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    white-space: normal;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  td:last-child { border-bottom: 0; }
+  td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    flex: 0 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year-tab { transition: none !important; }
 }
 td.num, th.num {
   text-align: right;
@@ -316,10 +383,10 @@ td.num, th.num {
   </header>
 
   <div class="year-tabs" role="tablist" aria-label="选择年份或跨年对比">
-    <button type="button" class="year-tab" data-year="overview">跨年对比总览</button><button type="button" class="year-tab is-active" data-year="2026">2026 年</button><button type="button" class="year-tab" data-year="2025">2025 年</button><button type="button" class="year-tab" data-year="2024">2024 年</button><button type="button" class="year-tab" data-year="2023">2023 年</button><button type="button" class="year-tab" data-year="2022">2022 年</button><button type="button" class="year-tab" data-year="2021">2021 年</button>
+    <button type="button" role="tab" id="tab-overview" class="year-tab" data-year="overview" aria-selected="false" aria-controls="report-root" tabindex="-1">跨年对比总览</button><button type="button" role="tab" id="tab-2026" class="year-tab is-active" data-year="2026" aria-selected="true" aria-controls="report-root" tabindex="0">2026 年</button><button type="button" role="tab" id="tab-2025" class="year-tab" data-year="2025" aria-selected="false" aria-controls="report-root" tabindex="-1">2025 年</button><button type="button" role="tab" id="tab-2024" class="year-tab" data-year="2024" aria-selected="false" aria-controls="report-root" tabindex="-1">2024 年</button><button type="button" role="tab" id="tab-2023" class="year-tab" data-year="2023" aria-selected="false" aria-controls="report-root" tabindex="-1">2023 年</button><button type="button" role="tab" id="tab-2022" class="year-tab" data-year="2022" aria-selected="false" aria-controls="report-root" tabindex="-1">2022 年</button><button type="button" role="tab" id="tab-2021" class="year-tab" data-year="2021" aria-selected="false" aria-controls="report-root" tabindex="-1">2021 年</button>
   </div>
 
-  <div id="report-root">
+  <div id="report-root" role="tabpanel" tabindex="0" aria-labelledby="tab-2026">
     <section class="card">
       <h2 class="section-title">2026 年游戏快照 <small>58 款游玩 · 47 款通关 · 1,159.8h</small></h2>
       <ul class="nojs-list"><li><span>Persona 5 Royal</span><b>119h</b></li><li><span>Red Dead Redemption 2</span><b>103.9h</b></li><li><span>Hollow Knight: Silksong</span><b>72h</b></li><li><span>EA SPORTS FC™ 26</span><b>69.5h</b></li><li><span>Outer Wilds</span><b>50.6h</b></li></ul>
@@ -516,11 +583,11 @@ td.num, th.num {
         .filter(g => !q || g.name.toLowerCase().includes(q) || g.platforms.join(" ").toLowerCase().includes(q))
         .map(g => `
           <tr>
-            <td>${esc(g.name)}</td>
-            <td class="num">${fmtH(g.year_hours)}</td>
-            <td>${g.platforms.map(p => `<span class="badge">${esc(p)}</span>`).join(" ") || "—"}</td>
-            <td>${g.rating === "神作" ? '<span class="badge badge-gold">神作</span>' : esc(g.rating)}</td>
-            <td>${g.completed_in_year ? `<span class="badge badge-cyan">已通关 ${esc(g.finished_date)}</span>` : esc(g.status.join(", ") || "—")}</td>
+            <td data-label="游戏名">${esc(g.name)}</td>
+            <td data-label="当年时长" class="num">${fmtH(g.year_hours)}</td>
+            <td data-label="平台">${g.platforms.map(p => `<span class="badge">${esc(p)}</span>`).join(" ") || "—"}</td>
+            <td data-label="评价">${g.rating === "神作" ? '<span class="badge badge-gold">神作</span>' : esc(g.rating)}</td>
+            <td data-label="状态 / 通关日">${g.completed_in_year ? `<span class="badge badge-cyan">已通关 ${esc(g.finished_date)}</span>` : esc(g.status.join(", ") || "—")}</td>
           </tr>
         `).join("") || '<tr><td colspan="5" style="color:var(--muted);text-align:center">无匹配记录</td></tr>';
     };
@@ -592,7 +659,7 @@ td.num, th.num {
         <div class="filter-row">
           <input type="search" id="game-filter" placeholder="搜索游戏名或平台..." aria-label="搜索当年游戏">
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="${y.year} 年全部游玩清单">
           <table>
             <thead><tr><th>游戏名</th><th class="num">当年时长</th><th>平台</th><th>评价</th><th>状态 / 通关日</th></tr></thead>
             <tbody id="year-games-tbody">${tableRows("")}</tbody>
@@ -610,16 +677,41 @@ td.num, th.num {
     }
   }
 
-  function selectTab(tabKey) {
+  function selectTab(tabKey, shouldFocus = false) {
     currentTab = tabKey;
-    tabs.forEach(t => t.classList.toggle("is-active", t.dataset.year === tabKey));
+    let activeBtn = null;
+    tabs.forEach(t => {
+      const isAct = t.dataset.year === tabKey;
+      t.classList.toggle("is-active", isAct);
+      t.setAttribute("aria-selected", String(isAct));
+      t.tabIndex = isAct ? 0 : -1;
+      if (isAct) activeBtn = t;
+    });
+    if (activeBtn) {
+      root.setAttribute("aria-labelledby", activeBtn.id);
+      activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (shouldFocus) activeBtn.focus();
+    }
     history.replaceState(null, "", `#year=${tabKey}`);
     if (tabKey === "overview") renderOverview();
     else renderYear(tabKey);
   }
 
-  tabs.forEach(btn => btn.addEventListener("click", () => selectTab(btn.dataset.year)));
-  selectTab(currentTab);
+  tabs.forEach((btn, index) => {
+    btn.addEventListener("click", () => selectTab(btn.dataset.year, false));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        selectTab(tabs[next].dataset.year, true);
+      }
+    });
+  });
+  selectTab(currentTab, false);
 })();
 </script>
 </body>
