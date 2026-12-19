@@ -10,7 +10,8 @@
 :root{color-scheme:dark;accent-color:#66c0f4;scrollbar-color:#3a4f6e #0b101c;--bg:#0b101c;--panel:#131a29;--panel2:#1a2336;--fg:#e8eef7;--muted:#93a3bd;--accent:#66c0f4;--gold:#e8c476;--chip:#22314c;--chip-active:#1b6fb8;--danger:#e07a5f;--ok:#7dcc82;--line:#26314a;}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;background:radial-gradient(1100px 480px at 85% -10%,rgba(102,192,244,.14),transparent 60%),radial-gradient(900px 420px at -10% 0%,rgba(232,196,118,.07),transparent 55%),var(--bg);background-attachment:fixed;}
-header{padding:18px 24px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(11,16,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+header{padding:18px 24px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(11,16,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(0);transition:transform .25s ease,visibility 0s linear 0s;}
+body.header-hidden header{transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform .25s ease,visibility 0s linear .25s;}
 .eyebrow{font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;}
 header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.02em;}
 .stats{color:var(--muted);font-size:12.5px;margin-top:5px;}
@@ -18,7 +19,8 @@ header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.02em;}
 .search input{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(19,26,41,.9);color:var(--fg);font-size:13.5px;}
 .search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;}
 main{display:flex;min-height:calc(100vh - 84px);}
-aside{width:244px;flex:0 0 244px;padding:16px;background:rgba(19,26,41,.72);border-right:1px solid var(--line);overflow-y:auto;max-height:calc(100vh - 84px);position:sticky;top:84px;transition:width .2s ease, flex-basis .2s ease, padding .2s ease;}
+aside{width:244px;flex:0 0 244px;padding:16px;background:rgba(19,26,41,.72);border-right:1px solid var(--line);overflow-y:auto;max-height:calc(100vh - 84px);position:sticky;top:84px;transition:width .2s ease, flex-basis .2s ease, padding .2s ease, top .25s ease, max-height .25s ease;}
+@media (min-width:769px){body.header-hidden aside{top:0;max-height:100vh;}}
 aside.collapsed{width:38px;flex:0 0 38px;padding:12px 6px;overflow:hidden;}
 aside.collapsed .filter-body{display:none;}
 aside .aside-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;user-select:none;}
@@ -90,7 +92,7 @@ dialog#detail .chips-toggle{background:transparent;border:0;padding:0;color:var(
 dialog#detail .chip{background:var(--chip);padding:2px 9px;border-radius:999px;font-size:11px;}
 dialog#detail img{width:100%;border-radius:10px;margin:8px 0;}
 dialog#detail a.store{display:inline-block;margin-top:8px;background:var(--accent);color:#0b111c;padding:9px 14px;border-radius:999px;font-weight:600;text-decoration:none;}
-@media (prefers-reduced-motion:reduce){aside,.card,.card .cover{transition:none !important;}}
+@media (prefers-reduced-motion:reduce){header,body.header-hidden header,aside,.card,.card .cover{transition:none !important;}}
 @container (width < 600px){
   table.tbl,table.tbl thead,table.tbl tbody,table.tbl tr,table.tbl th,table.tbl td{display:block;}
   table.tbl thead{display:none;}
@@ -196,6 +198,33 @@ window.LIBRARY = [{"appid":"59aaa2432a784431b0bfdbb54f3554ee","platform":"epic",
 window.PLAYED_KNOWN = true;
 (function(){
   const L = window.LIBRARY;
+  // Auto-hide the sticky header while scrolling down; reveal it as soon as
+  // the user scrolls up, returns near the top, or focuses the search box.
+  const pageHeader = document.querySelector('header');
+  let lastScrollY = Math.max(0, window.scrollY);
+  let headerFramePending = false;
+  function setHeaderHidden(hidden){
+    document.body.classList.toggle('header-hidden', hidden);
+  }
+  function updateHeaderVisibility(){
+    const y = Math.max(0, window.scrollY);
+    const delta = y - lastScrollY;
+    const hideAfter = Math.max(120, pageHeader.offsetHeight);
+    if(y <= pageHeader.offsetHeight || delta < 0 || pageHeader.contains(document.activeElement)){
+      setHeaderHidden(false);
+    } else if(y > hideAfter && delta > 4){
+      setHeaderHidden(true);
+    }
+    lastScrollY = y;
+    headerFramePending = false;
+  }
+  window.addEventListener('scroll', ()=>{
+    if(!headerFramePending){
+      headerFramePending = true;
+      window.requestAnimationFrame(updateHeaderVisibility);
+    }
+  }, {passive:true});
+  pageHeader.addEventListener('focusin', ()=>setHeaderHidden(false));
   if(!window.PLAYED_KNOWN){document.getElementById('status-block').classList.add('hidden');}
   const uniquePlats = new Set(L.map(x=>x.platform||'steam'));
   if(uniquePlats.size <= 1){
