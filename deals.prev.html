@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>史低扫描</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--panel:rgba(23,32,46,.72);--fg:#e6edf3;--muted:#8fa0b8;--gold:#d4a94e;--accent:#66c0f4;--border:#253247}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(212,169,78,.14),transparent),radial-gradient(800px 500px at 0% 0%,rgba(102,192,244,.12),transparent),var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:10;padding:16px 20px;background:var(--panel);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:transform .25s ease}
+body.header-hidden header{transform:translateY(-100%);visibility:hidden;pointer-events:none}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em}
+h1{margin:4px 0;font-size:26px}
+.stats{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:rgba(23,32,46,.8);color:var(--fg);cursor:pointer;font-size:13px}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
+.toolbar{display:flex;gap:8px;align-items:center;padding:10px 20px;color:var(--muted);font-size:13px}
+.toolbar select{background:#17202e;color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:6px 10px}
+main{padding:8px 20px 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:rgba(23,32,46,.85);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(212,169,78,.55)}
+.cover{position:relative;display:block}
+.cover img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover;background:#17202e}
+.badge{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(13,17,23,.82);color:var(--muted)}
+.badge-new{background:var(--gold);color:#1a1405}
+.badge-at{background:#2e7d4f;color:#eafff2}
+.badge-near{background:#8a6d2f;color:#fff6dd}
+.pct{position:absolute;right:8px;top:8px;padding:3px 9px;border-radius:999px;background:#4c6b22;color:#beee11;font-weight:700;font-size:13px}
+.body{padding:12px 14px 14px}
+.body h3{margin:0 0 6px;font-size:15px;line-height:1.35}
+.body h3 a{color:var(--fg);text-decoration:none}
+.price{font-size:19px;font-weight:700;color:var(--gold)}
+.price s{font-size:13px;color:var(--muted);font-weight:400}
+.meta{margin-top:5px;color:var(--muted);font-size:12.5px}
+.meta a{color:var(--accent);text-decoration:none}
+footer{padding:0 20px 30px;color:var(--muted);font-size:12.5px;line-height:1.7}
+footer a{color:var(--accent)}
+@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}h1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){header,.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">个人游戏记录 · 史低扫描</div>
+  <h1>Steam 史低扫描</h1>
+  <div class="stats">更新于 2026-12-19 15:52 · 扫描候选 600 款 · 符合筛选 131 款 · 新史低 0 · 平史低 42<br>筛选：折扣 ≥50% · 评价 ≥1,000 · 好评 ≥90% · 排除已拥有</div>
+</header>
+<nav class="chips"><button class="chip" data-chip="all">全部 131</button><button class="chip" data-chip="new">新史低 0</button><button class="chip" data-chip="at">平史低 42</button><button class="chip" data-chip="le50">≤¥50 106</button><button class="chip" data-chip="le100">≤¥100 122</button></nav>
+<div class="toolbar"><label>排序 <select id="sort">
+  <option value="discount">折扣最高</option>
+  <option value="reviews">评价最多</option>
+  <option value="price">价格最低</option>
+</select></label><span id="shown"></span></div>
+<main><section class="grid" id="grid">
+<article class="card" data-kind="at" data-price="7.9"
+  data-discount="90" data-reviews="29266">
+  <a class="cover" href="https://store.steampowered.com/app/992300/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/992300/capsule_231x87_schinese.jpg?t=1793587797" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/992300/" target="_blank" rel="noopener">嗜血印 Bloody Spell</a></h3>
+    <div class="price">¥7.90 <s>¥79.00</s></div>
+    <div class="meta">史低 $2.49 · 现价 $2.49（美元零售）</div>
+    <div class="meta">评价 29,266 · 好评 90% <a class="gg" href="https://gg.deals/game/bloody-spell/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="10.8"
+  data-discount="90" data-reviews="14889">
+  <a class="cover" href="https://store.steampowered.com/app/361420/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/7d4b9d3d63fba4a91535a30dc636e98ba81b7f28/capsule_231x87_alt_assets_0.jpg?t=1797445319" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/361420/" target="_blank" rel="noopener">ASTRONEER</a></h3>
+    <div class="price">¥10.80 <s>¥108.00</s></div>
+    <div class="meta">史低 $2.99 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 14,889 · 好评 90% <a class="gg" href="https://gg.deals/game/astroneer/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="25.0"
+  data-discount="90" data-reviews="14615">
+  <a class="cover" href="https://store.steampowered.com/app/996580/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/996580/capsule_231x87.jpg?t=1797034079" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/996580/" target="_blank" rel="noopener">Spyro™ Reignited Trilogy</a></h3>
+    <div class="price">¥25.00 <s>¥250.00</s></div>
+    <div class="meta">史低 $3.99 · 现价 $3.99（美元零售）</div>
+    <div class="meta">评价 14,615 · 好评 92% <a class="gg" href="https://gg.deals/game/spyro-reignited-trilogy/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="7.6"
+  data-discount="90" data-reviews="14571">
+  <a class="cover" href="https://store.steampowered.com/app/414700/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/414700/capsule_231x87.jpg?t=1618944453" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/414700/" target="_blank" rel="noopener">Outlast 2</a></h3>
+    <div class="price">¥7.60 <s>¥76.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $1.99（美元零售）</div>
+    <div class="meta">评价 14,571 · 好评 95% <a class="gg" href="https://gg.deals/game/outlast-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="9.9"
+  data-discount="90" data-reviews="5244">
+  <a class="cover" href="https://store.steampowered.com/app/1336490/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/e096d0420b06c3513ceb1c2220b9357822b92586/capsule_231x87_schinese.jpg?t=1797516394" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1336490/" target="_blank" rel="noopener">风暴之城 Against the Storm</a></h3>
+    <div class="price">¥9.90 <s>¥99.00</s></div>
+    <div class="meta">史低 $2.99 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 5,244 · 好评 92% <a class="gg" href="https://gg.deals/game/against-the-storm/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="11.2"
+  data-discount="90" data-reviews="4886">
+  <a class="cover" href="https://store.steampowered.com/app/373420/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/373420/" target="_blank" rel="noopener">神界：原罪增强版</a></h3>
+    <div class="price">¥11.20 <s>¥112.00</s></div>
+    <div class="meta">史低 $3.99 · 现价 $3.99（美元零售）</div>
+    <div class="meta">评价 4,886 · 好评 90% <a class="gg" href="https://gg.deals/game/divinity-original-sin-enhanced-edition/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="4.8"
+  data-discount="90" data-reviews="2924">
+  <a class="cover" href="https://store.steampowered.com/app/247080/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/247080/50acc512cb0a2d7a4951507b52471a9ec5f4dd16/capsule_231x87_schinese.jpg?t=1796342161" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/247080/" target="_blank" rel="noopener">节奏地牢</a></h3>
+    <div class="price">¥4.80 <s>¥48.00</s></div>
+    <div class="meta">史低 $1.49 · 现价 $1.49（美元零售）</div>
+    <div class="meta">评价 2,924 · 好评 94% <a class="gg" href="https://gg.deals/game/crypt-of-the-necrodancer/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="7.0"
+  data-discount="90" data-reviews="1549">
+  <a class="cover" href="https://store.steampowered.com/app/1054490/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1054490/be70f4db0cfe1eab390831c2648e2862ae02857f/capsule_231x87_schinese.jpg?t=1793267658" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1054490/" target="_blank" rel="noopener">WINGSPAN (展翅翱翔)</a></h3>
+    <div class="price">¥7.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $1.99（美元零售）</div>
+    <div class="meta">评价 1,549 · 好评 95% <a class="gg" href="https://gg.deals/game/wingspan/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="9.2"
+  data-discount="90" data-reviews="1279">
+  <a class="cover" href="https://store.steampowered.com/app/1190000/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190000/capsule_231x87.jpg?t=1797604480" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1190000/" target="_blank" rel="noopener">Car Mechanic Simulator 2021</a></h3>
+    <div class="price">¥9.20 <s>¥92.00</s></div>
+    <div class="meta">史低 $2.49 · 现价 $2.49（美元零售）</div>
+    <div class="meta">评价 1,279 · 好评 91% <a class="gg" href="https://gg.deals/game/car-mechanic-simulator-2021/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="33.25"
+  data-discount="87" data-reviews="43586">
+  <a class="cover" href="https://store.steampowered.com/app/435150/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/84ba1ad390af489cc07db121e2ed231cbabc9f57/capsule_231x87.jpg?t=1765811123" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-87%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/435150/" target="_blank" rel="noopener">神界：原罪2 - 终极版</a></h3>
+    <div class="price">¥33.25 <s>—</s></div>
+    <div class="meta">史低 $10.66 · 现价 $10.66（美元零售）</div>
+    <div class="meta">评价 43,586 · 好评 96% <a class="gg" href="https://gg.deals/game/divinity-original-sin-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="24.0"
+  data-discount="80" data-reviews="4872">
+  <a class="cover" href="https://store.steampowered.com/app/825630/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/825630/capsule_231x87.jpg?t=1715703408" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/825630/" target="_blank" rel="noopener">STEINS;GATE 0</a></h3>
+    <div class="price">¥24.00 <s>¥120.00</s></div>
+    <div class="meta">史低 $6.99 · 现价 $6.99（美元零售）</div>
+    <div class="meta">评价 4,872 · 好评 97% <a class="gg" href="https://gg.deals/game/steinsgate-0/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="45.8"
+  data-discount="80" data-reviews="1431">
+  <a class="cover" href="https://store.steampowered.com/app/2375550/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2375550/capsule_231x87_schinese.jpg?t=1797348724" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2375550/" target="_blank" rel="noopener">人中之龙7外传 无名之龙</a></h3>
+    <div class="price">¥45.80 <s>¥229.00</s></div>
+    <div class="meta">史低 $8.66 · 现价 $8.66（美元零售）</div>
+    <div class="meta">评价 1,431 · 好评 90% <a class="gg" href="https://gg.deals/game/like-a-dragon-gaiden-the-man-who-erased-his-name/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="49.5"
+  data-discount="75" data-reviews="41464">
+  <a class="cover" href="https://store.steampowered.com/app/2050650/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_231x87.jpg?t=1772502922" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2050650/" target="_blank" rel="noopener">Resident Evil 4</a></h3>
+    <div class="price">¥49.50 <s>¥198.00</s></div>
+    <div class="meta">史低 $7.99 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 41,464 · 好评 97% <a class="gg" href="https://gg.deals/game/resident-evil-4/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="6.0"
+  data-discount="75" data-reviews="30390">
+  <a class="cover" href="https://store.steampowered.com/app/219740/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219740/c48c7973b9aba3001209005914b53e676f4f40a5/capsule_231x87_schinese.jpg?t=1790876891" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/219740/" target="_blank" rel="noopener">饥荒</a></h3>
+    <div class="price">¥6.00 <s>¥24.00</s></div>
+    <div class="meta">史低 $2.49 · 现价 $2.49（美元零售）</div>
+    <div class="meta">评价 30,390 · 好评 96% <a class="gg" href="https://gg.deals/game/don-t-starve/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="67.25"
+  data-discount="75" data-reviews="26634">
+  <a class="cover" href="https://store.steampowered.com/app/976730/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976730/capsule_231x87.jpg?t=1791569963" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/976730/" target="_blank" rel="noopener">Halo: The Master Chief Collection</a></h3>
+    <div class="price">¥67.25 <s>¥269.00</s></div>
+    <div class="meta">史低 $9.99 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 26,634 · 好评 91% <a class="gg" href="https://gg.deals/game/halo-the-master-chief-collection/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="52.0"
+  data-discount="75" data-reviews="6345">
+  <a class="cover" href="https://store.steampowered.com/app/546560/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg?t=1790202165" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/546560/" target="_blank" rel="noopener">Half-Life: Alyx</a></h3>
+    <div class="price">¥52.00 <s>¥208.00</s></div>
+    <div class="meta">史低 $14.99 · 现价 $14.99（美元零售）</div>
+    <div class="meta">评价 6,345 · 好评 98% <a class="gg" href="https://gg.deals/game/half-life-alyx/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="19.0"
+  data-discount="75" data-reviews="6205">
+  <a class="cover" href="https://store.steampowered.com/app/673950/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/673950/35df1b4508d8c1d1ef867f450662f44ff1273d04/capsule_231x87.jpg?t=1791993129" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/673950/" target="_blank" rel="noopener">Farm Together</a></h3>
+    <div class="price">¥19.00 <s>¥76.00</s></div>
+    <div class="meta">史低 $4.38 · 现价 $4.38（美元零售）</div>
+    <div class="meta">评价 6,205 · 好评 93% <a class="gg" href="https://gg.deals/game/farm-together/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="77.99"
+  data-discount="72" data-reviews="3499">
+  <a class="cover" href="https://store.steampowered.com/app/2124490/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_231x87.jpg?t=1744248682" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-72%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2124490/" target="_blank" rel="noopener">SILENT HILL 2</a></h3>
+    <div class="price">¥77.99 <s>¥278.57</s></div>
+    <div class="meta">史低 $16.09 · 现价 $16.09（美元零售）</div>
+    <div class="meta">评价 3,499 · 好评 92% <a class="gg" href="https://gg.deals/game/silent-hill-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="17.4"
+  data-discount="70" data-reviews="47524">
+  <a class="cover" href="https://store.steampowered.com/app/457140/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/capsule_231x87_schinese.jpg?t=1795119151" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/457140/" target="_blank" rel="noopener">缺氧</a></h3>
+    <div class="price">¥17.40 <s>¥58.00</s></div>
+    <div class="meta">史低 $7.49 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 47,524 · 好评 97% <a class="gg" href="https://gg.deals/game/oxygen-not-included/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="21.0"
+  data-discount="70" data-reviews="5859">
+  <a class="cover" href="https://store.steampowered.com/app/1567800/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1567800/capsule_231x87_schinese.jpg?t=1636464184" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1567800/" target="_blank" rel="noopener">星空列车与白的旅行</a></h3>
+    <div class="price">¥21.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $5.99 · 现价 $5.99（美元零售）</div>
+    <div class="meta">评价 5,859 · 好评 98% <a class="gg" href="https://gg.deals/game/xing-kong-lie-che-yu-bai-de-lu-xing/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="27.6"
+  data-discount="70" data-reviews="2881">
+  <a class="cover" href="https://store.steampowered.com/app/2399220/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399220/709e2bbb045eefb4305afd1789272d544ef6e4e8/capsule_231x87.jpg?t=1796637170" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2399220/" target="_blank" rel="noopener">NUKITASHI</a></h3>
+    <div class="price">¥27.60 <s>¥92.00</s></div>
+    <div class="meta">史低 $7.49 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 2,881 · 好评 95% <a class="gg" href="https://gg.deals/game/nukitashi/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="100.8"
+  data-discount="70" data-reviews="1349">
+  <a class="cover" href="https://store.steampowered.com/app/3418570/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3418570/4a5d82a78d15f746fc25b0dc3e1632c7b72c6d55/capsule_231x87.jpg?t=1756793980" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/3418570/" target="_blank" rel="noopener">Summer Pockets REFLECTION BLUE</a></h3>
+    <div class="price">¥100.80 <s>—</s></div>
+    <div class="meta">史低 $27.43 · 现价 $27.43（美元零售）</div>
+    <div class="meta">评价 1,349 · 好评 91% <a class="gg" href="https://gg.deals/game/summer-pockets-reflection-blue/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="18.56"
+  data-discount="68" data-reviews="13214">
+  <a class="cover" href="https://store.steampowered.com/app/1216710/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1216710/401f50e61e8af02e39ec09358aa4d903a933b6e5/capsule_231x87_schinese.jpg?t=1786026107" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-68%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1216710/" target="_blank" rel="noopener">全网公敌</a></h3>
+    <div class="price">¥18.56 <s>¥58.00</s></div>
+    <div class="meta">史低 $3.19 · 现价 $3.19（美元零售）</div>
+    <div class="meta">评价 13,214 · 好评 93% <a class="gg" href="https://gg.deals/game/cyber-manhunt/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="54.4"
+  data-discount="66" data-reviews="13877">
+  <a class="cover" href="https://store.steampowered.com/app/1256670/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1256670/capsule_231x87.jpg?t=1670980516" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-66%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1256670/" target="_blank" rel="noopener">Library Of Ruina</a></h3>
+    <div class="price">¥54.40 <s>¥160.00</s></div>
+    <div class="meta">史低 $10.19 · 现价 $10.19（美元零售）</div>
+    <div class="meta">评价 13,877 · 好评 94% <a class="gg" href="https://gg.deals/game/library-of-ruina/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="19.25"
+  data-discount="65" data-reviews="7705">
+  <a class="cover" href="https://store.steampowered.com/app/386940/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/capsule_231x87.jpg?t=1765298731" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/386940/" target="_blank" rel="noopener">超级鸡马</a></h3>
+    <div class="price">¥19.25 <s>¥55.00</s></div>
+    <div class="meta">史低 $5.24 · 现价 $5.24（美元零售）</div>
+    <div class="meta">评价 7,705 · 好评 94% <a class="gg" href="https://gg.deals/game/ultimate-chicken-horse/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="44.1"
+  data-discount="65" data-reviews="3642">
+  <a class="cover" href="https://store.steampowered.com/app/897220/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897220/capsule_231x87.jpg?t=1732683225" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/897220/" target="_blank" rel="noopener">Summer Pockets</a></h3>
+    <div class="price">¥44.10 <s>¥126.00</s></div>
+    <div class="meta">史低 $15.74 · 现价 $15.74（美元零售）</div>
+    <div class="meta">评价 3,642 · 好评 98% <a class="gg" href="https://gg.deals/game/summer-pockets/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="28.0"
+  data-discount="65" data-reviews="1423">
+  <a class="cover" href="https://store.steampowered.com/app/1703340/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1703340/capsule_231x87.jpg?t=1712065263" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1703340/" target="_blank" rel="noopener">The Stanley Parable: Ultra Deluxe</a></h3>
+    <div class="price">¥28.00 <s>¥80.00</s></div>
+    <div class="meta">史低 $8.74 · 现价 $8.74（美元零售）</div>
+    <div class="meta">评价 1,423 · 好评 91% <a class="gg" href="https://gg.deals/game/the-stanley-parable-ultra-deluxe/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="39.2"
+  data-discount="60" data-reviews="16354">
+  <a class="cover" href="https://store.steampowered.com/app/1369630/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1369630/capsule_231x87.jpg?t=1788931074" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1369630/" target="_blank" rel="noopener">ENDER LILIES: Quietus of the Knights</a></h3>
+    <div class="price">¥39.20 <s>¥98.00</s></div>
+    <div class="meta">史低 $9.99 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 16,354 · 好评 91% <a class="gg" href="https://gg.deals/game/ender-lilies-quietus-of-the-knights/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="28.0"
+  data-discount="60" data-reviews="12487">
+  <a class="cover" href="https://store.steampowered.com/app/881100/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/881100/capsule_231x87.jpg?t=1675987871" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/881100/" target="_blank" rel="noopener">Noita</a></h3>
+    <div class="price">¥28.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $7.99 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 12,487 · 好评 93% <a class="gg" href="https://gg.deals/game/noita/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="28.0"
+  data-discount="60" data-reviews="3431">
+  <a class="cover" href="https://store.steampowered.com/app/1135690/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1135690/capsule_231x87.jpg?t=1789426289" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1135690/" target="_blank" rel="noopener">Unpacking</a></h3>
+    <div class="price">¥28.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $7.99 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 3,431 · 好评 93% <a class="gg" href="https://gg.deals/game/unpacking/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="36.8"
+  data-discount="60" data-reviews="2292">
+  <a class="cover" href="https://store.steampowered.com/app/2614070/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2614070/a69744995028739736eff46edac1fcd2419e674c/capsule_231x87.jpg?t=1796637230" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2614070/" target="_blank" rel="noopener">NUKITASHI 2</a></h3>
+    <div class="price">¥36.80 <s>¥92.00</s></div>
+    <div class="meta">史低 $9.99 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 2,292 · 好评 98% <a class="gg" href="https://gg.deals/game/nukitashi-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="28.0"
+  data-discount="60" data-reviews="2084">
+  <a class="cover" href="https://store.steampowered.com/app/2331330/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2331330/capsule_231x87_schinese.jpg?t=1792079356" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2331330/" target="_blank" rel="noopener">女鬼桥二  释魂路</a></h3>
+    <div class="price">¥28.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $8.45 · 现价 $8.45（美元零售）</div>
+    <div class="meta">评价 2,084 · 好评 94% <a class="gg" href="https://gg.deals/game/the-bridge-curse-2-the-extrication/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="24.8"
+  data-discount="60" data-reviews="1995">
+  <a class="cover" href="https://store.steampowered.com/app/1989270/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1989270/4289a12742928f0173893282a4e0c2539c7bcc39/capsule_231x87_schinese.jpg?t=1791026492" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1989270/" target="_blank" rel="noopener">Slay the Princess — The Pristine Cut</a></h3>
+    <div class="price">¥24.80 <s>¥62.00</s></div>
+    <div class="meta">史低 $7.19 · 现价 $7.19（美元零售）</div>
+    <div class="meta">评价 1,995 · 好评 92% <a class="gg" href="https://gg.deals/game/slay-the-princess/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="132.0"
+  data-discount="60" data-reviews="1328">
+  <a class="cover" href="https://store.steampowered.com/app/1811950/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811950/capsule_231x87.jpg?t=1738816939" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1811950/" target="_blank" rel="noopener">英雄传说 黎之轨迹</a></h3>
+    <div class="price">¥132.00 <s>¥330.00</s></div>
+    <div class="meta">史低 $19.99 · 现价 $19.99（美元零售）</div>
+    <div class="meta">评价 1,328 · 好评 91% <a class="gg" href="https://gg.deals/game/the-legend-of-heroes-kuro-no-kiseki/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="17.86"
+  data-discount="53" data-reviews="5823">
+  <a class="cover" href="https://store.steampowered.com/app/1955830/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1955830/8c29af3f50f996040801a026eab228a5888bb29c/capsule_231x87_schinese.jpg?t=1793184106" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-53%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1955830/" target="_blank" rel="noopener">东方冰之勇者记</a></h3>
+    <div class="price">¥17.86 <s>¥38.00</s></div>
+    <div class="meta">史低 $3.28 · 现价 $3.28（美元零售）</div>
+    <div class="meta">评价 5,823 · 好评 97% <a class="gg" href="https://gg.deals/game/touhou-hero-of-ice-fairy/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="43.5"
+  data-discount="52" data-reviews="1158">
+  <a class="cover" href="https://store.steampowered.com/app/4521650/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4521650/8ba525df91ecb8c4d66afa6d69f543fa15b20f9c/capsule_231x87_alt_assets_1_schinese.jpg?t=1797534050" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-52%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/4521650/" target="_blank" rel="noopener">农场与盛宴 / Farm &amp; Feast</a></h3>
+    <div class="price">¥43.50 <s>—</s></div>
+    <div class="meta">史低 $11.19 · 现价 $11.19（美元零售）</div>
+    <div class="meta">评价 1,158 · 好评 93% <a class="gg" href="https://gg.deals/game/farm-feast/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="28.0"
+  data-discount="50" data-reviews="17952">
+  <a class="cover" href="https://store.steampowered.com/app/1178490/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1178490/capsule_231x87.jpg?t=1661250615" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1178490/" target="_blank" rel="noopener">港诡实录</a></h3>
+    <div class="price">¥28.00 <s>¥56.00</s></div>
+    <div class="meta">史低 $6.49 · 现价 $6.49（美元零售）</div>
+    <div class="meta">评价 17,952 · 好评 90% <a class="gg" href="https://gg.deals/game/paranormalhk/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="26.0"
+  data-discount="50" data-reviews="6620">
+  <a class="cover" href="https://store.steampowered.com/app/2239150/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2239150/c4936cd6f9d3e4c4742ca5b9b83f958a4158ce5d/capsule_231x87.jpg?t=1794930251" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2239150/" target="_blank" rel="noopener">Thronefall《王权陨落》</a></h3>
+    <div class="price">¥26.00 <s>¥52.00</s></div>
+    <div class="meta">史低 $5.19 · 现价 $5.19（美元零售）</div>
+    <div class="meta">评价 6,620 · 好评 95% <a class="gg" href="https://gg.deals/game/thronefall/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="149.0"
+  data-discount="50" data-reviews="5408">
+  <a class="cover" href="https://store.steampowered.com/app/3375780/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3375780/74827d6ceab6ef1722b86eb1bfb49b879cb3c12d/capsule_231x87.jpg?t=1796669483" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/3375780/" target="_blank" rel="noopener">Trails in the Sky 1st Chapter</a></h3>
+    <div class="price">¥149.00 <s>¥298.00</s></div>
+    <div class="meta">史低 $29.99 · 现价 $29.99（美元零售）</div>
+    <div class="meta">评价 5,408 · 好评 94% <a class="gg" href="https://gg.deals/game/trails-in-the-sky-1st-chapter/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="149.0"
+  data-discount="50" data-reviews="4629">
+  <a class="cover" href="https://store.steampowered.com/app/3447040/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3447040/0b3ed9328e375c25ca9555f44b4dae0a4413b10d/capsule_231x87_schinese.jpg?t=1762838814" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/3447040/" target="_blank" rel="noopener">空之轨迹 the 1st</a></h3>
+    <div class="price">¥149.00 <s>¥298.00</s></div>
+    <div class="meta">史低 $29.99 · 现价 $29.99（美元零售）</div>
+    <div class="meta">评价 4,629 · 好评 97% <a class="gg" href="https://gg.deals/game/sora-no-kiseki-the-1st/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="79.0"
+  data-discount="50" data-reviews="2301">
+  <a class="cover" href="https://store.steampowered.com/app/2185060/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2185060/5841100b4e5a32722697bec9d46fe9db43caa53f/capsule_231x87_alt_assets_5.jpg?t=1797527265" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2185060/" target="_blank" rel="noopener">双点博物馆</a></h3>
+    <div class="price">¥79.00 <s>¥158.00</s></div>
+    <div class="meta">史低 $13.01 · 现价 $13.01（美元零售）</div>
+    <div class="meta">评价 2,301 · 好评 94% <a class="gg" href="https://gg.deals/game/two-point-museum/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="at" data-price="24.99"
+  data-discount="50" data-reviews="1196">
+  <a class="cover" href="https://store.steampowered.com/app/2390230/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2390230/71009c24c1829dd92b19bb7d673b0363567fbec7/capsule_231x87.jpg?t=1797069737" alt="">
+    <span class="badge badge-at">平史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2390230/" target="_blank" rel="noopener">大厨的轮班 The Chef&#x27;s Shift</a></h3>
+    <div class="price">¥24.99 <s>¥49.99</s></div>
+    <div class="meta">史低 $6.49 · 现价 $6.49（美元零售）</div>
+    <div class="meta">评价 1,196 · 好评 97% <a class="gg" href="https://gg.deals/game/the-chefs-shift/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="10.9"
+  data-discount="90" data-reviews="18282">
+  <a class="cover" href="https://store.steampowered.com/app/972660/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/capsule_231x87.jpg?t=1796057778" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/972660/" target="_blank" rel="noopener">《Spiritfarer®》Farewell版</a></h3>
+    <div class="price">¥10.90 <s>¥109.00</s></div>
+    <div class="meta">史低 $2.98 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 18,282 · 好评 95% <a class="gg" href="https://gg.deals/game/spiritfarer/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="15.8"
+  data-discount="90" data-reviews="16539">
+  <a class="cover" href="https://store.steampowered.com/app/312660/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312660/capsule_231x87.jpg?t=1681207252" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/312660/" target="_blank" rel="noopener">Sniper Elite 4</a></h3>
+    <div class="price">¥15.80 <s>¥158.00</s></div>
+    <div class="meta">史低 $4.04 · 现价 $4.38（美元零售）</div>
+    <div class="meta">评价 16,539 · 好评 90% <a class="gg" href="https://gg.deals/game/sniper-elite-4/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="5.8"
+  data-discount="90" data-reviews="9823">
+  <a class="cover" href="https://store.steampowered.com/app/346010/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/346010/d1d801780e1488bf7b16f8903a28851d71de9f7b/capsule_231x87_schinese.jpg?t=1785839167" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/346010/" target="_blank" rel="noopener">围攻</a></h3>
+    <div class="price">¥5.80 <s>¥58.00</s></div>
+    <div class="meta">史低 $1.48 · 现价 $1.49（美元零售）</div>
+    <div class="meta">评价 9,823 · 好评 96% <a class="gg" href="https://gg.deals/game/besiege/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="10.8"
+  data-discount="85" data-reviews="3252">
+  <a class="cover" href="https://store.steampowered.com/app/1328840/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1328840/capsule_231x87.jpg?t=1796927510" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-85%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1328840/" target="_blank" rel="noopener">Lost in Play</a></h3>
+    <div class="price">¥10.80 <s>¥72.00</s></div>
+    <div class="meta">史低 $2.54 · 现价 $2.70（美元零售）</div>
+    <div class="meta">评价 3,252 · 好评 98% <a class="gg" href="https://gg.deals/game/lost-in-play/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="29.8"
+  data-discount="80" data-reviews="1560">
+  <a class="cover" href="https://store.steampowered.com/app/1545560/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1545560/90797d4700aac22fcbcb1dceff8a7e7409073e36/capsule_231x87_schinese.jpg?t=1797518024" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1545560/" target="_blank" rel="noopener">影子诡局：被诅咒的海盗 Shadow Gambit: The Cursed Crew</a></h3>
+    <div class="price">¥29.80 <s>¥149.00</s></div>
+    <div class="meta">史低 $7.55 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 1,560 · 好评 92% <a class="gg" href="https://gg.deals/game/shadow-gambit-the-cursed-crew/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="24.75"
+  data-discount="75" data-reviews="3138">
+  <a class="cover" href="https://store.steampowered.com/app/463530/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/463530/3320ce629e49bfb9e3b03af9d2ec6f986d62161d/capsule_231x87_schinese.jpg?t=1797517752" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/463530/" target="_blank" rel="noopener">地下蚁国 Empires of the Undergrowth</a></h3>
+    <div class="price">¥24.75 <s>¥99.00</s></div>
+    <div class="meta">史低 $6.96 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 3,138 · 好评 92% <a class="gg" href="https://gg.deals/game/empires-of-the-undergrowth/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="47.25"
+  data-discount="75" data-reviews="2079">
+  <a class="cover" href="https://store.steampowered.com/app/2058180/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2058180/capsule_231x87_schinese.jpg?t=1797348438" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2058180/" target="_blank" rel="noopener">审判之眼：死神的遗言 Remastered</a></h3>
+    <div class="price">¥47.25 <s>¥189.00</s></div>
+    <div class="meta">史低 $8.46 · 现价 $8.66（美元零售）</div>
+    <div class="meta">评价 2,079 · 好评 91% <a class="gg" href="https://gg.deals/game/judgment/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="32.4"
+  data-discount="70" data-reviews="32302">
+  <a class="cover" href="https://store.steampowered.com/app/548430/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/capsule_231x87_schinese.jpg?t=1797509141" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/548430/" target="_blank" rel="noopener">深岩银河</a></h3>
+    <div class="price">¥32.40 <s>¥108.00</s></div>
+    <div class="meta">史低 $7.56 · 现价 $7.81（美元零售）</div>
+    <div class="meta">评价 32,302 · 好评 93% <a class="gg" href="https://gg.deals/game/deep-rock-galactic/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="32.4"
+  data-discount="70" data-reviews="2772">
+  <a class="cover" href="https://store.steampowered.com/app/850190/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/850190/42f74e08d243338024e7558d197ddab3b3bcb1e3/capsule_231x87.jpg?t=1796632203" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/850190/" target="_blank" rel="noopener">山羊模拟器3</a></h3>
+    <div class="price">¥32.40 <s>¥108.00</s></div>
+    <div class="meta">史低 $7.56 · 现价 $7.81（美元零售）</div>
+    <div class="meta">评价 2,772 · 好评 97% <a class="gg" href="https://gg.deals/game/goat-simulator-3/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="165.6"
+  data-discount="60" data-reviews="7732">
+  <a class="cover" href="https://store.steampowered.com/app/1817070/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1817070/" target="_blank" rel="noopener">Marvel’s Spider-Man Remastered</a></h3>
+    <div class="price">¥165.60 <s>¥414.00</s></div>
+    <div class="meta">史低 $19.64 · 现价 $20.55（美元零售）</div>
+    <div class="meta">评价 7,732 · 好评 90% <a class="gg" href="https://gg.deals/game/marvels-spider-man-remastered/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="27.9"
+  data-discount="55" data-reviews="1342">
+  <a class="cover" href="https://store.steampowered.com/app/1677770/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677770/2dcd55f8da5c86769acbf39a25ddc50423046df9/capsule_231x87.jpg?t=1796664144" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-55%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1677770/" target="_blank" rel="noopener">The Case of the Golden Idol</a></h3>
+    <div class="price">¥27.90 <s>¥62.00</s></div>
+    <div class="meta">史低 $6.75 · 现价 $7.15（美元零售）</div>
+    <div class="meta">评价 1,342 · 好评 96% <a class="gg" href="https://gg.deals/game/the-case-of-the-golden-idol/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="72.0"
+  data-discount="51" data-reviews="2325">
+  <a class="cover" href="https://store.steampowered.com/app/2333000/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/022c6bc39fc88949d1fab784ac7288d9c1c6f1dc/capsule_231x87_schinese.jpg?t=1793974979" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-51%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2333000/" target="_blank" rel="noopener">银松镇</a></h3>
+    <div class="price">¥72.00 <s>—</s></div>
+    <div class="meta">史低 $18.44 · 现价 $19.33（美元零售）</div>
+    <div class="meta">评价 2,325 · 好评 91% <a class="gg" href="https://gg.deals/game/silver-pines/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="49.0"
+  data-discount="50" data-reviews="14213">
+  <a class="cover" href="https://store.steampowered.com/app/1332010/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1332010/01489897d641b7f2e734a436dfabdd74afd4c677/capsule_231x87.jpg?t=1785424330" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1332010/" target="_blank" rel="noopener">Stray</a></h3>
+    <div class="price">¥49.00 <s>¥98.00</s></div>
+    <div class="meta">史低 $11.35 · 现价 $11.84（美元零售）</div>
+    <div class="meta">评价 14,213 · 好评 93% <a class="gg" href="https://gg.deals/game/stray/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="62.5"
+  data-discount="50" data-reviews="9268">
+  <a class="cover" href="https://store.steampowered.com/app/1113000/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1113000/capsule_231x87.jpg?t=1763530422" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1113000/" target="_blank" rel="noopener">女神异闻录４ 黄金版</a></h3>
+    <div class="price">¥62.50 <s>¥125.00</s></div>
+    <div class="meta">史低 $8.20 · 现价 $8.66（美元零售）</div>
+    <div class="meta">评价 9,268 · 好评 95% <a class="gg" href="https://gg.deals/game/persona-4-golden/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="99.0"
+  data-discount="50" data-reviews="5146">
+  <a class="cover" href="https://store.steampowered.com/app/2052410/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2052410/capsule_231x87_schinese.jpg?t=1795762391" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2052410/" target="_blank" rel="noopener">魔法使之夜</a></h3>
+    <div class="price">¥99.00 <s>¥198.00</s></div>
+    <div class="meta">史低 $19.22 · 现价 $19.99（美元零售）</div>
+    <div class="meta">评价 5,146 · 好评 98% <a class="gg" href="https://gg.deals/game/witch-on-the-holy-night/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="40.0"
+  data-discount="50" data-reviews="3053">
+  <a class="cover" href="https://store.steampowered.com/app/895870/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/895870/capsule_231x87.jpg?t=1773695705" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/895870/" target="_blank" rel="noopener">Project Wingman</a></h3>
+    <div class="price">¥40.00 <s>¥80.00</s></div>
+    <div class="meta">史低 $9.23 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 3,053 · 好评 91% <a class="gg" href="https://gg.deals/game/project-wingman/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="near" data-price="27.5"
+  data-discount="50" data-reviews="1866">
+  <a class="cover" href="https://store.steampowered.com/app/1749860/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749860/capsule_231x87.jpg?t=1781690933" alt="">
+    <span class="badge badge-near">接近史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1749860/" target="_blank" rel="noopener">Lushfoil Photography Sim</a></h3>
+    <div class="price">¥27.50 <s>¥55.00</s></div>
+    <div class="meta">史低 $5.79 · 现价 $5.92（美元零售）</div>
+    <div class="meta">评价 1,866 · 好评 91% <a class="gg" href="https://gg.deals/game/lushfoil-photography-sim/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="9.8"
+  data-discount="90" data-reviews="37772">
+  <a class="cover" href="https://store.steampowered.com/app/203160/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/6b99836b2ef820daf393541107252cf4e13a7f25/capsule_231x87_alt_assets_0.jpg?t=1792674634" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/203160/" target="_blank" rel="noopener">Tomb Raider Game of the Year</a></h3>
+    <div class="price">¥9.80 <s>¥98.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $1.69（美元零售）</div>
+    <div class="meta">评价 37,772 · 好评 96% <a class="gg" href="https://gg.deals/game/tomb-raider/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="7.6"
+  data-discount="90" data-reviews="25680">
+  <a class="cover" href="https://store.steampowered.com/app/282070/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/282070/2d8bb6908a236a5b129a2445dcc1cab37d0f7a47/capsule_231x87.jpg?t=1796731052" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/282070/" target="_blank" rel="noopener">This War of Mine</a></h3>
+    <div class="price">¥7.60 <s>¥76.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $1.59（美元零售）</div>
+    <div class="meta">评价 25,680 · 好评 93% <a class="gg" href="https://gg.deals/game/this-war-of-mine/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="7.0"
+  data-discount="90" data-reviews="13495">
+  <a class="cover" href="https://store.steampowered.com/app/433340/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/433340/" target="_blank" rel="noopener">Slime Rancher</a></h3>
+    <div class="price">¥7.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $1.99（美元零售）</div>
+    <div class="meta">评价 13,495 · 好评 97% <a class="gg" href="https://gg.deals/game/slime-rancher/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="9.5"
+  data-discount="90" data-reviews="11171">
+  <a class="cover" href="https://store.steampowered.com/app/8930/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8930/5dd4fc8fbc4178db8666e79b22df07858b645e46/capsule_231x87.jpg?t=1797629701" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/8930/" target="_blank" rel="noopener">Sid Meier&#x27;s Civilization® V</a></h3>
+    <div class="price">¥9.50 <s>¥95.00</s></div>
+    <div class="meta">史低 $1.50 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 11,171 · 好评 93% <a class="gg" href="https://gg.deals/game/sid-meier-s-civilization-v/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="19.8"
+  data-discount="90" data-reviews="6952">
+  <a class="cover" href="https://store.steampowered.com/app/535930/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/capsule_231x87_schinese.jpg?t=1763648286" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/535930/" target="_blank" rel="noopener">双点医院</a></h3>
+    <div class="price">¥19.80 <s>¥198.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 6,952 · 好评 90% <a class="gg" href="https://gg.deals/game/two-point-hospital/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="5.8"
+  data-discount="90" data-reviews="5761">
+  <a class="cover" href="https://store.steampowered.com/app/990630/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/capsule_231x87.jpg?t=1725272727" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/990630/" target="_blank" rel="noopener">The Last Campfire</a></h3>
+    <div class="price">¥5.80 <s>¥58.00</s></div>
+    <div class="meta">史低 $0.99 · 现价 $1.16（美元零售）</div>
+    <div class="meta">评价 5,761 · 好评 97% <a class="gg" href="https://gg.deals/game/the-last-campfire/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="7.6"
+  data-discount="90" data-reviews="3969">
+  <a class="cover" href="https://store.steampowered.com/app/1307580/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1307580/" target="_blank" rel="noopener">TOEM: A Photo Adventure</a></h3>
+    <div class="price">¥7.60 <s>¥76.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $1.64（美元零售）</div>
+    <div class="meta">评价 3,969 · 好评 99% <a class="gg" href="https://gg.deals/game/toem/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="5.9"
+  data-discount="90" data-reviews="3651">
+  <a class="cover" href="https://store.steampowered.com/app/274520/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274520/2db14b2282d9f2b49bca9e1ee728c3b2e31a1d63/capsule_231x87_schinese.jpg?t=1797518107" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-90%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/274520/" target="_blank" rel="noopener">阴暗森林 Darkwood</a></h3>
+    <div class="price">¥5.90 <s>¥59.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $1.99（美元零售）</div>
+    <div class="meta">评价 3,651 · 好评 93% <a class="gg" href="https://gg.deals/game/darkwood/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="37.0"
+  data-discount="89" data-reviews="16417">
+  <a class="cover" href="https://store.steampowered.com/app/1139900/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1139900/928964a6c20e9d889f76bad0508e81d9b6ac4a5a/capsule_231x87.jpg?t=1793370755" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-89%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1139900/" target="_blank" rel="noopener">Ghostrunner - 幽灵行者</a></h3>
+    <div class="price">¥37.00 <s>—</s></div>
+    <div class="meta">史低 $0.00 · 现价 $5.66（美元零售）</div>
+    <div class="meta">评价 16,417 · 好评 92% <a class="gg" href="https://gg.deals/game/ghostrunner/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="13.2"
+  data-discount="85" data-reviews="33638">
+  <a class="cover" href="https://store.steampowered.com/app/262060/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/262060/ab08721cad650a1a7aa2e57f9bdf318b71c43c38/capsule_231x87.jpg?t=1789168187" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-85%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/262060/" target="_blank" rel="noopener">暗黑地牢 Darkest Dungeon</a></h3>
+    <div class="price">¥13.20 <s>¥88.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $2.94（美元零售）</div>
+    <div class="meta">评价 33,638 · 好评 91% <a class="gg" href="https://gg.deals/game/darkest-dungeon/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="8.4"
+  data-discount="85" data-reviews="3934">
+  <a class="cover" href="https://store.steampowered.com/app/686200/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686200/capsule_231x87_schinese.jpg?t=1725308354" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-85%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/686200/" target="_blank" rel="noopener">破门而入：行动小队</a></h3>
+    <div class="price">¥8.40 <s>¥56.00</s></div>
+    <div class="meta">史低 $1.00 · 现价 $2.09（美元零售）</div>
+    <div class="meta">评价 3,934 · 好评 94% <a class="gg" href="https://gg.deals/game/door-kickers-action-squad/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="10.8"
+  data-discount="85" data-reviews="3262">
+  <a class="cover" href="https://store.steampowered.com/app/248390/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/248390/capsule_231x87.jpg?t=1797489455" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-85%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/248390/" target="_blank" rel="noopener">Craft The World</a></h3>
+    <div class="price">¥10.80 <s>¥72.00</s></div>
+    <div class="meta">史低 $2.46 · 现价 $2.84（美元零售）</div>
+    <div class="meta">评价 3,262 · 好评 90% <a class="gg" href="https://gg.deals/game/craft-the-world/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="13.3"
+  data-discount="81" data-reviews="70322">
+  <a class="cover" href="https://store.steampowered.com/app/242760/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/capsule_231x87.jpg?t=1699381053" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-81%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/242760/" target="_blank" rel="noopener">The Forest</a></h3>
+    <div class="price">¥13.30 <s>¥70.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $3.79（美元零售）</div>
+    <div class="meta">评价 70,322 · 好评 93% <a class="gg" href="https://gg.deals/game/the-forest/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="16.6"
+  data-discount="80" data-reviews="12206">
+  <a class="cover" href="https://store.steampowered.com/app/379720/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379720/capsule_231x87.jpg?t=1750784856" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/379720/" target="_blank" rel="noopener">DOOM</a></h3>
+    <div class="price">¥16.60 <s>¥83.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $3.32（美元零售）</div>
+    <div class="meta">评价 12,206 · 好评 91% <a class="gg" href="https://gg.deals/game/doom/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="24.4"
+  data-discount="80" data-reviews="10160">
+  <a class="cover" href="https://store.steampowered.com/app/493340/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/493340/capsule_231x87.jpg?t=1782480201" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/493340/" target="_blank" rel="noopener">过山车之星</a></h3>
+    <div class="price">¥24.40 <s>¥122.00</s></div>
+    <div class="meta">史低 $1.72 · 现价 $7.19（美元零售）</div>
+    <div class="meta">评价 10,160 · 好评 90% <a class="gg" href="https://gg.deals/game/planet-coaster/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="15.2"
+  data-discount="80" data-reviews="5180">
+  <a class="cover" href="https://store.steampowered.com/app/512900/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/512900/capsule_231x87_schinese.jpg?t=1758274145" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/512900/" target="_blank" rel="noopener">Streets of Rogue</a></h3>
+    <div class="price">¥15.20 <s>¥76.00</s></div>
+    <div class="meta">史低 $1.89 · 现价 $3.15（美元零售）</div>
+    <div class="meta">评价 5,180 · 好评 95% <a class="gg" href="https://gg.deals/game/streets-of-rogue/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="19.6"
+  data-discount="80" data-reviews="2070">
+  <a class="cover" href="https://store.steampowered.com/app/47780/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47780/capsule_231x87.jpg?t=1782255426" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/47780/" target="_blank" rel="noopener">Dead Space™ 2</a></h3>
+    <div class="price">¥19.60 <s>¥98.00</s></div>
+    <div class="meta">史低 $1.00 · 现价 $3.99（美元零售）</div>
+    <div class="meta">评价 2,070 · 好评 92% <a class="gg" href="https://gg.deals/game/dead-space-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="27.6"
+  data-discount="80" data-reviews="1878">
+  <a class="cover" href="https://store.steampowered.com/app/805550/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/805550/capsule_231x87.jpg?t=1793287213" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-80%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/805550/" target="_blank" rel="noopener">神力科莎：竞速 Assetto Corsa Competizione</a></h3>
+    <div class="price">¥27.60 <s>¥138.00</s></div>
+    <div class="meta">史低 $2.10 · 现价 $6.04（美元零售）</div>
+    <div class="meta">评价 1,878 · 好评 91% <a class="gg" href="https://gg.deals/game/assetto-corsa-competizione/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="23.24"
+  data-discount="75" data-reviews="53487">
+  <a class="cover" href="https://store.steampowered.com/app/227300/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_231x87.jpg?t=1797325380" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/227300/" target="_blank" rel="noopener">Euro Truck Simulator 2</a></h3>
+    <div class="price">¥23.24 <s>¥92.99</s></div>
+    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 53,487 · 好评 96% <a class="gg" href="https://gg.deals/game/euro-truck-simulator-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="37.0"
+  data-discount="75" data-reviews="39149">
+  <a class="cover" href="https://store.steampowered.com/app/601150/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/capsule_231x87.jpg?t=1790215341" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/601150/" target="_blank" rel="noopener">Devil May Cry 5</a></h3>
+    <div class="price">¥37.00 <s>¥148.00</s></div>
+    <div class="meta">史低 $3.69 · 现价 $5.99（美元零售）</div>
+    <div class="meta">评价 39,149 · 好评 96% <a class="gg" href="https://gg.deals/game/devil-may-cry-5/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="37.25"
+  data-discount="75" data-reviews="31350">
+  <a class="cover" href="https://store.steampowered.com/app/264710/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/capsule_231x87_schinese.jpg?t=1797241335" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/264710/" target="_blank" rel="noopener">Subnautica - 深海迷航</a></h3>
+    <div class="price">¥37.25 <s>¥149.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 31,350 · 好评 96% <a class="gg" href="https://gg.deals/game/subnautica/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="24.75"
+  data-discount="75" data-reviews="18021">
+  <a class="cover" href="https://store.steampowered.com/app/48700/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48700/capsule_231x87.jpg?t=1750147149" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/48700/" target="_blank" rel="noopener">Mount &amp; Blade: Warband</a></h3>
+    <div class="price">¥24.75 <s>¥99.00</s></div>
+    <div class="meta">史低 $1.29 · 现价 $3.65（美元零售）</div>
+    <div class="meta">评价 18,021 · 好评 97% <a class="gg" href="https://gg.deals/game/mount-blade-warband/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="49.5"
+  data-discount="75" data-reviews="16604">
+  <a class="cover" href="https://store.steampowered.com/app/1196590/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/capsule_231x87.jpg?t=1776927117" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1196590/" target="_blank" rel="noopener">Resident Evil Village</a></h3>
+    <div class="price">¥49.50 <s>¥198.00</s></div>
+    <div class="meta">史低 $6.79 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 16,604 · 好评 95% <a class="gg" href="https://gg.deals/game/resident-evil-village/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="22.5"
+  data-discount="75" data-reviews="15226">
+  <a class="cover" href="https://store.steampowered.com/app/412830/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412830/capsule_231x87_schinese.jpg?t=1715703398" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/412830/" target="_blank" rel="noopener">STEINS;GATE</a></h3>
+    <div class="price">¥22.50 <s>¥90.00</s></div>
+    <div class="meta">史低 $2.99 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 15,226 · 好评 97% <a class="gg" href="https://gg.deals/game/steins-gate/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="67.0"
+  data-discount="75" data-reviews="13907">
+  <a class="cover" href="https://store.steampowered.com/app/594570/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594570/capsule_231x87.jpg?t=1780389571" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/594570/" target="_blank" rel="noopener">全面战争：战锤2</a></h3>
+    <div class="price">¥67.00 <s>¥268.00</s></div>
+    <div class="meta">史低 $10.32 · 现价 $13.01（美元零售）</div>
+    <div class="meta">评价 13,907 · 好评 91% <a class="gg" href="https://gg.deals/game/total-war-warhammer-ii/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="23.24"
+  data-discount="75" data-reviews="5421">
+  <a class="cover" href="https://store.steampowered.com/app/270880/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/270880/8809b200b3ebdd7fbcdbfdbe6c8f91b2c0ce93df/capsule_231x87.jpg?t=1797427581" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/270880/" target="_blank" rel="noopener">American Truck Simulator</a></h3>
+    <div class="price">¥23.24 <s>¥92.99</s></div>
+    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 5,421 · 好评 94% <a class="gg" href="https://gg.deals/game/american-truck-simulator/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="19.0"
+  data-discount="75" data-reviews="3959">
+  <a class="cover" href="https://store.steampowered.com/app/244210/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/d63fc060c13548861637663b085339a4d9a37781/capsule_231x87.jpg?t=1793288663" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/244210/" target="_blank" rel="noopener">神力科莎 Assetto Corsa</a></h3>
+    <div class="price">¥19.00 <s>¥76.00</s></div>
+    <div class="meta">史低 $1.54 · 现价 $3.76（美元零售）</div>
+    <div class="meta">评价 3,959 · 好评 90% <a class="gg" href="https://gg.deals/game/assetto-corsa/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="13.0"
+  data-discount="75" data-reviews="2854">
+  <a class="cover" href="https://store.steampowered.com/app/572890/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/572890/capsule_231x87_schinese.jpg?t=1781274905" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/572890/" target="_blank" rel="noopener">野餐大冒险</a></h3>
+    <div class="price">¥13.00 <s>¥52.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $3.24（美元零售）</div>
+    <div class="meta">评价 2,854 · 好评 96% <a class="gg" href="https://gg.deals/game/pikuniku/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="0"
+  data-discount="75" data-reviews="1601">
+  <a class="cover" href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/819030/capsule_231x87.jpg?t=1715703414" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">STEINS;GATE ELITE</a></h3>
+    <div class="price">¥0.00 <s>¥310.00</s></div>
+    <div class="meta">史低 $11.99 · 现价 $14.99（美元零售）</div>
+    <div class="meta">评价 1,601 · 好评 90% <a class="gg" href="https://gg.deals/game/steins-gate-elite/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.7"
+  data-discount="74" data-reviews="5608">
+  <a class="cover" href="https://store.steampowered.com/app/312520/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312520/capsule_231x87_schinese.jpg?t=1793911550" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-74%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/312520/" target="_blank" rel="noopener">雨世界</a></h3>
+    <div class="price">¥38.70 <s>—</s></div>
+    <div class="meta">史低 $1.99 · 现价 $8.89（美元零售）</div>
+    <div class="meta">评价 5,608 · 好评 90% <a class="gg" href="https://gg.deals/game/rain-world/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="17.4"
+  data-discount="70" data-reviews="82886">
+  <a class="cover" href="https://store.steampowered.com/app/477160/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/0d8220d5231873cc41b2f4b7bc8c57b3b07fdf08/capsule_231x87_alt_assets_27_schinese.jpg?t=1796319927" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/477160/" target="_blank" rel="noopener">人类一败涂地 / Human Fall Flat</a></h3>
+    <div class="price">¥17.40 <s>¥58.00</s></div>
+    <div class="meta">史低 $1.00 · 现价 $4.74（美元零售）</div>
+    <div class="meta">评价 82,886 · 好评 93% <a class="gg" href="https://gg.deals/game/human-fall-flat/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="17.7"
+  data-discount="70" data-reviews="19524">
+  <a class="cover" href="https://store.steampowered.com/app/1227890/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1227890/capsule_231x87_schinese.jpg?t=1797045849" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1227890/" target="_blank" rel="noopener">夏日狂想曲：乡间的难忘回忆</a></h3>
+    <div class="price">¥17.70 <s>¥59.00</s></div>
+    <div class="meta">史低 $2.39 · 现价 $5.99（美元零售）</div>
+    <div class="meta">评价 19,524 · 好评 92% <a class="gg" href="https://gg.deals/game/summer-memories/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="34.2"
+  data-discount="70" data-reviews="5849">
+  <a class="cover" href="https://store.steampowered.com/app/460790/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460790/capsule_231x87.jpg?t=1763677459" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-70%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/460790/" target="_blank" rel="noopener">Bayonetta</a></h3>
+    <div class="price">¥34.20 <s>¥114.00</s></div>
+    <div class="meta">史低 $3.72 · 现价 $5.18（美元零售）</div>
+    <div class="meta">评价 5,849 · 好评 91% <a class="gg" href="https://gg.deals/game/bayonetta/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.94"
+  data-discount="67" data-reviews="16154">
+  <a class="cover" href="https://store.steampowered.com/app/860510/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/860510/capsule_231x87.jpg?t=1730127763" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-67%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/860510/" target="_blank" rel="noopener">小小梦魇2</a></h3>
+    <div class="price">¥38.94 <s>¥118.00</s></div>
+    <div class="meta">史低 $2.70 · 现价 $8.87（美元零售）</div>
+    <div class="meta">评价 16,154 · 好评 90% <a class="gg" href="https://gg.deals/game/little-nightmares-ii/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="27.2"
+  data-discount="66" data-reviews="22371">
+  <a class="cover" href="https://store.steampowered.com/app/568220/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/568220/capsule_231x87.jpg?t=1636694188" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-66%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/568220/" target="_blank" rel="noopener">Lobotomy Corporation | Monster Management Simulation</a></h3>
+    <div class="price">¥27.20 <s>¥80.00</s></div>
+    <div class="meta">史低 $7.49 · 现价 $8.49（美元零售）</div>
+    <div class="meta">评价 22,371 · 好评 96% <a class="gg" href="https://gg.deals/game/lobotomy-corporation-monster-management-simulation/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="23.8"
+  data-discount="66" data-reviews="19124">
+  <a class="cover" href="https://store.steampowered.com/app/508440/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-66%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/508440/" target="_blank" rel="noopener">Totally Accurate Battle Simulator</a></h3>
+    <div class="price">¥23.80 <s>¥70.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $4.96（美元零售）</div>
+    <div class="meta">评价 19,124 · 好评 97% <a class="gg" href="https://gg.deals/game/totally-accurate-battle-simulator/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="13.3"
+  data-discount="65" data-reviews="21330">
+  <a class="cover" href="https://store.steampowered.com/app/553640/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553640/capsule_231x87.jpg?t=1726730514" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/553640/" target="_blank" rel="noopener">ICEY</a></h3>
+    <div class="price">¥13.30 <s>¥38.00</s></div>
+    <div class="meta">史低 $2.19 · 现价 $2.89（美元零售）</div>
+    <div class="meta">评价 21,330 · 好评 91% <a class="gg" href="https://gg.deals/game/icey/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="22.4"
+  data-discount="65" data-reviews="16367">
+  <a class="cover" href="https://store.steampowered.com/app/8870/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8870/dadbf3c42fcaf90553af21248b121d7c7b498829/capsule_231x87_alt_assets_0_schinese.jpg?t=1797276202" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/8870/" target="_blank" rel="noopener">生化奇兵：无限</a></h3>
+    <div class="price">¥22.40 <s>¥64.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $2.99（美元零售）</div>
+    <div class="meta">评价 16,367 · 好评 92% <a class="gg" href="https://gg.deals/game/bioshock-infinite/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="53.2"
+  data-discount="65" data-reviews="6997">
+  <a class="cover" href="https://store.steampowered.com/app/324160/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/324160/15acf6c435c47abbb48078793f7bb80b7a2d67be/capsule_231x87.jpg?t=1777413875" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/324160/" target="_blank" rel="noopener">CLANNAD</a></h3>
+    <div class="price">¥53.20 <s>¥152.00</s></div>
+    <div class="meta">史低 $13.49 · 现价 $15.74（美元零售）</div>
+    <div class="meta">评价 6,997 · 好评 99% <a class="gg" href="https://gg.deals/game/clannad/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.15"
+  data-discount="65" data-reviews="5191">
+  <a class="cover" href="https://store.steampowered.com/app/1235140/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1235140/capsule_231x87_schinese.jpg?t=1797348774" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1235140/" target="_blank" rel="noopener">人中之龙7　光与暗的去向　国际版</a></h3>
+    <div class="price">¥38.15 <s>¥109.00</s></div>
+    <div class="meta">史低 $3.60 · 现价 $6.05（美元零售）</div>
+    <div class="meta">评价 5,191 · 好评 90% <a class="gg" href="https://gg.deals/game/yakuza-like-a-dragon/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="24.5"
+  data-discount="65" data-reviews="2974">
+  <a class="cover" href="https://store.steampowered.com/app/1488200/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1488200/capsule_231x87_schinese.jpg?t=1797601585" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-65%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1488200/" target="_blank" rel="noopener">战争交响曲：尼菲林传奇</a></h3>
+    <div class="price">¥24.50 <s>¥70.00</s></div>
+    <div class="meta">史低 $1.00 · 现价 $6.99（美元零售）</div>
+    <div class="meta">评价 2,974 · 好评 95% <a class="gg" href="https://gg.deals/game/symphony-of-war-the-nephilim-saga/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="69.3"
+  data-discount="61" data-reviews="5423">
+  <a class="cover" href="https://store.steampowered.com/app/1040200/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1040200/1ea0d2730dd8f54641d6a8ff436f55b282d8560a/capsule_231x87.jpg?t=1790922726" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-61%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1040200/" target="_blank" rel="noopener">Crime Scene Cleaner</a></h3>
+    <div class="price">¥69.30 <s>—</s></div>
+    <div class="meta">史低 $12.73 · 现价 $19.49（美元零售）</div>
+    <div class="meta">评价 5,423 · 好评 96% <a class="gg" href="https://gg.deals/game/crime-scene-cleaner/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="39.2"
+  data-discount="60" data-reviews="17578">
+  <a class="cover" href="https://store.steampowered.com/app/418370/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/418370/" target="_blank" rel="noopener">Resident Evil 7 Biohazard</a></h3>
+    <div class="price">¥39.20 <s>¥98.00</s></div>
+    <div class="meta">史低 $3.99 · 现价 $6.39（美元零售）</div>
+    <div class="meta">评价 17,578 · 好评 95% <a class="gg" href="https://gg.deals/game/resident-evil-7-biohazard/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="36.0"
+  data-discount="60" data-reviews="13564">
+  <a class="cover" href="https://store.steampowered.com/app/233860/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/233860/" target="_blank" rel="noopener">Kenshi</a></h3>
+    <div class="price">¥36.00 <s>¥90.00</s></div>
+    <div class="meta">史低 $6.00 · 现价 $11.99（美元零售）</div>
+    <div class="meta">评价 13,564 · 好评 95% <a class="gg" href="https://gg.deals/game/kenshi/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="16.8"
+  data-discount="60" data-reviews="5933">
+  <a class="cover" href="https://store.steampowered.com/app/420530/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420530/capsule_231x87.jpg?t=1785326211" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/420530/" target="_blank" rel="noopener">OneShot</a></h3>
+    <div class="price">¥16.80 <s>¥42.00</s></div>
+    <div class="meta">史低 $1.50 · 现价 $3.99（美元零售）</div>
+    <div class="meta">评价 5,933 · 好评 98% <a class="gg" href="https://gg.deals/game/oneshot/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="27.2"
+  data-discount="60" data-reviews="5893">
+  <a class="cover" href="https://store.steampowered.com/app/1049410/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049410/capsule_231x87_schinese.jpg?t=1755294276" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1049410/" target="_blank" rel="noopener">超阈限空间 Superliminal</a></h3>
+    <div class="price">¥27.20 <s>¥68.00</s></div>
+    <div class="meta">史低 $5.12 · 现价 $6.30（美元零售）</div>
+    <div class="meta">评价 5,893 · 好评 96% <a class="gg" href="https://gg.deals/game/superliminal/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="79.2"
+  data-discount="60" data-reviews="5313">
+  <a class="cover" href="https://store.steampowered.com/app/1971650/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1971650/capsule_231x87.jpg?t=1788247720" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1971650/" target="_blank" rel="noopener">歧路旅人 II</a></h3>
+    <div class="price">¥79.20 <s>¥198.00</s></div>
+    <div class="meta">史低 $0.00 · 现价 $23.99（美元零售）</div>
+    <div class="meta">评价 5,313 · 好评 92% <a class="gg" href="https://gg.deals/game/octopath-traveler-ii/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="28.0"
+  data-discount="60" data-reviews="4843">
+  <a class="cover" href="https://store.steampowered.com/app/837470/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-60%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/837470/" target="_blank" rel="noopener">Untitled Goose Game</a></h3>
+    <div class="price">¥28.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $6.99 · 现价 $7.99（美元零售）</div>
+    <div class="meta">评价 4,843 · 好评 95% <a class="gg" href="https://gg.deals/game/untitled-goose-game/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="21.0"
+  data-discount="50" data-reviews="172137">
+  <a class="cover" href="https://store.steampowered.com/app/105600/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/capsule_231x87.jpg?t=1792530636" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/105600/" target="_blank" rel="noopener">Terraria</a></h3>
+    <div class="price">¥21.00 <s>¥42.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 172,137 · 好评 98% <a class="gg" href="https://gg.deals/game/terraria/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="134.0"
+  data-discount="50" data-reviews="103359">
+  <a class="cover" href="https://store.steampowered.com/app/814380/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_231x87.jpg?t=1762888662" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/814380/" target="_blank" rel="noopener">Sekiro™: Shadows Die Twice - GOTY Edition</a></h3>
+    <div class="price">¥134.00 <s>¥268.00</s></div>
+    <div class="meta">史低 $26.99 · 现价 $29.99（美元零售）</div>
+    <div class="meta">评价 103,359 · 好评 96% <a class="gg" href="https://gg.deals/game/sekiro-shadows-die-twice/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="40.0"
+  data-discount="50" data-reviews="55700">
+  <a class="cover" href="https://store.steampowered.com/app/588650/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/capsule_231x87.jpg?t=1796953849" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/588650/" target="_blank" rel="noopener">Dead Cells</a></h3>
+    <div class="price">¥40.00 <s>¥80.00</s></div>
+    <div class="meta">史低 $4.99 · 现价 $11.05（美元零售）</div>
+    <div class="meta">评价 55,700 · 好评 97% <a class="gg" href="https://gg.deals/game/dead-cells/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="40.0"
+  data-discount="50" data-reviews="52721">
+  <a class="cover" href="https://store.steampowered.com/app/1868140/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/cfdc3d184fb5f3cbf9fff9b25bb1bce6f1baf673/capsule_231x87.jpg?t=1791478061" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1868140/" target="_blank" rel="noopener">潜水员戴夫 DAVE THE DIVER</a></h3>
+    <div class="price">¥40.00 <s>¥80.00</s></div>
+    <div class="meta">史低 $6.84 · 现价 $7.55（美元零售）</div>
+    <div class="meta">评价 52,721 · 好评 95% <a class="gg" href="https://gg.deals/game/dave-the-diver/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="18.0"
+  data-discount="50" data-reviews="34878">
+  <a class="cover" href="https://store.steampowered.com/app/4000/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1796661749" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/4000/" target="_blank" rel="noopener">Garry&#x27;s Mod</a></h3>
+    <div class="price">¥18.00 <s>¥36.00</s></div>
+    <div class="meta">史低 $2.49 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 34,878 · 好评 96% <a class="gg" href="https://gg.deals/game/garry-s-mod/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="35.0"
+  data-discount="50" data-reviews="17447">
+  <a class="cover" href="https://store.steampowered.com/app/1147560/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1147560/capsule_231x87.jpg?t=1774420210" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1147560/" target="_blank" rel="noopener">小骨：英雄杀手(Skul: The Hero Slayer)</a></h3>
+    <div class="price">¥35.00 <s>¥70.00</s></div>
+    <div class="meta">史低 $8.21 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 17,447 · 好评 91% <a class="gg" href="https://gg.deals/game/skul-the-hero-slayer/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="58.0"
+  data-discount="50" data-reviews="12511">
+  <a class="cover" href="https://store.steampowered.com/app/1066890/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1066890/capsule_231x87.jpg?t=1781533387" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1066890/" target="_blank" rel="noopener">Automobilista 2</a></h3>
+    <div class="price">¥58.00 <s>¥116.00</s></div>
+    <div class="meta">史低 $3.99 · 现价 $19.99（美元零售）</div>
+    <div class="meta">评价 12,511 · 好评 91% <a class="gg" href="https://gg.deals/game/automobilista-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="40.0"
+  data-discount="50" data-reviews="11263">
+  <a class="cover" href="https://store.steampowered.com/app/1931770/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87_schinese.jpg?t=1797432275" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1931770/" target="_blank" rel="noopener">巴别塔圣歌</a></h3>
+    <div class="price">¥40.00 <s>¥80.00</s></div>
+    <div class="meta">史低 $7.60 · 现价 $9.48（美元零售）</div>
+    <div class="meta">评价 11,263 · 好评 98% <a class="gg" href="https://gg.deals/game/chants-of-sennaar/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="19.0"
+  data-discount="50" data-reviews="8864">
+  <a class="cover" href="https://store.steampowered.com/app/1948280/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1948280/capsule_231x87.jpg?t=1769357052" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1948280/" target="_blank" rel="noopener">Stacklands</a></h3>
+    <div class="price">¥19.00 <s>¥38.00</s></div>
+    <div class="meta">史低 $3.49 · 现价 $3.99（美元零售）</div>
+    <div class="meta">评价 8,864 · 好评 96% <a class="gg" href="https://gg.deals/game/stacklands/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="18.0"
+  data-discount="50" data-reviews="5157">
+  <a class="cover" href="https://store.steampowered.com/app/458710/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/458710/3ad95db9f55d74d12149ab868d1b2b308200baa6/capsule_231x87.jpg?t=1797535708" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/458710/" target="_blank" rel="noopener">Kingdom Rush Frontiers - Tower Defense</a></h3>
+    <div class="price">¥18.00 <s>¥36.00</s></div>
+    <div class="meta">史低 $2.49 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 5,157 · 好评 97% <a class="gg" href="https://gg.deals/game/kingdom-rush-frontiers/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="24.0"
+  data-discount="50" data-reviews="3309">
+  <a class="cover" href="https://store.steampowered.com/app/410900/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/410900/capsule_231x87_schinese.jpg?t=1790916245" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/410900/" target="_blank" rel="noopener">Forts</a></h3>
+    <div class="price">¥24.00 <s>¥48.00</s></div>
+    <div class="meta">史低 $6.00 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 3,309 · 好评 90% <a class="gg" href="https://gg.deals/game/forts/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="162.0"
+  data-discount="50" data-reviews="3225">
+  <a class="cover" href="https://store.steampowered.com/app/1072420/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1072420/capsule_231x87_schinese.jpg?t=1775724306" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1072420/" target="_blank" rel="noopener">勇者斗恶龙 创世小玩家2 破坏神席德与空荡岛</a></h3>
+    <div class="price">¥162.00 <s>¥324.00</s></div>
+    <div class="meta">史低 $21.25 · 现价 $24.99（美元零售）</div>
+    <div class="meta">评价 3,225 · 好评 94% <a class="gg" href="https://gg.deals/game/dragon-quest-builders-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.0"
+  data-discount="50" data-reviews="2981">
+  <a class="cover" href="https://store.steampowered.com/app/337320/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/337320/capsule_231x87.jpg?t=1747124279" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/337320/" target="_blank" rel="noopener">Paint the Town Red</a></h3>
+    <div class="price">¥38.00 <s>¥76.00</s></div>
+    <div class="meta">史低 $4.99 · 现价 $7.30（美元零售）</div>
+    <div class="meta">评价 2,981 · 好评 97% <a class="gg" href="https://gg.deals/game/paint-the-town-red/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="64.5"
+  data-discount="50" data-reviews="2860">
+  <a class="cover" href="https://store.steampowered.com/app/2106840/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2106840/capsule_231x87.jpg?t=1776154854" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2106840/" target="_blank" rel="noopener">灵视异闻 FILE23 本所七大不可思议</a></h3>
+    <div class="price">¥64.50 <s>¥129.00</s></div>
+    <div class="meta">史低 $7.99 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 2,860 · 好评 96% <a class="gg" href="https://gg.deals/game/paranormasight-the-seven-mysteries-of-honjo/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="9.0"
+  data-discount="50" data-reviews="2824">
+  <a class="cover" href="https://store.steampowered.com/app/1145960/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145960/capsule_231x87.jpg?t=1786380455" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1145960/" target="_blank" rel="noopener">The White Door</a></h3>
+    <div class="price">¥9.00 <s>¥18.00</s></div>
+    <div class="meta">史低 $1.19 · 现价 $1.99（美元零售）</div>
+    <div class="meta">评价 2,824 · 好评 96% <a class="gg" href="https://gg.deals/game/the-white-door/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="83.0"
+  data-discount="50" data-reviews="2705">
+  <a class="cover" href="https://store.steampowered.com/app/1958220/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1958220/976b819194e163c7ade8bfe400871fafc9a6dc6c/capsule_231x87.jpg?t=1755886509" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1958220/" target="_blank" rel="noopener">魔女之泉R</a></h3>
+    <div class="price">¥83.00 <s>¥166.00</s></div>
+    <div class="meta">史低 $11.52 · 现价 $17.49（美元零售）</div>
+    <div class="meta">评价 2,705 · 好评 94% <a class="gg" href="https://gg.deals/game/witchspring-r/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="21.0"
+  data-discount="50" data-reviews="2615">
+  <a class="cover" href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239030/capsule_231x87.jpg?t=1678266428" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">Papers, Please</a></h3>
+    <div class="price">¥21.00 <s>¥42.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 2,615 · 好评 93% <a class="gg" href="https://gg.deals/game/papers-please/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="59.5"
+  data-discount="50" data-reviews="2614">
+  <a class="cover" href="https://store.steampowered.com/app/1167630/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167630/592fd402f333d5022f47691dbe49d26c9bae0c6c/capsule_231x87.jpg?t=1797496681" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1167630/" target="_blank" rel="noopener">Teardown</a></h3>
+    <div class="price">¥59.50 <s>¥119.00</s></div>
+    <div class="meta">史低 $11.47 · 现价 $14.99（美元零售）</div>
+    <div class="meta">评价 2,614 · 好评 93% <a class="gg" href="https://gg.deals/game/teardown/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="142.0"
+  data-discount="50" data-reviews="2455">
+  <a class="cover" href="https://store.steampowered.com/app/1295510/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1295510/capsule_231x87_schinese.jpg?t=1774588986" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1295510/" target="_blank" rel="noopener">勇者斗恶龙XI S 寻觅逝去的时光 - Definitive Edition</a></h3>
+    <div class="price">¥142.00 <s>¥284.00</s></div>
+    <div class="meta">史低 $15.99 · 现价 $19.99（美元零售）</div>
+    <div class="meta">评价 2,455 · 好评 92% <a class="gg" href="https://gg.deals/game/dragon-quest-xi-s-echoes-of-an-elusive-age-definitive-edition/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="29.5"
+  data-discount="50" data-reviews="1883">
+  <a class="cover" href="https://store.steampowered.com/app/965680/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/965680/fcd444abd3b9d593bc15a0818dfffc80a1887399/capsule_231x87.jpg?t=1795047260" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/965680/" target="_blank" rel="noopener">Boomerang Fu</a></h3>
+    <div class="price">¥29.50 <s>¥59.00</s></div>
+    <div class="meta">史低 $4.49 · 现价 $7.49（美元零售）</div>
+    <div class="meta">评价 1,883 · 好评 97% <a class="gg" href="https://gg.deals/game/boomerang-fu/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.0"
+  data-discount="50" data-reviews="1581">
+  <a class="cover" href="https://store.steampowered.com/app/286160/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286160/9440aa739a2a10af88545750d10923f50ae34b22/capsule_231x87.jpg?t=1797619990" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/286160/" target="_blank" rel="noopener">Tabletop Simulator</a></h3>
+    <div class="price">¥38.00 <s>¥76.00</s></div>
+    <div class="meta">史低 $7.48 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 1,581 · 好评 92% <a class="gg" href="https://gg.deals/game/tabletop-simulator/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="37.5"
+  data-discount="50" data-reviews="1578">
+  <a class="cover" href="https://store.steampowered.com/app/2162800/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2162800/df2dcbded2b27cbf548e1e970667bbbd02b4f1bf/capsule_231x87_schinese.jpg?t=1796593567" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/2162800/" target="_blank" rel="noopener">异形工厂2</a></h3>
+    <div class="price">¥37.50 <s>¥75.00</s></div>
+    <div class="meta">史低 $8.39 · 现价 $13.50（美元零售）</div>
+    <div class="meta">评价 1,578 · 好评 95% <a class="gg" href="https://gg.deals/game/shapez-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="above" data-price="38.0"
+  data-discount="50" data-reviews="1491">
+  <a class="cover" href="https://store.steampowered.com/app/1033420/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1033420/9bbbc942ab0d65e7ccf8963d668ac8b074491194/capsule_231x87.jpg?t=1797573586" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/1033420/" target="_blank" rel="noopener">9-nine-天色天歌天籁音</a></h3>
+    <div class="price">¥38.00 <s>¥76.00</s></div>
+    <div class="meta">史低 $7.99 · 现价 $9.99（美元零售）</div>
+    <div class="meta">评价 1,491 · 好评 98% <a class="gg" href="https://gg.deals/game/9-nine-episode-2/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article><article class="card" data-kind="unknown" data-price="17.0"
+  data-discount="75" data-reviews="25544">
+  <a class="cover" href="https://store.steampowered.com/app/261570/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261570/capsule_231x87.jpg?t=1667504148" alt="">
+    <span class="badge badge-unknown">史低未知</span>
+    <span class="pct">-75%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/261570/" target="_blank" rel="noopener">Ori and the Blind Forest</a></h3>
+    <div class="price">¥17.00 <s>¥68.00</s></div>
+    <div class="meta">史低 $4.99 · 现价 —（美元零售）</div>
+    <div class="meta">评价 25,544 · 好评 91% <a class="gg" href="https://gg.deals/game/ori-and-the-blind-forest/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
+</article>
+</section></main>
+<footer>
+  史低判定基于美元零售价（GG.deals 无中国区数据）：现价 ≤ 历史最低零售价为平史低；
+  低于此前历次扫描记录的史低才标新史低，首次扫描到的史低一律标平史低。
+  人民币价为 Steam 国区现价，评价数/好评率为 Steam 搜索页口径。已排除 Steam / Epic / Notion 已拥有的游戏。
+  价格数据来源：<a href="https://gg.deals" target="_blank" rel="noopener">GG.deals</a>。
+</footer>
+<script>
+const grid=document.getElementById('grid');
+const cards=[...grid.children];
+let chip='all';
+function apply(){
+  let shown=0;
+  for(const c of cards){
+    const price=parseFloat(c.dataset.price||'0');
+    const ok=chip==='all'||(chip==='new'&&c.dataset.kind==='new')||(chip==='at'&&c.dataset.kind==='at')||(chip==='le50'&&price<=50)||(chip==='le100'&&price<=100);
+    c.style.display=ok?'':'none'; if(ok)shown++;
+  }
+  document.getElementById('shown').textContent='显示 '+shown+' 款';
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  chip=b.dataset.chip;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));
+  apply();
+}));
+document.querySelector('.chip').classList.add('active');
+document.getElementById('sort').addEventListener('change',e=>{
+  const key=e.target.value;
+  const sorted=[...cards].sort((a,b)=>key==='price'
+    ? parseFloat(a.dataset.price)-parseFloat(b.dataset.price)
+    : parseFloat(b.dataset[key])-parseFloat(a.dataset[key]));
+  sorted.forEach(c=>grid.appendChild(c));
+});
+apply();
+let lastY=window.scrollY;
+addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(y>140&&y>lastY+4)document.body.classList.add('header-hidden');
+  else if(y<lastY-4||y<=140)document.body.classList.remove('header-hidden');
+  lastY=y;
+},{passive:true});
+</script>
+</body>
+</html>
