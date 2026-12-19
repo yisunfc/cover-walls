@@ -24,7 +24,7 @@ main{padding:8px 20px 28px}
 .card{background:rgba(23,32,46,.85);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-3px);border-color:rgba(212,169,78,.55)}
 .cover{position:relative;display:block}
-.cover img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover;background:#17202e}
+.cover img{display:block;width:100%;aspect-ratio:616/353;object-fit:cover;background:#17202e}
 .badge{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(13,17,23,.82);color:var(--muted)}
 .badge-new{background:var(--gold);color:#1a1405}
 .badge-at{background:#2e7d4f;color:#eafff2}
@@ -47,9 +47,9 @@ footer a{color:var(--accent)}
 <header>
   <div class="eyebrow">个人游戏记录 · 史低扫描</div>
   <h1>Steam 史低扫描</h1>
-  <div class="stats">更新于 2026-12-19 16:10 · 扫描候选 600 款 · 符合筛选 132 款 · 新史低 13 · 平史低 32<br>筛选：折扣 ≥50% · 评价 ≥1,000 · 好评 ≥90% · 排除已拥有</div>
+  <div class="stats">更新于 2026-12-19 16:33 · 扫描候选 600 款 · 符合筛选 131 款 · 新史低 13 · 平史低 32<br>筛选：折扣 ≥50% · 评价 ≥1,000 · 好评 ≥90% · 排除已拥有</div>
 </header>
-<nav class="chips"><button class="chip" data-chip="all">全部 132</button><button class="chip" data-chip="new">新史低 13</button><button class="chip" data-chip="at">平史低 32</button><button class="chip" data-chip="le50">≤¥50 108</button><button class="chip" data-chip="le100">≤¥100 124</button></nav>
+<nav class="chips"><button class="chip" data-chip="all">全部 131</button><button class="chip" data-chip="new">新史低 13</button><button class="chip" data-chip="at">平史低 32</button><button class="chip" data-chip="le50">≤¥50 107</button><button class="chip" data-chip="le100">≤¥100 123</button></nav>
 <div class="toolbar"><label>排序 <select id="sort">
   <option value="discount">折扣最高</option>
   <option value="reviews">评价最多</option>
@@ -59,7 +59,9 @@ footer a{color:var(--accent)}
 <article class="card" data-kind="new" data-price="10.8"
   data-discount="90" data-reviews="14889">
   <a class="cover" href="https://store.steampowered.com/app/361420/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/7d4b9d3d63fba4a91535a30dc636e98ba81b7f28/capsule_231x87_alt_assets_0.jpg?t=1797445319" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/361420/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/361420/7d4b9d3d63fba4a91535a30dc636e98ba81b7f28/capsule_231x87_alt_assets_0.jpg?t=1797445319"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -70,9 +72,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 14,889 · 好评 90% <a class="gg" href="https://gg.deals/game/astroneer/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="25.0"
-  data-discount="90" data-reviews="14618">
+  data-discount="90" data-reviews="14615">
   <a class="cover" href="https://store.steampowered.com/app/996580/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/996580/capsule_231x87.jpg?t=1797034079" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/996580/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/996580/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/996580/capsule_231x87.jpg?t=1797034079"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -80,12 +84,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/996580/" target="_blank" rel="noopener">Spyro™ Reignited Trilogy</a></h3>
     <div class="price">¥25.00 <s>¥250.00</s></div>
     <div class="meta">史低 $3.99 · 现价 $3.99（美元零售）</div>
-    <div class="meta">评价 14,618 · 好评 92% <a class="gg" href="https://gg.deals/game/spyro-reignited-trilogy/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
+    <div class="meta">评价 14,615 · 好评 92% <a class="gg" href="https://gg.deals/game/spyro-reignited-trilogy/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="19.8"
-  data-discount="90" data-reviews="6952">
+  data-discount="90" data-reviews="6954">
   <a class="cover" href="https://store.steampowered.com/app/535930/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/capsule_231x87_schinese.jpg?t=1763648286" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/535930/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/535930/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/535930/capsule_231x87_schinese.jpg?t=1763648286"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -93,12 +99,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/535930/" target="_blank" rel="noopener">双点医院</a></h3>
     <div class="price">¥19.80 <s>¥198.00</s></div>
     <div class="meta">史低 $0.00 · 现价 $2.99（美元零售）</div>
-    <div class="meta">评价 6,952 · 好评 90% <a class="gg" href="https://gg.deals/game/two-point-hospital/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
+    <div class="meta">评价 6,954 · 好评 90% <a class="gg" href="https://gg.deals/game/two-point-hospital/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="9.9"
   data-discount="90" data-reviews="5244">
   <a class="cover" href="https://store.steampowered.com/app/1336490/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/e096d0420b06c3513ceb1c2220b9357822b92586/capsule_231x87_schinese.jpg?t=1797516394" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1336490/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1336490/e096d0420b06c3513ceb1c2220b9357822b92586/capsule_231x87_schinese.jpg?t=1797516394"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -109,9 +117,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 5,244 · 好评 92% <a class="gg" href="https://gg.deals/game/against-the-storm/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="7.0"
-  data-discount="90" data-reviews="1549">
+  data-discount="90" data-reviews="1550">
   <a class="cover" href="https://store.steampowered.com/app/1054490/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1054490/be70f4db0cfe1eab390831c2648e2862ae02857f/capsule_231x87_schinese.jpg?t=1793267658" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1054490/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1054490/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1054490/be70f4db0cfe1eab390831c2648e2862ae02857f/capsule_231x87_schinese.jpg?t=1793267658"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -119,12 +129,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1054490/" target="_blank" rel="noopener">WINGSPAN (展翅翱翔)</a></h3>
     <div class="price">¥7.00 <s>¥70.00</s></div>
     <div class="meta">史低 $1.99 · 现价 $1.99（美元零售）</div>
-    <div class="meta">评价 1,549 · 好评 95% <a class="gg" href="https://gg.deals/game/wingspan/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
+    <div class="meta">评价 1,550 · 好评 95% <a class="gg" href="https://gg.deals/game/wingspan/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="37.0"
-  data-discount="89" data-reviews="16417">
+  data-discount="89" data-reviews="16418">
   <a class="cover" href="https://store.steampowered.com/app/1139900/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1139900/928964a6c20e9d889f76bad0508e81d9b6ac4a5a/capsule_231x87.jpg?t=1793370755" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1139900/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1139900/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1139900/928964a6c20e9d889f76bad0508e81d9b6ac4a5a/capsule_231x87.jpg?t=1793370755"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-89%</span>
   </a>
@@ -132,12 +144,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1139900/" target="_blank" rel="noopener">Ghostrunner - 幽灵行者</a></h3>
     <div class="price">¥37.00 <s>—</s></div>
     <div class="meta">史低 $0.00 · 现价 $5.66（美元零售）</div>
-    <div class="meta">评价 16,417 · 好评 92% <a class="gg" href="https://gg.deals/game/ghostrunner/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
+    <div class="meta">评价 16,418 · 好评 92% <a class="gg" href="https://gg.deals/game/ghostrunner/" target="_blank" rel="noopener">GG.deals</a> · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB 核对</a></div>
   </div>
 </article><article class="card" data-kind="new" data-price="10.8"
   data-discount="85" data-reviews="3252">
   <a class="cover" href="https://store.steampowered.com/app/1328840/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328840/capsule_231x87.jpg?t=1796927510" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328840/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1328840/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1328840/capsule_231x87.jpg?t=1796927510"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-85%</span>
   </a>
@@ -150,7 +164,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="19.0"
   data-discount="75" data-reviews="6205">
   <a class="cover" href="https://store.steampowered.com/app/673950/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/673950/35df1b4508d8c1d1ef867f450662f44ff1273d04/capsule_231x87.jpg?t=1791993129" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/673950/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/673950/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/673950/35df1b4508d8c1d1ef867f450662f44ff1273d04/capsule_231x87.jpg?t=1791993129"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -163,7 +179,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="18.56"
   data-discount="68" data-reviews="13214">
   <a class="cover" href="https://store.steampowered.com/app/1216710/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1216710/401f50e61e8af02e39ec09358aa4d903a933b6e5/capsule_231x87_schinese.jpg?t=1786026107" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1216710/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1216710/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1216710/401f50e61e8af02e39ec09358aa4d903a933b6e5/capsule_231x87_schinese.jpg?t=1786026107"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-68%</span>
   </a>
@@ -176,7 +194,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="132.0"
   data-discount="60" data-reviews="1328">
   <a class="cover" href="https://store.steampowered.com/app/1811950/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811950/capsule_231x87.jpg?t=1738816939" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811950/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1811950/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811950/capsule_231x87.jpg?t=1738816939"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -189,7 +209,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="17.86"
   data-discount="53" data-reviews="5823">
   <a class="cover" href="https://store.steampowered.com/app/1955830/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1955830/8c29af3f50f996040801a026eab228a5888bb29c/capsule_231x87_schinese.jpg?t=1793184106" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1955830/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1955830/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1955830/8c29af3f50f996040801a026eab228a5888bb29c/capsule_231x87_schinese.jpg?t=1793184106"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-53%</span>
   </a>
@@ -202,7 +224,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="79.0"
   data-discount="50" data-reviews="2301">
   <a class="cover" href="https://store.steampowered.com/app/2185060/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2185060/5841100b4e5a32722697bec9d46fe9db43caa53f/capsule_231x87_alt_assets_5.jpg?t=1797527265" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2185060/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2185060/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2185060/5841100b4e5a32722697bec9d46fe9db43caa53f/capsule_231x87_alt_assets_5.jpg?t=1797527265"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -215,7 +239,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="new" data-price="24.99"
   data-discount="50" data-reviews="1196">
   <a class="cover" href="https://store.steampowered.com/app/2390230/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2390230/71009c24c1829dd92b19bb7d673b0363567fbec7/capsule_231x87.jpg?t=1797069737" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2390230/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2390230/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2390230/71009c24c1829dd92b19bb7d673b0363567fbec7/capsule_231x87.jpg?t=1797069737"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-new">新史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -228,7 +254,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="7.9"
   data-discount="90" data-reviews="29266">
   <a class="cover" href="https://store.steampowered.com/app/992300/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/992300/capsule_231x87_schinese.jpg?t=1793587797" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/992300/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/992300/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/992300/capsule_231x87_schinese.jpg?t=1793587797"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -241,7 +269,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="7.6"
   data-discount="90" data-reviews="14571">
   <a class="cover" href="https://store.steampowered.com/app/414700/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/414700/capsule_231x87.jpg?t=1618944453" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/414700/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/414700/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/414700/capsule_231x87.jpg?t=1618944453"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -254,7 +284,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="11.2"
   data-discount="90" data-reviews="4886">
   <a class="cover" href="https://store.steampowered.com/app/373420/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/373420/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/373420/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -267,7 +299,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="4.8"
   data-discount="90" data-reviews="2924">
   <a class="cover" href="https://store.steampowered.com/app/247080/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/247080/50acc512cb0a2d7a4951507b52471a9ec5f4dd16/capsule_231x87_schinese.jpg?t=1796342161" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247080/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/247080/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/247080/50acc512cb0a2d7a4951507b52471a9ec5f4dd16/capsule_231x87_schinese.jpg?t=1796342161"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -280,7 +314,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="9.2"
   data-discount="90" data-reviews="1279">
   <a class="cover" href="https://store.steampowered.com/app/1190000/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190000/capsule_231x87.jpg?t=1797604480" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190000/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190000/capsule_231x87.jpg?t=1797604480"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -291,9 +327,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 1,279 · 好评 91% <a class="gg" href="https://gg.deals/game/car-mechanic-simulator-2021/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="33.25"
-  data-discount="87" data-reviews="43586">
+  data-discount="87" data-reviews="43587">
   <a class="cover" href="https://store.steampowered.com/app/435150/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/435150/84ba1ad390af489cc07db121e2ed231cbabc9f57/capsule_231x87.jpg?t=1765811123" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/435150/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/435150/84ba1ad390af489cc07db121e2ed231cbabc9f57/capsule_231x87.jpg?t=1765811123"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-87%</span>
   </a>
@@ -301,12 +339,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/435150/" target="_blank" rel="noopener">神界：原罪2 - 终极版</a></h3>
     <div class="price">¥33.25 <s>—</s></div>
     <div class="meta">史低 $10.66 · 现价 $10.66（美元零售）</div>
-    <div class="meta">评价 43,586 · 好评 96% <a class="gg" href="https://gg.deals/game/divinity-original-sin-2/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 43,587 · 好评 96% <a class="gg" href="https://gg.deals/game/divinity-original-sin-2/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="24.0"
   data-discount="80" data-reviews="4872">
   <a class="cover" href="https://store.steampowered.com/app/825630/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/825630/capsule_231x87.jpg?t=1715703408" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/825630/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/825630/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/825630/capsule_231x87.jpg?t=1715703408"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -319,7 +359,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="45.8"
   data-discount="80" data-reviews="1431">
   <a class="cover" href="https://store.steampowered.com/app/2375550/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375550/capsule_231x87_schinese.jpg?t=1797348724" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2375550/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2375550/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2375550/capsule_231x87_schinese.jpg?t=1797348724"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -332,7 +374,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="49.5"
   data-discount="75" data-reviews="41470">
   <a class="cover" href="https://store.steampowered.com/app/2050650/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_231x87.jpg?t=1772502922" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_231x87.jpg?t=1772502922"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -345,7 +389,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="6.0"
   data-discount="75" data-reviews="30390">
   <a class="cover" href="https://store.steampowered.com/app/219740/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/c48c7973b9aba3001209005914b53e676f4f40a5/capsule_231x87_schinese.jpg?t=1790876891" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/219740/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219740/c48c7973b9aba3001209005914b53e676f4f40a5/capsule_231x87_schinese.jpg?t=1790876891"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -358,7 +404,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="67.25"
   data-discount="75" data-reviews="26634">
   <a class="cover" href="https://store.steampowered.com/app/976730/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976730/capsule_231x87.jpg?t=1791569963" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976730/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/976730/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976730/capsule_231x87.jpg?t=1791569963"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -371,7 +419,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="52.0"
   data-discount="75" data-reviews="6345">
   <a class="cover" href="https://store.steampowered.com/app/546560/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg?t=1790202165" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/546560/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg?t=1790202165"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -384,7 +434,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="77.99"
   data-discount="72" data-reviews="3499">
   <a class="cover" href="https://store.steampowered.com/app/2124490/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_231x87.jpg?t=1744248682" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/capsule_231x87.jpg?t=1744248682"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-72%</span>
   </a>
@@ -397,7 +449,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="17.4"
   data-discount="70" data-reviews="47525">
   <a class="cover" href="https://store.steampowered.com/app/457140/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/457140/capsule_231x87_schinese.jpg?t=1795119151" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/457140/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/457140/capsule_231x87_schinese.jpg?t=1795119151"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -410,7 +464,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="21.0"
   data-discount="70" data-reviews="5859">
   <a class="cover" href="https://store.steampowered.com/app/1567800/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567800/capsule_231x87_schinese.jpg?t=1636464184" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567800/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1567800/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1567800/capsule_231x87_schinese.jpg?t=1636464184"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -423,7 +479,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="27.6"
   data-discount="70" data-reviews="2881">
   <a class="cover" href="https://store.steampowered.com/app/2399220/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399220/709e2bbb045eefb4305afd1789272d544ef6e4e8/capsule_231x87.jpg?t=1796637170" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399220/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2399220/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399220/709e2bbb045eefb4305afd1789272d544ef6e4e8/capsule_231x87.jpg?t=1796637170"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -436,7 +494,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="100.8"
   data-discount="70" data-reviews="1349">
   <a class="cover" href="https://store.steampowered.com/app/3418570/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3418570/4a5d82a78d15f746fc25b0dc3e1632c7b72c6d55/capsule_231x87.jpg?t=1756793980" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3418570/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/3418570/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3418570/4a5d82a78d15f746fc25b0dc3e1632c7b72c6d55/capsule_231x87.jpg?t=1756793980"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -449,7 +509,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="54.4"
   data-discount="66" data-reviews="13877">
   <a class="cover" href="https://store.steampowered.com/app/1256670/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1256670/capsule_231x87.jpg?t=1670980516" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1256670/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1256670/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1256670/capsule_231x87.jpg?t=1670980516"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-66%</span>
   </a>
@@ -462,7 +524,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="19.25"
   data-discount="65" data-reviews="7705">
   <a class="cover" href="https://store.steampowered.com/app/386940/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/386940/capsule_231x87.jpg?t=1765298731" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/386940/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/386940/capsule_231x87.jpg?t=1765298731"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -473,9 +537,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 7,705 · 好评 94% <a class="gg" href="https://gg.deals/game/ultimate-chicken-horse/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="44.1"
-  data-discount="65" data-reviews="3642">
+  data-discount="65" data-reviews="3641">
   <a class="cover" href="https://store.steampowered.com/app/897220/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897220/capsule_231x87.jpg?t=1732683225" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897220/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/897220/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/897220/capsule_231x87.jpg?t=1732683225"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -483,12 +549,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/897220/" target="_blank" rel="noopener">Summer Pockets</a></h3>
     <div class="price">¥44.10 <s>¥126.00</s></div>
     <div class="meta">史低 $15.74 · 现价 $15.74（美元零售）</div>
-    <div class="meta">评价 3,642 · 好评 98% <a class="gg" href="https://gg.deals/game/summer-pockets/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 3,641 · 好评 98% <a class="gg" href="https://gg.deals/game/summer-pockets/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="28.0"
   data-discount="65" data-reviews="1423">
   <a class="cover" href="https://store.steampowered.com/app/1703340/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1703340/capsule_231x87.jpg?t=1712065263" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1703340/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1703340/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1703340/capsule_231x87.jpg?t=1712065263"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -501,7 +569,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="39.2"
   data-discount="60" data-reviews="16354">
   <a class="cover" href="https://store.steampowered.com/app/1369630/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1369630/capsule_231x87.jpg?t=1788931074" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369630/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1369630/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369630/capsule_231x87.jpg?t=1788931074"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -514,7 +584,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="28.0"
   data-discount="60" data-reviews="12487">
   <a class="cover" href="https://store.steampowered.com/app/881100/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881100/capsule_231x87.jpg?t=1675987871" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/881100/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/881100/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/881100/capsule_231x87.jpg?t=1675987871"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -527,7 +599,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="28.0"
   data-discount="60" data-reviews="3431">
   <a class="cover" href="https://store.steampowered.com/app/1135690/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/capsule_231x87.jpg?t=1789426289" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1135690/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1135690/capsule_231x87.jpg?t=1789426289"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -540,7 +614,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="36.8"
   data-discount="60" data-reviews="2292">
   <a class="cover" href="https://store.steampowered.com/app/2614070/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2614070/a69744995028739736eff46edac1fcd2419e674c/capsule_231x87.jpg?t=1796637230" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2614070/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2614070/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2614070/a69744995028739736eff46edac1fcd2419e674c/capsule_231x87.jpg?t=1796637230"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -553,7 +629,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="28.0"
   data-discount="60" data-reviews="2084">
   <a class="cover" href="https://store.steampowered.com/app/2331330/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2331330/capsule_231x87_schinese.jpg?t=1792079356" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2331330/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2331330/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2331330/capsule_231x87_schinese.jpg?t=1792079356"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -564,9 +642,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 2,084 · 好评 94% <a class="gg" href="https://gg.deals/game/the-bridge-curse-2-the-extrication/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="24.8"
-  data-discount="60" data-reviews="1995">
+  data-discount="60" data-reviews="1996">
   <a class="cover" href="https://store.steampowered.com/app/1989270/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1989270/4289a12742928f0173893282a4e0c2539c7bcc39/capsule_231x87_schinese.jpg?t=1791026492" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1989270/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1989270/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1989270/4289a12742928f0173893282a4e0c2539c7bcc39/capsule_231x87_schinese.jpg?t=1791026492"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -574,12 +654,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1989270/" target="_blank" rel="noopener">Slay the Princess — The Pristine Cut</a></h3>
     <div class="price">¥24.80 <s>¥62.00</s></div>
     <div class="meta">史低 $7.19 · 现价 $7.19（美元零售）</div>
-    <div class="meta">评价 1,995 · 好评 92% <a class="gg" href="https://gg.deals/game/slay-the-princess/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 1,996 · 好评 92% <a class="gg" href="https://gg.deals/game/slay-the-princess/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="at" data-price="43.5"
   data-discount="52" data-reviews="1158">
   <a class="cover" href="https://store.steampowered.com/app/4521650/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4521650/8ba525df91ecb8c4d66afa6d69f543fa15b20f9c/capsule_231x87_alt_assets_1_schinese.jpg?t=1797534050" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4521650/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/4521650/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4521650/8ba525df91ecb8c4d66afa6d69f543fa15b20f9c/capsule_231x87_alt_assets_1_schinese.jpg?t=1797534050"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-52%</span>
   </a>
@@ -592,7 +674,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="28.0"
   data-discount="50" data-reviews="17953">
   <a class="cover" href="https://store.steampowered.com/app/1178490/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1178490/capsule_231x87.jpg?t=1661250615" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1178490/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1178490/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1178490/capsule_231x87.jpg?t=1661250615"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -605,7 +689,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="26.0"
   data-discount="50" data-reviews="6620">
   <a class="cover" href="https://store.steampowered.com/app/2239150/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2239150/c4936cd6f9d3e4c4742ca5b9b83f958a4158ce5d/capsule_231x87.jpg?t=1794930251" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2239150/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2239150/c4936cd6f9d3e4c4742ca5b9b83f958a4158ce5d/capsule_231x87.jpg?t=1794930251"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -618,7 +704,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="149.0"
   data-discount="50" data-reviews="5408">
   <a class="cover" href="https://store.steampowered.com/app/3375780/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3375780/74827d6ceab6ef1722b86eb1bfb49b879cb3c12d/capsule_231x87.jpg?t=1796669483" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3375780/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/3375780/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3375780/74827d6ceab6ef1722b86eb1bfb49b879cb3c12d/capsule_231x87.jpg?t=1796669483"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -631,7 +719,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="at" data-price="149.0"
   data-discount="50" data-reviews="4629">
   <a class="cover" href="https://store.steampowered.com/app/3447040/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3447040/0b3ed9328e375c25ca9555f44b4dae0a4413b10d/capsule_231x87_schinese.jpg?t=1762838814" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3447040/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/3447040/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3447040/0b3ed9328e375c25ca9555f44b4dae0a4413b10d/capsule_231x87_schinese.jpg?t=1762838814"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-at">平史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -642,9 +732,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 4,629 · 好评 97% <a class="gg" href="https://gg.deals/game/sora-no-kiseki-the-1st/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="near" data-price="10.9"
-  data-discount="90" data-reviews="18285">
+  data-discount="90" data-reviews="18284">
   <a class="cover" href="https://store.steampowered.com/app/972660/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/972660/capsule_231x87.jpg?t=1796057778" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/972660/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/972660/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/972660/capsule_231x87.jpg?t=1796057778"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -652,12 +744,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/972660/" target="_blank" rel="noopener">《Spiritfarer®》Farewell版</a></h3>
     <div class="price">¥10.90 <s>¥109.00</s></div>
     <div class="meta">史低 $2.98 · 现价 $2.99（美元零售）</div>
-    <div class="meta">评价 18,285 · 好评 95% <a class="gg" href="https://gg.deals/game/spiritfarer/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 18,284 · 好评 95% <a class="gg" href="https://gg.deals/game/spiritfarer/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="near" data-price="15.8"
   data-discount="90" data-reviews="16539">
   <a class="cover" href="https://store.steampowered.com/app/312660/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312660/capsule_231x87.jpg?t=1681207252" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/312660/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/312660/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312660/capsule_231x87.jpg?t=1681207252"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -670,7 +764,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="5.8"
   data-discount="90" data-reviews="9823">
   <a class="cover" href="https://store.steampowered.com/app/346010/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/346010/d1d801780e1488bf7b16f8903a28851d71de9f7b/capsule_231x87_schinese.jpg?t=1785839167" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346010/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/346010/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/346010/d1d801780e1488bf7b16f8903a28851d71de9f7b/capsule_231x87_schinese.jpg?t=1785839167"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -683,7 +779,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="29.8"
   data-discount="80" data-reviews="1560">
   <a class="cover" href="https://store.steampowered.com/app/1545560/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1545560/90797d4700aac22fcbcb1dceff8a7e7409073e36/capsule_231x87_schinese.jpg?t=1797518024" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1545560/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1545560/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1545560/90797d4700aac22fcbcb1dceff8a7e7409073e36/capsule_231x87_schinese.jpg?t=1797518024"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -696,7 +794,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="24.75"
   data-discount="75" data-reviews="3138">
   <a class="cover" href="https://store.steampowered.com/app/463530/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/463530/3320ce629e49bfb9e3b03af9d2ec6f986d62161d/capsule_231x87_schinese.jpg?t=1797517752" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/463530/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/463530/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/463530/3320ce629e49bfb9e3b03af9d2ec6f986d62161d/capsule_231x87_schinese.jpg?t=1797517752"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -709,7 +809,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="47.25"
   data-discount="75" data-reviews="2079">
   <a class="cover" href="https://store.steampowered.com/app/2058180/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2058180/capsule_231x87_schinese.jpg?t=1797348438" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2058180/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2058180/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2058180/capsule_231x87_schinese.jpg?t=1797348438"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -722,7 +824,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="32.4"
   data-discount="70" data-reviews="32302">
   <a class="cover" href="https://store.steampowered.com/app/548430/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/capsule_231x87_schinese.jpg?t=1797509141" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/548430/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/capsule_231x87_schinese.jpg?t=1797509141"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -735,7 +839,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="32.4"
   data-discount="70" data-reviews="2772">
   <a class="cover" href="https://store.steampowered.com/app/850190/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/850190/42f74e08d243338024e7558d197ddab3b3bcb1e3/capsule_231x87.jpg?t=1796632203" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/850190/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/850190/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/850190/42f74e08d243338024e7558d197ddab3b3bcb1e3/capsule_231x87.jpg?t=1796632203"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -748,7 +854,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="165.6"
   data-discount="60" data-reviews="7732">
   <a class="cover" href="https://store.steampowered.com/app/1817070/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -761,7 +869,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="27.9"
   data-discount="55" data-reviews="1342">
   <a class="cover" href="https://store.steampowered.com/app/1677770/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677770/2dcd55f8da5c86769acbf39a25ddc50423046df9/capsule_231x87.jpg?t=1796664144" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1677770/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677770/2dcd55f8da5c86769acbf39a25ddc50423046df9/capsule_231x87.jpg?t=1796664144"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-55%</span>
   </a>
@@ -772,9 +882,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 1,342 · 好评 96% <a class="gg" href="https://gg.deals/game/the-case-of-the-golden-idol/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="near" data-price="72.0"
-  data-discount="51" data-reviews="2325">
+  data-discount="51" data-reviews="2331">
   <a class="cover" href="https://store.steampowered.com/app/2333000/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2333000/022c6bc39fc88949d1fab784ac7288d9c1c6f1dc/capsule_231x87_schinese.jpg?t=1793974979" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2333000/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2333000/022c6bc39fc88949d1fab784ac7288d9c1c6f1dc/capsule_231x87_schinese.jpg?t=1793974979"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-51%</span>
   </a>
@@ -782,12 +894,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/2333000/" target="_blank" rel="noopener">银松镇</a></h3>
     <div class="price">¥72.00 <s>—</s></div>
     <div class="meta">史低 $18.44 · 现价 $19.33（美元零售）</div>
-    <div class="meta">评价 2,325 · 好评 91% <a class="gg" href="https://gg.deals/game/silver-pines/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 2,331 · 好评 91% <a class="gg" href="https://gg.deals/game/silver-pines/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="near" data-price="49.0"
   data-discount="50" data-reviews="14212">
   <a class="cover" href="https://store.steampowered.com/app/1332010/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1332010/01489897d641b7f2e734a436dfabdd74afd4c677/capsule_231x87.jpg?t=1785424330" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1332010/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1332010/01489897d641b7f2e734a436dfabdd74afd4c677/capsule_231x87.jpg?t=1785424330"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -800,7 +914,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="62.5"
   data-discount="50" data-reviews="9268">
   <a class="cover" href="https://store.steampowered.com/app/1113000/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1113000/capsule_231x87.jpg?t=1763530422" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1113000/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1113000/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1113000/capsule_231x87.jpg?t=1763530422"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -813,7 +929,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="99.0"
   data-discount="50" data-reviews="5146">
   <a class="cover" href="https://store.steampowered.com/app/2052410/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2052410/capsule_231x87_schinese.jpg?t=1795762391" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2052410/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2052410/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2052410/capsule_231x87_schinese.jpg?t=1795762391"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -826,7 +944,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="40.0"
   data-discount="50" data-reviews="3053">
   <a class="cover" href="https://store.steampowered.com/app/895870/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/895870/capsule_231x87.jpg?t=1773695705" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/895870/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/895870/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/895870/capsule_231x87.jpg?t=1773695705"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -839,7 +959,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="near" data-price="27.5"
   data-discount="50" data-reviews="1866">
   <a class="cover" href="https://store.steampowered.com/app/1749860/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1749860/capsule_231x87.jpg?t=1781690933" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749860/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1749860/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1749860/capsule_231x87.jpg?t=1781690933"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-near">接近史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -850,9 +972,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 1,866 · 好评 91% <a class="gg" href="https://gg.deals/game/lushfoil-photography-sim/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="9.8"
-  data-discount="90" data-reviews="37772">
+  data-discount="90" data-reviews="37771">
   <a class="cover" href="https://store.steampowered.com/app/203160/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/6b99836b2ef820daf393541107252cf4e13a7f25/capsule_231x87_alt_assets_0.jpg?t=1792674634" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/203160/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/6b99836b2ef820daf393541107252cf4e13a7f25/capsule_231x87_alt_assets_0.jpg?t=1792674634"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -860,12 +984,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/203160/" target="_blank" rel="noopener">Tomb Raider Game of the Year</a></h3>
     <div class="price">¥9.80 <s>¥98.00</s></div>
     <div class="meta">史低 $0.00 · 现价 $1.69（美元零售）</div>
-    <div class="meta">评价 37,772 · 好评 96% <a class="gg" href="https://gg.deals/game/tomb-raider/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 37,771 · 好评 96% <a class="gg" href="https://gg.deals/game/tomb-raider/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="7.6"
   data-discount="90" data-reviews="25680">
   <a class="cover" href="https://store.steampowered.com/app/282070/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282070/2d8bb6908a236a5b129a2445dcc1cab37d0f7a47/capsule_231x87.jpg?t=1796731052" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282070/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/282070/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/282070/2d8bb6908a236a5b129a2445dcc1cab37d0f7a47/capsule_231x87.jpg?t=1796731052"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -878,7 +1004,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="7.0"
   data-discount="90" data-reviews="13495">
   <a class="cover" href="https://store.steampowered.com/app/433340/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/433340/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -891,7 +1019,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="9.5"
   data-discount="90" data-reviews="11171">
   <a class="cover" href="https://store.steampowered.com/app/8930/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8930/5dd4fc8fbc4178db8666e79b22df07858b645e46/capsule_231x87.jpg?t=1797629701" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8930/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/8930/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8930/5dd4fc8fbc4178db8666e79b22df07858b645e46/capsule_231x87.jpg?t=1797629701"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -904,7 +1034,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="5.8"
   data-discount="90" data-reviews="5761">
   <a class="cover" href="https://store.steampowered.com/app/990630/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990630/capsule_231x87.jpg?t=1725272727" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/990630/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990630/capsule_231x87.jpg?t=1725272727"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -917,7 +1049,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="7.6"
   data-discount="90" data-reviews="3969">
   <a class="cover" href="https://store.steampowered.com/app/1307580/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1307580/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -930,7 +1064,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="5.9"
   data-discount="90" data-reviews="3651">
   <a class="cover" href="https://store.steampowered.com/app/274520/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/274520/2db14b2282d9f2b49bca9e1ee728c3b2e31a1d63/capsule_231x87_schinese.jpg?t=1797518107" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274520/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/274520/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/274520/2db14b2282d9f2b49bca9e1ee728c3b2e31a1d63/capsule_231x87_schinese.jpg?t=1797518107"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-90%</span>
   </a>
@@ -943,7 +1079,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="13.2"
   data-discount="85" data-reviews="33638">
   <a class="cover" href="https://store.steampowered.com/app/262060/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/262060/ab08721cad650a1a7aa2e57f9bdf318b71c43c38/capsule_231x87.jpg?t=1789168187" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/262060/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/262060/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/262060/ab08721cad650a1a7aa2e57f9bdf318b71c43c38/capsule_231x87.jpg?t=1789168187"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-85%</span>
   </a>
@@ -953,23 +1091,12 @@ footer a{color:var(--accent)}
     <div class="meta">史低 $0.00 · 现价 $2.94（美元零售）</div>
     <div class="meta">评价 33,638 · 好评 91% <a class="gg" href="https://gg.deals/game/darkest-dungeon/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
-</article><article class="card" data-kind="above" data-price="11.4"
-  data-discount="85" data-reviews="6214">
-  <a class="cover" href="https://store.steampowered.com/app/362890/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362890/9020f4ae093a571b9670276bd653470d2a048717/capsule_231x87.jpg?t=1797528131" alt="">
-    <span class="badge badge-above">未到史低</span>
-    <span class="pct">-85%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/362890/" target="_blank" rel="noopener">Black Mesa</a></h3>
-    <div class="price">¥11.40 <s>¥76.00</s></div>
-    <div class="meta">史低 $1.99 · 现价 $2.99（美元零售）</div>
-    <div class="meta">评价 6,214 · 好评 92% <a class="gg" href="https://gg.deals/game/black-mesa/" target="_blank" rel="noopener">GG.deals</a></div>
-  </div>
 </article><article class="card" data-kind="above" data-price="8.4"
   data-discount="85" data-reviews="3934">
   <a class="cover" href="https://store.steampowered.com/app/686200/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/686200/capsule_231x87_schinese.jpg?t=1725308354" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686200/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/686200/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/686200/capsule_231x87_schinese.jpg?t=1725308354"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-85%</span>
   </a>
@@ -982,7 +1109,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="10.8"
   data-discount="85" data-reviews="3262">
   <a class="cover" href="https://store.steampowered.com/app/248390/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/248390/capsule_231x87.jpg?t=1797489455" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/248390/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/248390/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/248390/capsule_231x87.jpg?t=1797489455"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-85%</span>
   </a>
@@ -995,7 +1124,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="13.3"
   data-discount="81" data-reviews="70322">
   <a class="cover" href="https://store.steampowered.com/app/242760/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/capsule_231x87.jpg?t=1699381053" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242760/capsule_231x87.jpg?t=1699381053"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-81%</span>
   </a>
@@ -1008,7 +1139,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="16.6"
   data-discount="80" data-reviews="12206">
   <a class="cover" href="https://store.steampowered.com/app/379720/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379720/capsule_231x87.jpg?t=1750784856" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379720/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/379720/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/379720/capsule_231x87.jpg?t=1750784856"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -1021,7 +1154,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="24.4"
   data-discount="80" data-reviews="10160">
   <a class="cover" href="https://store.steampowered.com/app/493340/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/493340/capsule_231x87.jpg?t=1782480201" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/493340/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/493340/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/493340/capsule_231x87.jpg?t=1782480201"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -1034,7 +1169,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="15.2"
   data-discount="80" data-reviews="5180">
   <a class="cover" href="https://store.steampowered.com/app/512900/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/512900/capsule_231x87_schinese.jpg?t=1758274145" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/512900/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/512900/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/512900/capsule_231x87_schinese.jpg?t=1758274145"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -1047,7 +1184,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="19.6"
   data-discount="80" data-reviews="2070">
   <a class="cover" href="https://store.steampowered.com/app/47780/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/47780/capsule_231x87.jpg?t=1782255426" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47780/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/47780/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/47780/capsule_231x87.jpg?t=1782255426"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -1060,7 +1199,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="27.6"
   data-discount="80" data-reviews="1878">
   <a class="cover" href="https://store.steampowered.com/app/805550/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/805550/capsule_231x87.jpg?t=1793287213" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/805550/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/805550/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/805550/capsule_231x87.jpg?t=1793287213"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-80%</span>
   </a>
@@ -1073,7 +1214,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="23.24"
   data-discount="75" data-reviews="53487">
   <a class="cover" href="https://store.steampowered.com/app/227300/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_231x87.jpg?t=1797325380" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_231x87.jpg?t=1797325380"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1086,7 +1229,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="37.0"
   data-discount="75" data-reviews="39149">
   <a class="cover" href="https://store.steampowered.com/app/601150/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/capsule_231x87.jpg?t=1790215341" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/601150/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/capsule_231x87.jpg?t=1790215341"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1097,9 +1242,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 39,149 · 好评 96% <a class="gg" href="https://gg.deals/game/devil-may-cry-5/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="37.25"
-  data-discount="75" data-reviews="31350">
+  data-discount="75" data-reviews="31351">
   <a class="cover" href="https://store.steampowered.com/app/264710/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/capsule_231x87_schinese.jpg?t=1797241335" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/264710/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/capsule_231x87_schinese.jpg?t=1797241335"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1107,12 +1254,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/264710/" target="_blank" rel="noopener">Subnautica - 深海迷航</a></h3>
     <div class="price">¥37.25 <s>¥149.00</s></div>
     <div class="meta">史低 $0.00 · 现价 $7.49（美元零售）</div>
-    <div class="meta">评价 31,350 · 好评 96% <a class="gg" href="https://gg.deals/game/subnautica/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 31,351 · 好评 96% <a class="gg" href="https://gg.deals/game/subnautica/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="24.75"
   data-discount="75" data-reviews="18021">
   <a class="cover" href="https://store.steampowered.com/app/48700/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48700/capsule_231x87.jpg?t=1750147149" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/48700/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/capsule_231x87.jpg?t=1750147149"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1125,7 +1274,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="49.5"
   data-discount="75" data-reviews="16604">
   <a class="cover" href="https://store.steampowered.com/app/1196590/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/capsule_231x87.jpg?t=1776927117" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/capsule_231x87.jpg?t=1776927117"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1138,7 +1289,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="22.5"
   data-discount="75" data-reviews="15226">
   <a class="cover" href="https://store.steampowered.com/app/412830/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/412830/capsule_231x87_schinese.jpg?t=1715703398" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/412830/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/412830/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412830/capsule_231x87_schinese.jpg?t=1715703398"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1151,7 +1304,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="67.0"
   data-discount="75" data-reviews="13907">
   <a class="cover" href="https://store.steampowered.com/app/594570/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594570/capsule_231x87.jpg?t=1780389571" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594570/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/594570/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594570/capsule_231x87.jpg?t=1780389571"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1164,7 +1319,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="23.24"
   data-discount="75" data-reviews="5421">
   <a class="cover" href="https://store.steampowered.com/app/270880/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/270880/8809b200b3ebdd7fbcdbfdbe6c8f91b2c0ce93df/capsule_231x87.jpg?t=1797427581" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/270880/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/270880/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/270880/8809b200b3ebdd7fbcdbfdbe6c8f91b2c0ce93df/capsule_231x87.jpg?t=1797427581"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1177,7 +1334,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="19.0"
   data-discount="75" data-reviews="3959">
   <a class="cover" href="https://store.steampowered.com/app/244210/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/d63fc060c13548861637663b085339a4d9a37781/capsule_231x87.jpg?t=1793288663" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244210/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/244210/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/d63fc060c13548861637663b085339a4d9a37781/capsule_231x87.jpg?t=1793288663"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1190,7 +1349,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="13.0"
   data-discount="75" data-reviews="2854">
   <a class="cover" href="https://store.steampowered.com/app/572890/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/572890/capsule_231x87_schinese.jpg?t=1781274905" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/572890/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/572890/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/572890/capsule_231x87_schinese.jpg?t=1781274905"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-75%</span>
   </a>
@@ -1203,7 +1364,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="38.7"
   data-discount="74" data-reviews="5609">
   <a class="cover" href="https://store.steampowered.com/app/312520/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/312520/capsule_231x87_schinese.jpg?t=1793911550" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/312520/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/312520/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/312520/capsule_231x87_schinese.jpg?t=1793911550"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-74%</span>
   </a>
@@ -1216,7 +1379,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="17.4"
   data-discount="70" data-reviews="82886">
   <a class="cover" href="https://store.steampowered.com/app/477160/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/0d8220d5231873cc41b2f4b7bc8c57b3b07fdf08/capsule_231x87_alt_assets_27_schinese.jpg?t=1796319927" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/477160/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/477160/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/477160/0d8220d5231873cc41b2f4b7bc8c57b3b07fdf08/capsule_231x87_alt_assets_27_schinese.jpg?t=1796319927"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -1229,7 +1394,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="17.7"
   data-discount="70" data-reviews="19524">
   <a class="cover" href="https://store.steampowered.com/app/1227890/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1227890/capsule_231x87_schinese.jpg?t=1797045849" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1227890/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1227890/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1227890/capsule_231x87_schinese.jpg?t=1797045849"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -1240,9 +1407,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 19,524 · 好评 92% <a class="gg" href="https://gg.deals/game/summer-memories/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="34.2"
-  data-discount="70" data-reviews="5849">
+  data-discount="70" data-reviews="5850">
   <a class="cover" href="https://store.steampowered.com/app/460790/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460790/capsule_231x87.jpg?t=1763677459" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/460790/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/460790/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460790/capsule_231x87.jpg?t=1763677459"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-70%</span>
   </a>
@@ -1250,12 +1419,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/460790/" target="_blank" rel="noopener">Bayonetta</a></h3>
     <div class="price">¥34.20 <s>¥114.00</s></div>
     <div class="meta">史低 $3.72 · 现价 $5.18（美元零售）</div>
-    <div class="meta">评价 5,849 · 好评 91% <a class="gg" href="https://gg.deals/game/bayonetta/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 5,850 · 好评 91% <a class="gg" href="https://gg.deals/game/bayonetta/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="38.94"
   data-discount="67" data-reviews="16154">
   <a class="cover" href="https://store.steampowered.com/app/860510/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/860510/capsule_231x87.jpg?t=1730127763" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/860510/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/860510/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/860510/capsule_231x87.jpg?t=1730127763"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-67%</span>
   </a>
@@ -1268,7 +1439,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="27.2"
   data-discount="66" data-reviews="22371">
   <a class="cover" href="https://store.steampowered.com/app/568220/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/568220/capsule_231x87.jpg?t=1636694188" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/568220/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/568220/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/568220/capsule_231x87.jpg?t=1636694188"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-66%</span>
   </a>
@@ -1279,9 +1452,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 22,371 · 好评 96% <a class="gg" href="https://gg.deals/game/lobotomy-corporation-monster-management-simulation/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="23.8"
-  data-discount="66" data-reviews="19124">
+  data-discount="66" data-reviews="19125">
   <a class="cover" href="https://store.steampowered.com/app/508440/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/508440/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/508440/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-66%</span>
   </a>
@@ -1289,12 +1464,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/508440/" target="_blank" rel="noopener">Totally Accurate Battle Simulator</a></h3>
     <div class="price">¥23.80 <s>¥70.00</s></div>
     <div class="meta">史低 $0.00 · 现价 $4.96（美元零售）</div>
-    <div class="meta">评价 19,124 · 好评 97% <a class="gg" href="https://gg.deals/game/totally-accurate-battle-simulator/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 19,125 · 好评 97% <a class="gg" href="https://gg.deals/game/totally-accurate-battle-simulator/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="13.3"
-  data-discount="65" data-reviews="21330">
+  data-discount="65" data-reviews="21331">
   <a class="cover" href="https://store.steampowered.com/app/553640/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553640/capsule_231x87.jpg?t=1726730514" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553640/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/553640/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553640/capsule_231x87.jpg?t=1726730514"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -1302,12 +1479,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/553640/" target="_blank" rel="noopener">ICEY</a></h3>
     <div class="price">¥13.30 <s>¥38.00</s></div>
     <div class="meta">史低 $2.19 · 现价 $2.89（美元零售）</div>
-    <div class="meta">评价 21,330 · 好评 91% <a class="gg" href="https://gg.deals/game/icey/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 21,331 · 好评 91% <a class="gg" href="https://gg.deals/game/icey/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="22.4"
   data-discount="65" data-reviews="16367">
   <a class="cover" href="https://store.steampowered.com/app/8870/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8870/dadbf3c42fcaf90553af21248b121d7c7b498829/capsule_231x87_alt_assets_0_schinese.jpg?t=1797276202" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/8870/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8870/dadbf3c42fcaf90553af21248b121d7c7b498829/capsule_231x87_alt_assets_0_schinese.jpg?t=1797276202"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -1320,7 +1499,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="53.2"
   data-discount="65" data-reviews="6997">
   <a class="cover" href="https://store.steampowered.com/app/324160/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/324160/15acf6c435c47abbb48078793f7bb80b7a2d67be/capsule_231x87.jpg?t=1777413875" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/324160/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/324160/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/324160/15acf6c435c47abbb48078793f7bb80b7a2d67be/capsule_231x87.jpg?t=1777413875"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -1333,7 +1514,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="38.15"
   data-discount="65" data-reviews="5191">
   <a class="cover" href="https://store.steampowered.com/app/1235140/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1235140/capsule_231x87_schinese.jpg?t=1797348774" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1235140/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1235140/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1235140/capsule_231x87_schinese.jpg?t=1797348774"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -1346,7 +1529,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="24.5"
   data-discount="65" data-reviews="2974">
   <a class="cover" href="https://store.steampowered.com/app/1488200/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1488200/capsule_231x87_schinese.jpg?t=1797601585" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1488200/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1488200/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1488200/capsule_231x87_schinese.jpg?t=1797601585"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-65%</span>
   </a>
@@ -1357,9 +1542,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 2,974 · 好评 95% <a class="gg" href="https://gg.deals/game/symphony-of-war-the-nephilim-saga/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="69.3"
-  data-discount="61" data-reviews="5423">
+  data-discount="61" data-reviews="5424">
   <a class="cover" href="https://store.steampowered.com/app/1040200/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1040200/1ea0d2730dd8f54641d6a8ff436f55b282d8560a/capsule_231x87.jpg?t=1790922726" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1040200/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1040200/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1040200/1ea0d2730dd8f54641d6a8ff436f55b282d8560a/capsule_231x87.jpg?t=1790922726"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-61%</span>
   </a>
@@ -1367,12 +1554,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1040200/" target="_blank" rel="noopener">Crime Scene Cleaner</a></h3>
     <div class="price">¥69.30 <s>—</s></div>
     <div class="meta">史低 $12.73 · 现价 $19.49（美元零售）</div>
-    <div class="meta">评价 5,423 · 好评 96% <a class="gg" href="https://gg.deals/game/crime-scene-cleaner/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 5,424 · 好评 96% <a class="gg" href="https://gg.deals/game/crime-scene-cleaner/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="39.2"
   data-discount="60" data-reviews="17578">
   <a class="cover" href="https://store.steampowered.com/app/418370/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/418370/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1385,7 +1574,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="36.0"
   data-discount="60" data-reviews="13564">
   <a class="cover" href="https://store.steampowered.com/app/233860/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/233860/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233860/050649252f4e28567deeeb17cf4834e52665db05/capsule_231x87.jpg?t=1779293333"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1398,7 +1589,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="16.8"
   data-discount="60" data-reviews="5933">
   <a class="cover" href="https://store.steampowered.com/app/420530/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/420530/capsule_231x87.jpg?t=1785326211" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/420530/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/420530/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420530/capsule_231x87.jpg?t=1785326211"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1411,7 +1604,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="27.2"
   data-discount="60" data-reviews="5893">
   <a class="cover" href="https://store.steampowered.com/app/1049410/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1049410/capsule_231x87_schinese.jpg?t=1755294276" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049410/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1049410/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1049410/capsule_231x87_schinese.jpg?t=1755294276"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1424,7 +1619,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="79.2"
   data-discount="60" data-reviews="5313">
   <a class="cover" href="https://store.steampowered.com/app/1971650/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1971650/capsule_231x87.jpg?t=1788247720" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971650/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1971650/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1971650/capsule_231x87.jpg?t=1788247720"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1437,7 +1634,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="28.0"
   data-discount="60" data-reviews="4843">
   <a class="cover" href="https://store.steampowered.com/app/837470/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/837470/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/837470/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-60%</span>
   </a>
@@ -1450,7 +1649,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="21.0"
   data-discount="50" data-reviews="172137">
   <a class="cover" href="https://store.steampowered.com/app/105600/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/capsule_231x87.jpg?t=1792530636" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/105600/capsule_231x87.jpg?t=1792530636"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1463,7 +1664,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="134.0"
   data-discount="50" data-reviews="103361">
   <a class="cover" href="https://store.steampowered.com/app/814380/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_231x87.jpg?t=1762888662" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/capsule_231x87.jpg?t=1762888662"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1474,9 +1677,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 103,361 · 好评 96% <a class="gg" href="https://gg.deals/game/sekiro-shadows-die-twice/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="40.0"
-  data-discount="50" data-reviews="55700">
+  data-discount="50" data-reviews="55703">
   <a class="cover" href="https://store.steampowered.com/app/588650/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/capsule_231x87.jpg?t=1796953849" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/capsule_231x87.jpg?t=1796953849"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1484,12 +1689,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/588650/" target="_blank" rel="noopener">Dead Cells</a></h3>
     <div class="price">¥40.00 <s>¥80.00</s></div>
     <div class="meta">史低 $4.99 · 现价 $11.05（美元零售）</div>
-    <div class="meta">评价 55,700 · 好评 97% <a class="gg" href="https://gg.deals/game/dead-cells/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 55,703 · 好评 97% <a class="gg" href="https://gg.deals/game/dead-cells/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="40.0"
   data-discount="50" data-reviews="52721">
   <a class="cover" href="https://store.steampowered.com/app/1868140/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/cfdc3d184fb5f3cbf9fff9b25bb1bce6f1baf673/capsule_231x87.jpg?t=1791478061" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1868140/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1868140/cfdc3d184fb5f3cbf9fff9b25bb1bce6f1baf673/capsule_231x87.jpg?t=1791478061"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1502,7 +1709,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="18.0"
   data-discount="50" data-reviews="34878">
   <a class="cover" href="https://store.steampowered.com/app/4000/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1796661749" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/4000/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4000/2e52d9b905feebfdaaf2db6ad7afece10991d504/capsule_231x87.jpg?t=1796661749"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1515,7 +1724,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="35.0"
   data-discount="50" data-reviews="17446">
   <a class="cover" href="https://store.steampowered.com/app/1147560/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1147560/capsule_231x87.jpg?t=1774420210" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1147560/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1147560/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1147560/capsule_231x87.jpg?t=1774420210"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1526,9 +1737,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 17,446 · 好评 91% <a class="gg" href="https://gg.deals/game/skul-the-hero-slayer/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="58.0"
-  data-discount="50" data-reviews="12511">
+  data-discount="50" data-reviews="12512">
   <a class="cover" href="https://store.steampowered.com/app/1066890/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1066890/capsule_231x87.jpg?t=1781533387" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1066890/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1066890/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1066890/capsule_231x87.jpg?t=1781533387"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1536,12 +1749,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1066890/" target="_blank" rel="noopener">Automobilista 2</a></h3>
     <div class="price">¥58.00 <s>¥116.00</s></div>
     <div class="meta">史低 $3.99 · 现价 $19.99（美元零售）</div>
-    <div class="meta">评价 12,511 · 好评 91% <a class="gg" href="https://gg.deals/game/automobilista-2/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 12,512 · 好评 91% <a class="gg" href="https://gg.deals/game/automobilista-2/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="40.0"
   data-discount="50" data-reviews="11263">
   <a class="cover" href="https://store.steampowered.com/app/1931770/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87_schinese.jpg?t=1797432275" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1931770/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87_schinese.jpg?t=1797432275"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1554,7 +1769,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="19.0"
   data-discount="50" data-reviews="8864">
   <a class="cover" href="https://store.steampowered.com/app/1948280/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1948280/capsule_231x87.jpg?t=1769357052" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1948280/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1948280/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1948280/capsule_231x87.jpg?t=1769357052"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1565,9 +1782,11 @@ footer a{color:var(--accent)}
     <div class="meta">评价 8,864 · 好评 96% <a class="gg" href="https://gg.deals/game/stacklands/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="18.0"
-  data-discount="50" data-reviews="5157">
+  data-discount="50" data-reviews="5158">
   <a class="cover" href="https://store.steampowered.com/app/458710/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/458710/3ad95db9f55d74d12149ab868d1b2b308200baa6/capsule_231x87.jpg?t=1797535708" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/458710/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/458710/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/458710/3ad95db9f55d74d12149ab868d1b2b308200baa6/capsule_231x87.jpg?t=1797535708"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1575,12 +1794,14 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/458710/" target="_blank" rel="noopener">Kingdom Rush Frontiers - Tower Defense</a></h3>
     <div class="price">¥18.00 <s>¥36.00</s></div>
     <div class="meta">史低 $2.49 · 现价 $4.99（美元零售）</div>
-    <div class="meta">评价 5,157 · 好评 97% <a class="gg" href="https://gg.deals/game/kingdom-rush-frontiers/" target="_blank" rel="noopener">GG.deals</a></div>
+    <div class="meta">评价 5,158 · 好评 97% <a class="gg" href="https://gg.deals/game/kingdom-rush-frontiers/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
 </article><article class="card" data-kind="above" data-price="24.0"
   data-discount="50" data-reviews="3309">
   <a class="cover" href="https://store.steampowered.com/app/410900/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/410900/capsule_231x87_schinese.jpg?t=1790916245" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/410900/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/410900/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/410900/capsule_231x87_schinese.jpg?t=1790916245"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1593,7 +1814,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="162.0"
   data-discount="50" data-reviews="3225">
   <a class="cover" href="https://store.steampowered.com/app/1072420/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1072420/capsule_231x87_schinese.jpg?t=1775724306" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1072420/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1072420/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1072420/capsule_231x87_schinese.jpg?t=1775724306"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1606,7 +1829,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="38.0"
   data-discount="50" data-reviews="2981">
   <a class="cover" href="https://store.steampowered.com/app/337320/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/337320/capsule_231x87.jpg?t=1747124279" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/337320/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/337320/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/337320/capsule_231x87.jpg?t=1747124279"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1619,7 +1844,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="64.5"
   data-discount="50" data-reviews="2860">
   <a class="cover" href="https://store.steampowered.com/app/2106840/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2106840/capsule_231x87.jpg?t=1776154854" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2106840/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2106840/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2106840/capsule_231x87.jpg?t=1776154854"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1632,7 +1859,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="9.0"
   data-discount="50" data-reviews="2824">
   <a class="cover" href="https://store.steampowered.com/app/1145960/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145960/capsule_231x87.jpg?t=1786380455" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145960/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1145960/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145960/capsule_231x87.jpg?t=1786380455"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1645,7 +1874,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="83.0"
   data-discount="50" data-reviews="2705">
   <a class="cover" href="https://store.steampowered.com/app/1958220/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1958220/976b819194e163c7ade8bfe400871fafc9a6dc6c/capsule_231x87.jpg?t=1755886509" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1958220/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1958220/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1958220/976b819194e163c7ade8bfe400871fafc9a6dc6c/capsule_231x87.jpg?t=1755886509"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1655,10 +1886,27 @@ footer a{color:var(--accent)}
     <div class="meta">史低 $11.52 · 现价 $17.49（美元零售）</div>
     <div class="meta">评价 2,705 · 好评 94% <a class="gg" href="https://gg.deals/game/witchspring-r/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
+</article><article class="card" data-kind="above" data-price="21.0"
+  data-discount="50" data-reviews="2615">
+  <a class="cover" href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/239030/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/capsule_231x87.jpg?t=1678266428"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
+    <span class="badge badge-above">未到史低</span>
+    <span class="pct">-50%</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">Papers, Please</a></h3>
+    <div class="price">¥21.00 <s>¥42.00</s></div>
+    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
+    <div class="meta">评价 2,615 · 好评 93% <a class="gg" href="https://gg.deals/game/papers-please/" target="_blank" rel="noopener">GG.deals</a></div>
+  </div>
 </article><article class="card" data-kind="above" data-price="59.5"
   data-discount="50" data-reviews="2614">
   <a class="cover" href="https://store.steampowered.com/app/1167630/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1167630/592fd402f333d5022f47691dbe49d26c9bae0c6c/capsule_231x87.jpg?t=1797496681" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1167630/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1167630/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167630/592fd402f333d5022f47691dbe49d26c9bae0c6c/capsule_231x87.jpg?t=1797496681"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1668,23 +1916,12 @@ footer a{color:var(--accent)}
     <div class="meta">史低 $11.47 · 现价 $14.99（美元零售）</div>
     <div class="meta">评价 2,614 · 好评 93% <a class="gg" href="https://gg.deals/game/teardown/" target="_blank" rel="noopener">GG.deals</a></div>
   </div>
-</article><article class="card" data-kind="above" data-price="21.0"
-  data-discount="50" data-reviews="2614">
-  <a class="cover" href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239030/capsule_231x87.jpg?t=1678266428" alt="">
-    <span class="badge badge-above">未到史低</span>
-    <span class="pct">-50%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/239030/" target="_blank" rel="noopener">Papers, Please</a></h3>
-    <div class="price">¥21.00 <s>¥42.00</s></div>
-    <div class="meta">史低 $1.99 · 现价 $4.99（美元零售）</div>
-    <div class="meta">评价 2,614 · 好评 93% <a class="gg" href="https://gg.deals/game/papers-please/" target="_blank" rel="noopener">GG.deals</a></div>
-  </div>
 </article><article class="card" data-kind="above" data-price="142.0"
   data-discount="50" data-reviews="2455">
   <a class="cover" href="https://store.steampowered.com/app/1295510/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1295510/capsule_231x87_schinese.jpg?t=1774588986" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295510/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1295510/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295510/capsule_231x87_schinese.jpg?t=1774588986"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1697,7 +1934,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="29.5"
   data-discount="50" data-reviews="1883">
   <a class="cover" href="https://store.steampowered.com/app/965680/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/965680/fcd444abd3b9d593bc15a0818dfffc80a1887399/capsule_231x87.jpg?t=1795047260" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/965680/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/965680/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/965680/fcd444abd3b9d593bc15a0818dfffc80a1887399/capsule_231x87.jpg?t=1795047260"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1710,7 +1949,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="38.0"
   data-discount="50" data-reviews="1581">
   <a class="cover" href="https://store.steampowered.com/app/286160/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286160/9440aa739a2a10af88545750d10923f50ae34b22/capsule_231x87.jpg?t=1797619990" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286160/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/286160/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/286160/9440aa739a2a10af88545750d10923f50ae34b22/capsule_231x87.jpg?t=1797619990"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1723,7 +1964,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="37.5"
   data-discount="50" data-reviews="1578">
   <a class="cover" href="https://store.steampowered.com/app/2162800/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2162800/df2dcbded2b27cbf548e1e970667bbbd02b4f1bf/capsule_231x87_schinese.jpg?t=1796593567" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2162800/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/2162800/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2162800/df2dcbded2b27cbf548e1e970667bbbd02b4f1bf/capsule_231x87_schinese.jpg?t=1796593567"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1736,7 +1979,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="38.0"
   data-discount="50" data-reviews="1491">
   <a class="cover" href="https://store.steampowered.com/app/1033420/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1033420/9bbbc942ab0d65e7ccf8963d668ac8b074491194/capsule_231x87.jpg?t=1797573586" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1033420/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1033420/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1033420/9bbbc942ab0d65e7ccf8963d668ac8b074491194/capsule_231x87.jpg?t=1797573586"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1749,7 +1994,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="above" data-price="33.0"
   data-discount="50" data-reviews="1293">
   <a class="cover" href="https://store.steampowered.com/app/1177980/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1177980/capsule_231x87_schinese.jpg?t=1791501392" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1177980/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/1177980/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1177980/capsule_231x87_schinese.jpg?t=1791501392"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-above">未到史低</span>
     <span class="pct">-50%</span>
   </a>
@@ -1762,7 +2009,9 @@ footer a{color:var(--accent)}
 </article><article class="card" data-kind="unknown" data-price="17.0"
   data-discount="75" data-reviews="25544">
   <a class="cover" href="https://store.steampowered.com/app/261570/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261570/capsule_231x87.jpg?t=1667504148" alt="">
+    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261570/capsule_616x353.jpg"
+      data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/261570/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261570/capsule_231x87.jpg?t=1667504148"
+      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
     <span class="badge badge-unknown">史低未知</span>
     <span class="pct">-75%</span>
   </a>
