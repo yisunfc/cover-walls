@@ -1,218 +1,44 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cover Walls — 页面目录</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f5f5f7;
-      --card: #ffffff;
-      --fg: #1d1d1f;
-      --muted: #55565b;
-      --accent: #2f6feb;
-      --border: #d9d9de;
-      --badge-bg: #ffe8b3;
-      --badge-fg: #6b4d00;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #16171a;
-        --card: #232428;
-        --fg: #f2f2f4;
-        --muted: #a9aab1;
-        --accent: #7aa2f7;
-        --border: #34353a;
-        --badge-bg: #4a3a12;
-        --badge-fg: #ffdf9e;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
-        "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-    }
-    main {
-      max-width: 60rem;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-    }
-    h1 {
-      font-size: 1.75rem;
-      margin: 0 0 0.25rem;
-    }
-    .intro {
-      color: var(--muted);
-      margin: 0 0 1.75rem;
-    }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 40rem) {
-      nav ul { grid-template-columns: repeat(2, 1fr); }
-    }
-    a.card {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    a.card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    a.card:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .card-desc {
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 0.1rem 0.5rem;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-fg);
-    }
-    footer {
-      max-width: 60rem;
-      margin: 0 auto;
-      padding: 0 1.25rem 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      a.card { transition: none; }
-      a.card:hover { transform: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏 · Cover Walls</title>
+<style>
+    :root{color-scheme:dark;--bg:#10141d;--card:#1a2233;--card2:#131926;--fg:#eef2f8;--muted:#93a3bd;--gold:#e8c476;--border:#26314a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(60rem 30rem at 50% -10%,#26314a 0,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.45}
+    main{max-width:64rem;margin:0 auto;padding:2.2rem 1.1rem 1rem}
+    h1{font-size:2rem;margin:0;letter-spacing:.02em}
+    h1 .gold{color:var(--gold)}
+    .sub{color:var(--muted);margin:.3rem 0 1.4rem;font-size:.92rem}
+    .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.6rem}
+    .stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem}
+    .stat b{display:block;font-size:1.55rem;color:var(--gold);font-variant-numeric:tabular-nums}
+    .stat span{color:var(--muted);font-size:.82rem}
+    h2{font-size:.95rem;color:var(--muted);margin:1.4rem 0 .6rem;font-weight:600;letter-spacing:.08em}
+    nav ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;grid-template-columns:1fr}
+    @media (min-width: 40rem){nav ul{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:40rem){.hero{grid-template-columns:repeat(2,1fr)}h1{font-size:1.6rem}}
+    a.card{display:block;height:100%;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:.95rem 1.05rem;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+    a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+    a.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .card-title{font-size:1.05rem;font-weight:650;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+    .card-num{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+    .card-desc{margin:.25rem 0 0;color:var(--muted);font-size:.88rem}
+    .badge{font-size:.68rem;font-weight:700;padding:.08rem .5rem;border-radius:999px;background:#4a3a12;color:#ffdf9e}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    footer{max-width:64rem;margin:0 auto;padding:.5rem 1.1rem 2rem;color:var(--muted);font-size:.82rem}
+    @media(prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Cover Walls</h1>
-    <p class="intro">个人游戏与观影记录的公开页面目录。</p>
-    <nav aria-label="公开页面">
-      <ul>
-        <li>
-          <a class="card" href="games.html">
-            <span class="card-title">Game Collection</span>
-            <p class="card-desc">个人游戏收藏封面墙</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="movies.html">
-            <span class="card-title">My Movies</span>
-            <p class="card-desc">个人观影记录封面墙</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="gamelib.html">
-            <span class="card-title">游戏库</span>
-            <p class="card-desc">Steam 游戏库总览</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="epic.html">
-            <span class="card-title">Epic Games Library</span>
-            <p class="card-desc">Epic 游戏库总览</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="steam.html">
-            <span class="card-title">游戏消费</span>
-            <p class="card-desc">Steam 购买与消费统计</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="recommendations.html">
-            <span class="card-title">游戏推荐</span>
-            <p class="card-desc">基于评价与口味的游戏推荐</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="today.html">
-            <span class="card-title">今天玩什么</span>
-            <p class="card-desc">随机挑选今天可以玩的游戏</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="completed.html">
-            <span class="card-title">按年份通关游戏</span>
-            <p class="card-desc">按首次通关年份查看已通关游戏</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="career.html">
-            <span class="card-title">游戏生涯</span>
-            <p class="card-desc">基于已记录游戏数据的生涯摘要</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="annual-report.html">
-            <span class="card-title">年度游戏报告</span>
-            <p class="card-desc">2021 年起的各年度游戏统计与跨年对比</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="deals.html">
-            <span class="card-title">史低扫描</span>
-            <p class="card-desc">Steam 新史低/平史低折扣扫描 · 今日新史低 510 款</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="games-profile-v2-preview.html">
-            <span class="card-title">Game Collection — Asset Profile<span class="badge">预览</span> <span class="visually-hidden">（预览）</span></span>
-            <p class="card-desc">游戏收藏资产画像（预览）</p>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </main>
-  <footer>
-    <p>这些页面由 PersonalRecordDB 生成并发布。</p>
-  </footer>
+<main>
+<h1>游戏 <span class="gold">·</span> 记录</h1>
+<p class="sub">通关 · 库存 · 史低，一处看全。</p>
+<div class="hero"><div class="stat"><b>218</b><span>已通关</span></div><div class="stat"><b>10,247</b><span>小时</span></div><div class="stat"><b>48</b><span>2026 年通关</span></div><div class="stat"><b>684</b><span>游戏库</span></div></div>
+<h2>玩</h2><nav aria-label="玩"><ul><li><a class="card" href="completed.html"><span class="card-title">通关编年 <span class="card-num">218 款</span></span><p class="card-desc">2026 年 48 款 · 1011 小时</p></a></li><li><a class="card" href="gamelib.html"><span class="card-title">游戏库 <span class="card-num">684 款</span></span><p class="card-desc">未通关 13</p></a></li><li><a class="card" href="today.html"><span class="card-title">今天玩什么</span><p class="card-desc">随机挑选今天可以玩的游戏</p></a></li><li><a class="card" href="recommendations.html"><span class="card-title">推荐</span><p class="card-desc">基于评价与口味的游戏推荐</p></a></li><li><a class="card" href="games.html"><span class="card-title">收藏墙 <span class="card-num">262 款</span></span><p class="card-desc">神作 20</p></a></li><li><a class="card" href="career.html"><span class="card-title">游戏生涯</span><p class="card-desc">基于已记录游戏数据的生涯摘要</p></a></li><li><a class="card" href="annual-report.html"><span class="card-title">年度报告</span><p class="card-desc">2021 年起的各年度游戏统计与跨年对比</p></a></li></ul></nav><h2>买</h2><nav aria-label="买"><ul><li><a class="card" href="deals.html"><span class="card-title">史低 <span class="card-num">新史低 510</span></span><p class="card-desc">平史低 740 · 愿望单 60 · 2026-12-20 09:07</p></a></li><li><a class="card" href="steam.html"><span class="card-title">Steam 消费</span><p class="card-desc">Steam 购买与消费统计</p></a></li><li><a class="card" href="epic.html"><span class="card-title">Epic 库</span><p class="card-desc">Epic 游戏库总览</p></a></li></ul></nav><h2>其他</h2><nav aria-label="其他"><ul><li><a class="card" href="movies.html"><span class="card-title">电影</span><p class="card-desc">个人观影记录封面墙</p></a></li><li><a class="card" href="games-profile-v2-preview.html"><span class="card-title">资产画像<span class="badge">预览</span></span><p class="card-desc">游戏收藏资产画像（预览）</p></a></li></ul></nav>
+</main>
+<footer>PersonalRecordDB 生成 · 数据随每日扫描更新</footer>
 </body>
 </html>
