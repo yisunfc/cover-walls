@@ -72,7 +72,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="9" step="1" value="9"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><button class="chip" data-chip="all">全部 2632</button><button class="chip" data-chip="new">新史低 515</button><button class="chip" data-chip="at">平史低 748</button><button class="chip" data-chip="le50">≤¥50 2122</button><button class="chip" data-chip="le100">≤¥100 2523</button><button class="chip" data-chip="wishlist">愿望单 46</button></nav>
+<nav class="chips"><button class="chip" data-chip="all">全部 2632</button><button class="chip" data-chip="new">新史低 515</button><button class="chip" data-chip="at">平史低 748</button><button class="chip" data-chip="le50">≤¥50 2122</button><button class="chip" data-chip="le100">≤¥100 2523</button><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 46</button></nav>
 <div class="toolbar"><label>排序 <select id="sort">
   <option value="low">史低优先</option>
   <option value="discount">折扣</option>
@@ -8786,7 +8786,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/4659620/" target="_blank" rel="noopener">东方红魔乡：新典　～ the Embodiment of Scarlet Devil.</a></h3>
-    <div class="price">¥0 <s>¥69</s> <span class="low">史低 ¥104</span></div>
+    <div class="price">— <s>¥69</s> <span class="low">史低 ¥104</span></div>
     <div class="meta"><span>★98% · 6,404评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button></div>
   </div>
 </article><article class="card" data-appid="5133900" data-kind="new" data-price="23.2"
@@ -34354,7 +34354,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/1347780/" target="_blank" rel="noopener">Freedom Fighters</a></h3>
-    <div class="price">¥0 <s>¥68</s> <span class="low">史低 ¥8</span></div>
+    <div class="price">— <s>¥68</s> <span class="low">史低 ¥8</span></div>
     <div class="meta"><span>★94% · 2,661评</span><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button></div>
   </div>
 </article><article class="card" data-appid="353640" data-kind="above" data-price="3.6"
@@ -43154,7 +43154,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">STEINS;GATE ELITE</a></h3>
-    <div class="price">¥0 <s>¥310</s> <span class="low">史低 ¥86</span></div>
+    <div class="price">— <s>¥310</s> <span class="low">史低 ¥86</span></div>
     <div class="meta"><span>★90% · 1,600评</span><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button></div>
   </div>
 </article><article class="card" data-appid="1233070" data-kind="above" data-price="12.0"
@@ -48498,7 +48498,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/1151640/" target="_blank" rel="noopener">Horizon Zero Dawn™ Complete Edition</a></h3>
-    <div class="price">¥0 <s>¥345</s> <span class="low">史低 ¥67</span></div>
+    <div class="price">— <s>¥345</s> <span class="low">史低 ¥67</span></div>
     <div class="meta"><span>★87% · 96,047评</span><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button></div>
   </div>
 </article><article class="card" data-appid="1454400" data-kind="above" data-price="11.0"
@@ -56081,6 +56081,7 @@ const LOW_ORDER={new:0,at:1,near:2,above:3,unknown:4};
 let sortKey='low',sortDir=-1;
 const DEFAULTS={discount:10,positive:85,reviews:500,chip:'all'};
 let chip=DEFAULTS.chip;
+let wishlistOnly=false;
 let showHidden=false;
 const HIDDEN_KEY='deals-hidden-appids';
 let hidden=new Set();
@@ -56099,7 +56100,7 @@ function syncOutputs(){
 }
 function writeHash(){
   const t=thresholds();
-  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+'&chip='+chip+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(showHidden?'&hidden=1':''));
+  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+'&chip='+chip+(wishlistOnly?'&wish=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(showHidden?'&hidden=1':''));
 }
 function apply(){
   const t=thresholds(); syncOutputs();
@@ -56108,22 +56109,34 @@ function apply(){
     const price=parseFloat(c.dataset.price||'0');
     const inPool=hidden.has(c.dataset.appid)===showHidden;
     const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&+c.dataset.reviews>=t.reviews&&price<=t.price;
+    const inKind=chip==='all'||(chip==='new'&&c.dataset.kind==='new')||(chip==='at'&&c.dataset.kind==='at')||(chip==='le50'&&price<=50)||(chip==='le100'&&price<=100);
+    const inWish=c.dataset.wishlist==='1';
     if(inThreshold){
-      counts.all++;
-      if(c.dataset.kind==='new')counts.new++;
-      if(c.dataset.kind==='at')counts.at++;
-      if(price<=50)counts.le50++;
-      if(price<=100)counts.le100++;
-      if(c.dataset.wishlist==='1')counts.wishlist++;
+      // Counts use the intersection口径: kind chips count only games
+      // passing the wishlist toggle (when on); the wishlist count is
+      // wishlist games inside the currently selected kind. Either way
+      // a count is what selecting that control would show.
+      if(!wishlistOnly||inWish){
+        counts.all++;
+        if(c.dataset.kind==='new')counts.new++;
+        if(c.dataset.kind==='at')counts.at++;
+        if(price<=50)counts.le50++;
+        if(price<=100)counts.le100++;
+      }
+      if(inWish&&inKind)counts.wishlist++;
     }
-    const ok=inThreshold&&(chip==='all'||(chip==='new'&&c.dataset.kind==='new')||(chip==='at'&&c.dataset.kind==='at')||(chip==='le50'&&price<=50)||(chip==='le100'&&price<=100)||(chip==='wishlist'&&c.dataset.wishlist==='1'));
+    const ok=inThreshold&&inKind&&(!wishlistOnly||inWish);
     c.style.display=ok?'':'none'; if(ok)shown++;
   }
   document.querySelectorAll('.chip[data-chip]').forEach(b=>{
-    const label={all:'全部',new:'新史低',at:'平史低',le50:'≤¥50',le100:'≤¥100',wishlist:'愿望单'}[b.dataset.chip];
+    const label={all:'全部',new:'新史低',at:'平史低',le50:'≤¥50',le100:'≤¥100'}[b.dataset.chip];
     b.textContent=label+' '+counts[b.dataset.chip];
     b.classList.toggle('active',b.dataset.chip===chip);
   });
+  const wb=document.getElementById('toggle-wishlist');
+  wb.textContent='愿望单 '+counts.wishlist;
+  wb.classList.toggle('active',wishlistOnly);
+  wb.setAttribute('aria-pressed',wishlistOnly?'true':'false');
   document.getElementById('shown').textContent=shown+' 款';
   const n=cards.filter(c=>hidden.has(c.dataset.appid)).length;
   const tg=document.getElementById('toggle-hidden');
@@ -56151,7 +56164,10 @@ function sortCards(){
   if(h.has('d')||h.has('p')||h.has('r')){
     setThresholds({discount:+(h.get('d')??DEFAULTS.discount),positive:+(h.get('p')??DEFAULTS.positive),reviews:+(h.get('r')??DEFAULTS.reviews)});
   }else setThresholds(DEFAULTS);
-  if(['all','new','at','le50','le100','wishlist'].includes(h.get('chip')))chip=h.get('chip');
+  if(['all','new','at','le50','le100'].includes(h.get('chip')))chip=h.get('chip');
+  // Legacy links used chip=wishlist for the old mutually exclusive
+  // chip; map it to the wishlist toggle with kind=全部.
+  if(h.get('chip')==='wishlist'||h.get('wish')==='1')wishlistOnly=true;
   if(['low','discount','price','positive','reviews'].includes(h.get('sort')))sortKey=h.get('sort');
   if(h.get('dir')==='asc')sortDir=1;
   if(h.get('hidden')==='1')showHidden=true;
@@ -56159,10 +56175,11 @@ function sortCards(){
   document.getElementById('sort').value=sortKey;
 })();
 Object.values(els).forEach(el=>el.addEventListener('input',()=>{apply();writeHash();}));
-document.getElementById('th-reset').addEventListener('click',()=>{chip='all';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
+document.getElementById('th-reset').addEventListener('click',()=>{chip='all';wishlistOnly=false;sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
 document.querySelectorAll('.chip[data-chip]').forEach(b=>b.addEventListener('click',()=>{
   chip=b.dataset.chip; apply(); writeHash();
 }));
+document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply();writeHash();});
 document.getElementById('sort').addEventListener('change',e=>{sortKey=e.target.value;sortCards();writeHash();});
 document.getElementById('sort-dir').addEventListener('click',()=>{sortDir*=-1;sortCards();writeHash();});
 document.getElementById('toggle-hidden').addEventListener('click',()=>{showHidden=!showHidden;apply();writeHash();});
