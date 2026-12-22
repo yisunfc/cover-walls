@@ -91,7 +91,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><span class="group-hint" id="kind-hint" hidden>未选史低类型，显示全部</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500">特别好评</button></div><div class="filter-group" role="group" aria-label="价格"><span class="group-label">价格</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 454</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1022</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 18</button></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500">特别好评</button></div><div class="filter-group" role="group" aria-label="价格"><span class="group-label">价格</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 454</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1022</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 18</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -66681,6 +66681,7 @@ const LOW_ORDER={new:0,at:1,near:2,above:3,unknown:4};
 let sortKey='low',sortDir=-1;
 const DEFAULTS={discount:10,positive:85,reviews:500};
 let kindNew=true,kindAt=true;
+let showAbove=false; // 高于史低 (near/above/unknown) hidden by default
 let priceCap='all';
 let wishlistOnly=false;
 let searchQuery='';
@@ -66741,11 +66742,11 @@ function syncOutputs(){
 function writeHash(){
   const t=thresholds();
   const kinds=(kindNew&&kindAt)?'new,at':kindNew?'new':kindAt?'at':'none';
-  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+'&kinds='+kinds+'&pcap='+priceCap+(wishlistOnly?'&wish=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
+  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+'&kinds='+kinds+'&above='+(showAbove?'1':'0')+'&pcap='+priceCap+(wishlistOnly?'&wish=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
 }
 function apply(){
   const t=thresholds(); syncOutputs();
-  const counts={new:0,at:0,all:0,le10:0,le20:0,le50:0,le100:0,wishlist:0,overwhelming:0,very:0}; let shown=0;
+  const counts={new:0,at:0,above:0,wishAbove:0,all:0,le10:0,le20:0,le50:0,le100:0,wishlist:0,overwhelming:0,very:0}; let shown=0;
   // Price layer single source: the fine slider cap. priceCap is
   // derived for chip highlight/hash: a preset value, 'all', or
   // 'custom' when the slider sits between presets.
@@ -66760,9 +66761,13 @@ function apply(){
       :view==='waiting'?(st==='waiting'||st==='waiting-dropped')
       :st==='hidden';
     const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&+c.dataset.reviews>=t.reviews;
-    // 史低 layer: both toggles on = new∪at; one on = that kind only;
-    // both off = every kind (接近/未到史低 included, hint shown).
-    const inKind=(!kindNew&&!kindAt)||(kindNew&&c.dataset.kind==='new')||(kindAt&&c.dataset.kind==='at');
+    // 史低 layer: new/at toggles select those kinds (both off =
+    // new+at, hint shown); 高于史低 (near/above/unknown) is a
+    // separate toggle, off by default, gating those kinds no
+    // matter what new/at say. Wishlist gets no exception.
+    const isAbove=c.dataset.kind!=='new'&&c.dataset.kind!=='at';
+    const inKind=isAbove?showAbove
+      :((!kindNew&&!kindAt)||(kindNew&&c.dataset.kind==='new')||(kindAt&&c.dataset.kind==='at'));
     const inPrice=price<=t.price;
     const inWish=c.dataset.wishlist==='1';
     // Search is one more intersected layer: it narrows the list
@@ -66776,7 +66781,9 @@ function apply(){
       if(inPrice&&(!wishlistOnly||inWish)){
         if(c.dataset.kind==='new')counts.new++;
         if(c.dataset.kind==='at')counts.at++;
+        if(isAbove)counts.above++;
       }
+      if(inPrice&&inWish&&isAbove&&!showAbove)counts.wishAbove++;
       if(inKind&&(!wishlistOnly||inWish)){
         counts.all++;
         if(price<=10)counts.le10++;
@@ -66799,8 +66806,17 @@ function apply(){
     b.classList.toggle('active',on);
     b.setAttribute('aria-pressed',on?'true':'false');
   });
-  document.getElementById('kind-hint').hidden=kindNew||kindAt;
-  document.querySelectorAll('[data-pricecap]').forEach(b=>{
+  const kh=document.getElementById('kind-hint');
+  kh.hidden=kindNew||kindAt;
+  kh.textContent=showAbove?'未选新/平史低，显示全部（含高于史低）':'未选新/平史低，显示新+平';
+  const ab=document.getElementById('toggle-above');
+  ab.textContent='高于史低 '+counts.above;
+  ab.classList.toggle('active',showAbove);
+  ab.setAttribute('aria-pressed',showAbove?'true':'false');
+  const wah=document.getElementById('wish-above-hint');
+  wah.hidden=!counts.wishAbove;
+  wah.textContent='愿望单中 '+counts.wishAbove+' 款高于史低已隐藏';
+document.querySelectorAll('[data-pricecap]').forEach(b=>{
     const key=b.dataset.pricecap;
     const label=key==='all'?'不限':'≤¥'+key;
     const n=key==='all'?counts.all:counts['le'+key];
@@ -66885,20 +66901,22 @@ function sortCards(){
   if(h.has('d')||h.has('p')||h.has('r')){
     setThresholds({discount:+(h.get('d')??DEFAULTS.discount),positive:+(h.get('p')??DEFAULTS.positive),reviews:+(h.get('r')??DEFAULTS.reviews)});
   }else setThresholds(DEFAULTS);
-  // New state: kinds=new,at|new|at|none & pcap=all|50|100 & wish=1.
-  // Legacy single-chip links map onto the three layers preserving
-  // what they used to show: chip=all/le50/le100/wishlist had no
-  // kind restriction (both toggles off = all kinds), chip=new/at
-  // selected that kind only, le50/le100 become the price layer.
+  // New state: kinds=new,at|new|at|none & above=0|1 & pcap & wish.
+  // Legacy links preserve what they used to show: kinds=none and
+  // chip=all/le50/le100/wishlist meant ALL kinds (incl. above),
+  // so they turn 高于史低 on; an explicit above= wins over that.
   if(h.has('kinds')){
     const ks=h.get('kinds').split(',');
     kindNew=ks.includes('new'); kindAt=ks.includes('at');
+    if(!kindNew&&!kindAt)showAbove=true;
   }else if(h.has('chip')||h.get('wish')==='1'){
     const legacy=h.get('chip');
     kindNew=legacy==='new'; kindAt=legacy==='at';
+    if(!kindNew&&!kindAt)showAbove=true;
     if(legacy==='le50')priceCap='50';
     if(legacy==='le100')priceCap='100';
   }
+  if(h.has('above'))showAbove=h.get('above')==='1';
   if(PRICE_CAPS.includes(h.get('pcap')))priceCap=h.get('pcap');
   if(h.get('chip')==='wishlist'||h.get('wish')==='1')wishlistOnly=true;
   if(['low','discount','price','positive','reviews'].includes(h.get('sort')))sortKey=h.get('sort');
@@ -66920,11 +66938,12 @@ document.getElementById('search').addEventListener('input',e=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{searchQuery=e.target.value;apply();writeHash();},150);
 });
-document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;priceCap='all';wishlistOnly=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
+document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;showAbove=false;priceCap='all';wishlistOnly=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
 document.querySelectorAll('[data-kind-toggle]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.kindToggle==='new')kindNew=!kindNew; else kindAt=!kindAt;
   apply(); writeHash();
 }));
+document.getElementById('toggle-above').addEventListener('click',()=>{showAbove=!showAbove;apply();writeHash();});
 document.querySelectorAll('[data-pricecap]').forEach(b=>b.addEventListener('click',()=>{
   const t=thresholds();
   t.price=b.dataset.pricecap==='all'?Infinity:+b.dataset.pricecap;
