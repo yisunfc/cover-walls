@@ -96,7 +96,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 518</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1370</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 159</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 452</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1018</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1223</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 827</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 15</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div><div class="filter-group price-group" role="group" aria-label="HLTB 主线与性价比"><div class="price-row"><span class="group-label">主线时长</span><button class="chip" type="button" data-hltb-bucket="all" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-hltb-bucket="le10" aria-pressed="false">≤10h 6</button><button class="chip" type="button" data-hltb-bucket="mid" aria-pressed="false">10–30h 4</button><button class="chip" type="button" data-hltb-bucket="ge30" aria-pressed="false">≥30h 2</button></div><div class="price-row"><span class="group-label">性价比</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="通关性价比=现价÷HLTB主线时长，越低越划算">不限 1270</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h 0</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h 3</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h 7</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="启用时长/性价比筛选时也显示主线/性价比未知的游戏">含未知 1258</button></div></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 518</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1370</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 159</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 452</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1018</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1223</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 827</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 15</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div><div class="filter-group price-group" role="group" aria-label="通关时长"><div class="price-row"><span class="group-label">时长上限</span><button class="chip" type="button" data-hltb-cap="0" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-hltb-cap="5" aria-pressed="false">≤5h 3</button><button class="chip" type="button" data-hltb-cap="10" aria-pressed="false">≤10h 6</button><button class="chip" type="button" data-hltb-cap="20" aria-pressed="false">≤20h 8</button><button class="chip" type="button" data-hltb-cap="40" aria-pressed="false">≤40h 10</button></div><div class="price-row"><span class="group-label">时长下限</span><button class="chip" type="button" data-hltb-floor="0" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-hltb-floor="5" aria-pressed="false">≥5h 9</button><button class="chip" type="button" data-hltb-floor="10" aria-pressed="false">≥10h 6</button><button class="chip" type="button" data-hltb-floor="20" aria-pressed="false">≥20h 4</button><button class="chip" type="button" data-hltb-floor="40" aria-pressed="false">≥40h 2</button><span class="group-hint" id="hltb-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="通关性价比"><span class="group-label">性价比</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="通关性价比=现价÷主线时长，越低越划算">不限 1270</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h 0</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h 3</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h 7</button><button class="chip" type="button" data-vph-cap="10" aria-pressed="false">≤¥10/h 12</button><button class="chip" type="button" data-vph-cap="20" aria-pressed="false">≤¥20/h 12</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="启用时长/性价比筛选时也显示主线/性价比未知的游戏">含未知 1258</button></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -73599,9 +73599,11 @@ let priceCap='all';
 let priceFloor=0; // 价格下限 (0 = 不限); interval is [floor, cap]
 let positiveCap=null; // exclusive 好评上限 for interval tiers
 let wishlistOnly=false;
-// HLTB layer: 主线时长 bucket + 性价比 cap, single-select each.
-// Unknown hours (data-hltb=0) fail an active row unless 含未知.
-let hltbBucket='all'; // all | le10 | mid | ge30
+// 通关时长 (own group): 上限+下限 combine into an interval
+// [hltbFloor, hltbCap], 0 = 不限 each end. 性价比 cap is a
+// separate group; the two intersect. Unknown hours
+// (data-hltb=0) fail an active condition unless 含未知.
+let hltbCap=0, hltbFloor=0;
 let vphCap=0; // 0 = 不限, else ¥/h ceiling
 let hltbUnknown=false;
 let searchQuery='';
@@ -73786,11 +73788,11 @@ function writeHash(){
   const kinds=(kindNew&&kindAt)?'new,at':kindNew?'new':kindAt?'at':'none';
   // pmax/pfloor only when set, so default/legacy-shaped hashes
   // stay byte-identical to before these layers existed.
-  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+(positiveCap?'&pmax='+positiveCap:'')+'&kinds='+kinds+'&above='+(showAbove?'1':'0')+'&pcap='+priceCap+(priceFloor?'&pfloor='+priceFloor:'')+(wishlistOnly?'&wish=1':'')+(hltbBucket!=='all'?'&hltb='+hltbBucket:'')+(vphCap?'&vph='+vphCap:'')+(hltbUnknown?'&hunk=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
+  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+(positiveCap?'&pmax='+positiveCap:'')+'&kinds='+kinds+'&above='+(showAbove?'1':'0')+'&pcap='+priceCap+(priceFloor?'&pfloor='+priceFloor:'')+(wishlistOnly?'&wish=1':'')+(hltbCap?'&hcap='+hltbCap:'')+(hltbFloor?'&hfloor='+hltbFloor:'')+(vphCap?'&vph='+vphCap:'')+(hltbUnknown?'&hunk=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
 }
 function apply(){
   const t=thresholds(); syncOutputs();
-  const counts={new:0,at:0,above:0,wishAbove:0,all:0,le10:0,le20:0,le50:0,le100:0,ge0:0,ge20:0,ge50:0,ge100:0,wishlist:0,overwhelming:0,very:0,mostly:0,mixed:0,hltbAll:0,hltbLe10:0,hltbMid:0,hltbGe30:0,vphAll:0,vph1:0,vph2:0,vph5:0,hltbUnknown:0}; let shown=0;
+  const counts={new:0,at:0,above:0,wishAbove:0,all:0,le10:0,le20:0,le50:0,le100:0,ge0:0,ge20:0,ge50:0,ge100:0,wishlist:0,overwhelming:0,very:0,mostly:0,mixed:0,hltbCapAll:0,hltbCap5:0,hltbCap10:0,hltbCap20:0,hltbCap40:0,hltbFloorAll:0,hltbFloor5:0,hltbFloor10:0,hltbFloor20:0,hltbFloor40:0,vphAll:0,vph1:0,vph2:0,vph5:0,vph10:0,vph20:0,hltbUnknown:0}; let shown=0;
   // Price layer single source: the fine slider cap. priceCap is
   // derived for chip highlight/hash: a preset value, 'all', or
   // 'custom' when the slider sits between presets.
@@ -73822,9 +73824,10 @@ function apply(){
     // combined layer; the per-row predicates feed chip counts.
     const hours=parseFloat(c.dataset.hltb||'0');
     const vph=parseFloat(c.dataset.vph||'0');
-    const bucketOk=b=>hours>0&&(b==='all'||(b==='le10'&&hours<=10)||(b==='mid'&&hours>10&&hours<30)||(b==='ge30'&&hours>=30));
+    const hCapOk=c=>!c||(hours>0&&hours<=c)||(hltbUnknown&&!hours);
+    const hFloorOk=f=>!f||(hours>0&&hours>=f)||(hltbUnknown&&!hours);
     const capOk=cap=>vph>0&&vph<=cap;
-    const inBucket=hltbBucket==='all'||bucketOk(hltbBucket)||(hltbUnknown&&!hours);
+    const inBucket=hCapOk(hltbCap)&&hFloorOk(hltbFloor);
     const inVph=!vphCap||capOk(vphCap)||(hltbUnknown&&!vph);
     const inHltb=inBucket&&inVph;
     // Search is one more intersected layer: it narrows the list
@@ -73864,16 +73867,21 @@ function apply(){
         // HLTB chip counts: duration row respects the 性价比
         // selection and vice versa (clicking shows that many).
         if(inVph){
-          counts.hltbAll++;
-          if(bucketOk('le10')||(hltbUnknown&&!hours))counts.hltbLe10++;
-          if(bucketOk('mid')||(hltbUnknown&&!hours))counts.hltbMid++;
-          if(bucketOk('ge30')||(hltbUnknown&&!hours))counts.hltbGe30++;
+          // 上限 row counts respect the current 下限 and vice
+          // versa: each number is what clicking shows.
+          if(hFloorOk(hltbFloor)){
+            counts.hltbCapAll++;
+            for(const c of [5,10,20,40])if(hCapOk(c))counts['hltbCap'+c]++;
+          }
+          if(hCapOk(hltbCap)){
+            counts.hltbFloorAll++;
+            for(const f of [5,10,20,40])if(hFloorOk(f))counts['hltbFloor'+f]++;
+          }
         }
         if(inBucket){
           counts.vphAll++;
-          if(capOk(1)||(hltbUnknown&&!vph))counts.vph1++;
-          if(capOk(2)||(hltbUnknown&&!vph))counts.vph2++;
-          if(capOk(5)||(hltbUnknown&&!vph))counts.vph5++;
+          for(const c of [1,2,5,10,20])
+            if(capOk(c)||(hltbUnknown&&!vph))counts['vph'+c]++;
         }
         if(!hours||!vph)counts.hltbUnknown++;
       }
@@ -73933,14 +73941,22 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
   wb.textContent='愿望单 '+counts.wishlist;
   wb.classList.toggle('active',wishlistOnly);
   wb.setAttribute('aria-pressed',wishlistOnly?'true':'false');
-  const HLTB_LABELS={all:'不限',le10:'≤10h',mid:'10–30h',ge30:'≥30h'};
-  const HLTB_COUNTS={all:'hltbAll',le10:'hltbLe10',mid:'hltbMid',ge30:'hltbGe30'};
-  document.querySelectorAll('[data-hltb-bucket]').forEach(b=>{
-    const key=b.dataset.hltbBucket;
-    b.textContent=HLTB_LABELS[key]+' '+counts[HLTB_COUNTS[key]];
-    b.classList.toggle('active',key===hltbBucket);
-    b.setAttribute('aria-pressed',key===hltbBucket?'true':'false');
+  document.querySelectorAll('[data-hltb-cap]').forEach(b=>{
+    const key=b.dataset.hltbCap;
+    b.textContent=(key==='0'?'不限':'≤'+key+'h')+' '+counts[key==='0'?'hltbCapAll':'hltbCap'+key];
+    b.classList.toggle('active',+key===hltbCap);
+    b.setAttribute('aria-pressed',+key===hltbCap?'true':'false');
   });
+  document.querySelectorAll('[data-hltb-floor]').forEach(b=>{
+    const key=b.dataset.hltbFloor;
+    b.textContent=(key==='0'?'不限':'≥'+key+'h')+' '+counts[key==='0'?'hltbFloorAll':'hltbFloor'+key];
+    b.classList.toggle('active',+key===hltbFloor);
+    b.setAttribute('aria-pressed',+key===hltbFloor?'true':'false');
+  });
+  const hrh=document.getElementById('hltb-range-hint');
+  const hRangeEmpty=hltbFloor>0&&hltbCap>0&&hltbFloor>hltbCap;
+  hrh.hidden=!hRangeEmpty;
+  if(hRangeEmpty)hrh.textContent='下限 '+hltbFloor+'h 高于上限 '+hltbCap+'h，区间为空';
   document.querySelectorAll('[data-vph-cap]').forEach(b=>{
     const key=b.dataset.vphCap;
     b.textContent=(key==='0'?'不限':'≤¥'+key+'/h')+' '+counts[key==='0'?'vphAll':'vph'+key];
@@ -73956,6 +73972,8 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
   emptyEl.hidden=shown!==0;
   emptyEl.textContent=rangeEmpty
     ?'价格下限 ¥'+priceFloor+' 高于上限 ¥'+t.price+'，区间为空，试试放宽一端'
+    :hRangeEmpty
+    ?'时长下限 '+hltbFloor+'h 高于上限 '+hltbCap+'h，区间为空，试试放宽一端'
     :'没有符合的游戏，试试放宽筛选或清空搜索';
   const n=cards.filter(c=>hidden.has(c.dataset.appid)).length;
   const tg=document.getElementById('toggle-hidden');
@@ -74059,8 +74077,16 @@ function sortCards(){
   }
   if(h.get('chip')==='wishlist'||h.get('wish')==='1')wishlistOnly=true;
   if(['low','discount','price','positive','reviews','vph','hltb'].includes(h.get('sort')))sortKey=h.get('sort');
-  if(['le10','mid','ge30'].includes(h.get('hltb')))hltbBucket=h.get('hltb');
-  if(['1','2','5'].includes(h.get('vph')))vphCap=+h.get('vph');
+  // 时长 interval; legacy hltb=le10|mid|ge30 links map onto it
+  // (mid was 10–30h, boundaries now inclusive).
+  if(h.has('hcap')||h.has('hfloor')){
+    const hc=+h.get('hcap'),hf=+h.get('hfloor');
+    if(isFinite(hc)&&hc>0)hltbCap=hc;
+    if(isFinite(hf)&&hf>0)hltbFloor=hf;
+  }else if(h.get('hltb')==='le10')hltbCap=10;
+  else if(h.get('hltb')==='mid'){hltbFloor=10;hltbCap=30;}
+  else if(h.get('hltb')==='ge30')hltbFloor=30;
+  if(['1','2','5','10','20'].includes(h.get('vph')))vphCap=+h.get('vph');
   if(h.get('hunk')==='1')hltbUnknown=true;
   if(h.get('dir')==='asc')sortDir=1;
   if(h.has('q')){searchQuery=h.get('q')||'';document.getElementById('search').value=searchQuery;}
@@ -74085,7 +74111,7 @@ document.getElementById('search').addEventListener('input',e=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{searchQuery=e.target.value;apply();writeHash();},150);
 });
-document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;showAbove=false;priceCap='all';priceFloor=0;positiveCap=null;wishlistOnly=false;hltbBucket='all';vphCap=0;hltbUnknown=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
+document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;showAbove=false;priceCap='all';priceFloor=0;positiveCap=null;wishlistOnly=false;hltbCap=0;hltbFloor=0;vphCap=0;hltbUnknown=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
 document.querySelectorAll('[data-kind-toggle]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.kindToggle==='new')kindNew=!kindNew; else kindAt=!kindAt;
   apply(); writeHash();
@@ -74111,7 +74137,8 @@ document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListene
   setThresholds(t); apply(); writeHash();
 }));
 document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply();writeHash();});
-document.querySelectorAll('[data-hltb-bucket]').forEach(b=>b.addEventListener('click',()=>{hltbBucket=b.dataset.hltbBucket;apply();writeHash();}));
+document.querySelectorAll('[data-hltb-cap]').forEach(b=>b.addEventListener('click',()=>{hltbCap=+b.dataset.hltbCap;apply();writeHash();}));
+document.querySelectorAll('[data-hltb-floor]').forEach(b=>b.addEventListener('click',()=>{hltbFloor=+b.dataset.hltbFloor;apply();writeHash();}));
 document.querySelectorAll('[data-vph-cap]').forEach(b=>b.addEventListener('click',()=>{vphCap=+b.dataset.vphCap;apply();writeHash();}));
 document.getElementById('toggle-hltb-unknown').addEventListener('click',()=>{hltbUnknown=!hltbUnknown;apply();writeHash();});
 // Changing sort scrolls back to the top: staying mid-list after a
