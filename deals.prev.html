@@ -108,6 +108,7 @@ footer a{color:var(--accent)}
 <button class="chip" id="clear-hidden" type="button" hidden>全部恢复</button>
 <button class="chip" id="export-pref" type="button" hidden>导出偏好版</button>
 <button class="chip" id="export-hidden" type="button" hidden>导出不感兴趣</button>
+<button class="chip" id="prefs-save-setup" type="button">服务端保存</button>
 <span id="shown"></span></div>
 <main><section class="grid" id="grid">
 <article class="card" data-appid="320300" data-search="car mechanic simulator 2015 320300" data-kind="new" data-std-kind="new" data-price="4.56" data-std-price="4.56"
@@ -66722,6 +66723,128 @@ function saveWaiting(){try{localStorage.setItem(WAITING_KEY,JSON.stringify(waiti
 let prefLocal={};
 try{prefLocal=JSON.parse(localStorage.getItem(PREF_LOCAL_KEY)||'{}')||{};}catch(e){prefLocal={};}
 function savePrefLocal(){try{localStorage.setItem(PREF_LOCAL_KEY,JSON.stringify(prefLocal));}catch(e){}}
+// Server-side persistence (deals-prefs Worker + KV): marks save
+// immediately once David sets his own save token on this page
+// (only its hash lives server-side; the token itself stays in
+// this browser's localStorage). Without a token the page falls
+// back to the export-JSON buttons. Reads are public, so on load
+// server marks merge into local state (cross-browser follow).
+const PREFS_API='https://deals-prefs.couchpatato.workers.dev';
+const PREFS_TOKEN_KEY='deals-prefs-token';
+let prefsToken='';
+try{prefsToken=localStorage.getItem(PREFS_TOKEN_KEY)||'';}catch(e){}
+function prefsStatus(msg){
+  const b=document.getElementById('prefs-save-setup');
+  if(b)b.textContent=msg||(prefsToken?'服务端保存 ✓':'服务端保存');
+}
+async function prefsPost(path,body,auth){
+  const headers={'Content-Type':'application/json'};
+  if(auth&&prefsToken)headers.Authorization='Bearer '+prefsToken;
+  // KV is eventually consistent: right after /init a write may
+  // hit a colo that has not seen the token hash yet (401).
+  // Retry briefly instead of failing the first sync.
+  for(let attempt=0;;attempt++){
+    const resp=await fetch(PREFS_API+path,{method:'POST',headers,body:JSON.stringify(body)});
+    if(resp.ok)return resp.json();
+    if(resp.status!==401||attempt>=4)throw new Error('HTTP '+resp.status);
+    await new Promise(r=>setTimeout(r,1500*(attempt+1)));
+  }
+}
+// Fire-and-forget single-mark save; local state already updated,
+// a failed save only downgrades to the export fallback.
+function prefsSaveMark(kind,mark,action){
+  if(!prefsToken)return;
+  prefsPost('/mark',{kind,mark,action:action||'set'},true)
+    .then(()=>prefsStatus())
+    .catch(()=>prefsStatus('服务端保存失败（可导出）'));
+}
+async function prefsSyncAll(){
+  const byId={}; cards.forEach(c=>{byId[c.dataset.appid]=c.querySelector('h3').textContent;});
+  const prefMarks=Object.entries(prefLocal).map(([id,v])=>({appid:+id,name:v.name||byId[id]||'',label:v.label}));
+  const hiddenMarks=[...hidden].map(id=>({appid:+id,name:byId[id]||''}));
+  for(let i=0;i<prefMarks.length;i+=200)
+    await prefsPost('/mark',{kind:'preferred',marks:prefMarks.slice(i,i+200)},true);
+  for(let i=0;i<hiddenMarks.length;i+=200)
+    await prefsPost('/mark',{kind:'not_interested',marks:hiddenMarks.slice(i,i+200)},true);
+}
+async function prefsSetup(){
+  if(prefsToken){
+    const choice=prompt('服务端保存已开启。输入 sync 同步本机标记，输入 clear 清除本机令牌，输入 change 换一个令牌：','sync');
+    if(!choice)return;
+    if(choice.trim()==='clear'){
+      prefsToken='';
+      try{localStorage.removeItem(PREFS_TOKEN_KEY);}catch(e){}
+      prefsStatus(); alert('本机令牌已清除，标记回到本地+导出模式'); return;
+    }
+    if(choice.trim()!=='change'){
+      try{await prefsSyncAll();alert('已同步到服务端，扫描会自动读取');}
+      catch(e){alert('同步失败：'+e.message+'，可先用导出按钮');}
+      return;
+    }
+    // fall through to enter a (new) token; verified before storing
+  }
+  const token=prompt('设置保存令牌（自己想一个至少 8 位的口令，只存在本机浏览器，服务端只存哈希。以后标记偏好版/不感兴趣会自动保存到服务端）：');
+  if(!token)return;
+  if(token.length<8){alert('令牌至少 8 位');return;}
+  const previous=prefsToken;
+  try{
+    const st=await (await fetch(PREFS_API+'/status')).json();
+    if(!st.initialized)await prefsPost('/init',{token},false);
+    // Verify the token actually works BEFORE persisting it, so a
+    // typo cannot fake success and wedge the page.
+    prefsToken=token;
+    await prefsPost('/verify',{},true);
+    try{localStorage.setItem(PREFS_TOKEN_KEY,token);}catch(e){}
+    await prefsSyncAll();
+    prefsStatus();
+    alert('服务端保存已开启，本机标记已同步。之后点偏好版/隐藏会自动保存');
+  }catch(e){
+    prefsToken=previous;
+    if(!previous){try{localStorage.removeItem(PREFS_TOKEN_KEY);}catch(err){}}
+    prefsStatus();
+    alert('开启失败：'+e.message+'（令牌不对或网络问题，可先用导出按钮）');
+  }
+}
+// Pull server marks on load so they follow across browsers.
+async function prefsPull(){
+  try{
+    const doc=await (await fetch(PREFS_API+'/prefs')).json();
+    const serverPref=doc.preferred||{};
+    const serverHidden=doc.not_interested||{};
+    let changed=false;
+    if(prefsToken){
+      // With a token every local mark saves immediately, so the
+      // server is authoritative: deletions propagate too.
+      const nextPref={};
+      Object.entries(serverPref).forEach(([id,v])=>{
+        if(v&&v.label)nextPref[id]={name:v.name||'',label:v.label,ts:Date.now(),server:true};
+      });
+      if(JSON.stringify(Object.keys(nextPref).sort())!==
+         JSON.stringify(Object.keys(prefLocal).sort())||
+         Object.entries(nextPref).some(([id,v])=>!prefLocal[id]||prefLocal[id].label!==v.label)){
+        prefLocal=nextPref; changed=true;
+      }
+      const nextHidden=new Set(Object.keys(serverHidden));
+      // Waiting games are local-only; keep them out of hidden.
+      if(nextHidden.size!==hidden.size||[...nextHidden].some(id=>!hidden.has(id))){
+        hidden=nextHidden; changed=true;
+      }
+    }else{
+      // No token: only add server marks, never overwrite or
+      // delete unsynced local marks.
+      Object.entries(serverPref).forEach(([id,v])=>{
+        if(v&&v.label&&!prefLocal[id]){
+          prefLocal[id]={name:v.name||'',label:v.label,ts:Date.now(),server:true};
+          changed=true;
+        }
+      });
+      Object.keys(serverHidden).forEach(id=>{
+        if(!hidden.has(id)){hidden.add(id);changed=true;}
+      });
+    }
+    if(changed){savePrefLocal();saveHidden();apply();}
+  }catch(e){}
+}
 function cardState(c){
   const id=c.dataset.appid;
   if(hidden.has(id))return 'hidden';
@@ -66903,7 +67026,7 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
     }
     const pb=c.querySelector('[data-pref-local]');
     const pl=prefLocal[c.dataset.appid];
-    if(pb){pb.hidden=!pl;if(pl)pb.textContent='偏好：'+pl.label+'（待同步）';}
+    if(pb){pb.hidden=!pl;if(pl)pb.textContent='偏好：'+pl.label+(prefsToken||pl.server?'（已保存）':'（待同步）');}
   });
 }
 function setThresholds(t){
@@ -67027,7 +67150,9 @@ document.getElementById('sort').addEventListener('change',e=>{sortKey=e.target.v
 document.getElementById('sort-dir').addEventListener('click',()=>{sortDir*=-1;sortCards();apply();writeHash();window.scrollTo(0,0);});
 document.getElementById('toggle-hidden').addEventListener('click',()=>{view=view==='hidden'?'main':'hidden';apply();writeHash();});
 document.getElementById('toggle-waiting').addEventListener('click',()=>{view=view==='waiting'?'main':'waiting';apply();writeHash();});
-document.getElementById('clear-hidden').addEventListener('click',()=>{if(confirm('全部恢复已隐藏？')){hidden.clear();saveHidden();view='main';apply();writeHash();}});
+document.getElementById('clear-hidden').addEventListener('click',()=>{if(confirm('全部恢复已隐藏？')){const removed=[...hidden].map(id=>({appid:+id}));hidden.clear();saveHidden();view='main';apply();writeHash();if(prefsToken&&removed.length)prefsPost('/mark',{kind:'not_interested',removes:removed},true).catch(()=>prefsStatus('服务端保存失败（可导出）'));}});
+const prefsSetupBtn=document.getElementById('prefs-save-setup');
+if(prefsSetupBtn)prefsSetupBtn.addEventListener('click',prefsSetup);
 document.getElementById('export-pref').addEventListener('click',async()=>{
   const text=JSON.stringify(prefLocal,null,2);
   try{await navigator.clipboard.writeText(text);alert('已复制偏好版 JSON，发给助手写入仓库即可');}
@@ -67046,7 +67171,10 @@ document.getElementById('export-hidden').addEventListener('click',async()=>{
 grid.addEventListener('click',e=>{
   const card=e.target.closest('.card'); if(!card)return;
   if(e.target.closest('[data-hide]')){
-    setCardState(card,cardState(card)==='hidden'?'normal':'hidden'); apply(); return;
+    const wasHidden=cardState(card)==='hidden';
+    setCardState(card,wasHidden?'normal':'hidden'); apply();
+    prefsSaveMark('not_interested',{appid:+card.dataset.appid,name:card.querySelector('h3').textContent},wasHidden?'remove':'set');
+    return;
   }
   if(e.target.closest('[data-wait]')){
     setCardState(card,cardState(card).startsWith('waiting')?'normal':'waiting'); apply(); return;
@@ -67056,13 +67184,16 @@ grid.addEventListener('click',e=>{
     const cur=prefLocal[id];
     const label=prompt('想买哪个版本？（如 Gold版 / 豪华版 / 完整版，留空取消标记）',cur?cur.label:'完整版');
     if(label===null)return;
-    if(!label.trim())delete prefLocal[id];
-    else prefLocal[id]={name:card.querySelector('h3').textContent,label:label.trim(),ts:Date.now()};
+    if(!label.trim()){delete prefLocal[id];prefsSaveMark('preferred',{appid:+id},'remove');}
+    else{prefLocal[id]={name:card.querySelector('h3').textContent,label:label.trim(),ts:Date.now()};
+      prefsSaveMark('preferred',{appid:+id,name:prefLocal[id].name,label:label.trim()},'set');}
     savePrefLocal(); apply();
   }
 });
 sortCards();
 apply();
+prefsStatus();
+prefsPull();
 let lastY=window.scrollY;
 addEventListener('scroll',()=>{
   const y=window.scrollY;
