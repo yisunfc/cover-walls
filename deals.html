@@ -15,6 +15,8 @@ h1{margin:4px 0;font-size:26px}
 .stats{color:var(--muted);font-size:13px}
 .chips{display:flex;gap:10px 22px;flex-wrap:wrap;padding:14px 20px 4px}
 .filter-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price-group{flex-direction:column;align-items:flex-start;gap:6px}
+.price-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .filter-group+.filter-group{border-left:1px solid var(--border);padding-left:22px}
 .group-label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
 .group-hint{color:var(--gold);font-size:12px}
@@ -83,7 +85,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-discount" min="0" max="90" step="1" value="10"></div>
   <div class="threshold"><label>好评率 <output id="out-positive"></output></label>
     <input type="range" id="th-positive" min="0" max="99" step="1" value="85">
-    <span class="threshold-note">数据层好评≥80%，更低仅愿望单</span></div>
+    <span class="threshold-note">数据层好评≥80%，更低仅愿望单；多半好评/褒贬不一为区间，拖动此滑杆取消区间上限</span></div>
   <div class="threshold"><label>评价数 <output id="out-reviews"></output></label>
     <input type="range" id="th-reviews" min="0" max="13" step="1" value="3">
     <span class="threshold-note">数据层评价≥300，更低仅愿望单</span></div>
@@ -91,7 +93,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500">特别好评</button></div><div class="filter-group" role="group" aria-label="价格"><span class="group-label">价格</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 454</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1022</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 18</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 454</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1022</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 829</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 18</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -66676,13 +66678,19 @@ const REVIEW_STEPS=[0,100,300,500,750,1000,1500,2000,3000,5000,7500,10000,20000,
 // steps of this same slider (one price layer, two granularities).
 const PRICE_STEPS=[5,10,15,20,25,30,40,50,65,80,100,125,150,200,250,300,Infinity];
 const PRICE_CAPS=['all','10','20','50','100'];
-const POSITIVE_PRESETS={overwhelming:{positive:95,reviews:500},very:{positive:80,reviews:500}};
+// 好评 tiers (Steam口径, all 评价≥500): 好评如潮/特别好评 are
+// lower bounds (cap:null, 好评如潮 ⊂ 特别好评); 多半好评/褒贬不一
+// are intervals with an exclusive cap. Data layer is 好评≥80%, so
+// interval tiers only surface wishlist (forced-in) games.
+const POSITIVE_PRESETS={overwhelming:{label:'好评如潮',positive:95,cap:null,reviews:500},very:{label:'特别好评',positive:80,cap:null,reviews:500},mostly:{label:'多半好评',positive:70,cap:80,reviews:500},mixed:{label:'褒贬不一',positive:40,cap:70,reviews:500}};
 const LOW_ORDER={new:0,at:1,near:2,above:3,unknown:4};
 let sortKey='low',sortDir=-1;
 const DEFAULTS={discount:10,positive:85,reviews:500};
 let kindNew=true,kindAt=true;
 let showAbove=false; // 高于史低 (near/above/unknown) hidden by default
 let priceCap='all';
+let priceFloor=0; // 价格下限 (0 = 不限); interval is [floor, cap]
+let positiveCap=null; // exclusive 好评上限 for interval tiers
 let wishlistOnly=false;
 let searchQuery='';
 let view='main'; // main | waiting | hidden
@@ -66735,18 +66743,20 @@ function thresholds(){
 function syncOutputs(){
   const t=thresholds();
   document.getElementById('out-discount').textContent='≥'+t.discount+'%';
-  document.getElementById('out-positive').textContent='≥'+t.positive+'%';
+  document.getElementById('out-positive').textContent='≥'+t.positive+'%'+(positiveCap?' 且 <'+positiveCap+'%':'');
   document.getElementById('out-reviews').textContent='≥'+t.reviews.toLocaleString();
   document.getElementById('out-price').textContent=isFinite(t.price)?'≤¥'+t.price:'不限';
 }
 function writeHash(){
   const t=thresholds();
   const kinds=(kindNew&&kindAt)?'new,at':kindNew?'new':kindAt?'at':'none';
-  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+'&kinds='+kinds+'&above='+(showAbove?'1':'0')+'&pcap='+priceCap+(wishlistOnly?'&wish=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
+  // pmax/pfloor only when set, so default/legacy-shaped hashes
+  // stay byte-identical to before these layers existed.
+  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+(positiveCap?'&pmax='+positiveCap:'')+'&kinds='+kinds+'&above='+(showAbove?'1':'0')+'&pcap='+priceCap+(priceFloor?'&pfloor='+priceFloor:'')+(wishlistOnly?'&wish=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
 }
 function apply(){
   const t=thresholds(); syncOutputs();
-  const counts={new:0,at:0,above:0,wishAbove:0,all:0,le10:0,le20:0,le50:0,le100:0,wishlist:0,overwhelming:0,very:0}; let shown=0;
+  const counts={new:0,at:0,above:0,wishAbove:0,all:0,le10:0,le20:0,le50:0,le100:0,ge0:0,ge20:0,ge50:0,ge100:0,wishlist:0,overwhelming:0,very:0,mostly:0,mixed:0}; let shown=0;
   // Price layer single source: the fine slider cap. priceCap is
   // derived for chip highlight/hash: a preset value, 'all', or
   // 'custom' when the slider sits between presets.
@@ -66760,7 +66770,7 @@ function apply(){
     const inPool=view==='main'?(st==='normal'||st==='waiting-dropped')
       :view==='waiting'?(st==='waiting'||st==='waiting-dropped')
       :st==='hidden';
-    const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&+c.dataset.reviews>=t.reviews;
+    const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&(!positiveCap||+c.dataset.positive<positiveCap)&&+c.dataset.reviews>=t.reviews;
     // 史低 layer: new/at toggles select those kinds (both off =
     // new+at, hint shown); 高于史低 (near/above/unknown) is a
     // separate toggle, off by default, gating those kinds no
@@ -66768,7 +66778,10 @@ function apply(){
     const isAbove=c.dataset.kind!=='new'&&c.dataset.kind!=='at';
     const inKind=isAbove?showAbove
       :((!kindNew&&!kindAt)||(kindNew&&c.dataset.kind==='new')||(kindAt&&c.dataset.kind==='at'));
-    const inPrice=price<=t.price;
+    // Inclusive interval [priceFloor, slider cap]; floor>cap is a
+    // legitimately empty interval (hint below), never auto-adjusted
+    // out from under the reader mid-adjustment.
+    const inPrice=price>=priceFloor&&price<=t.price;
     const inWish=c.dataset.wishlist==='1';
     // Search is one more intersected layer: it narrows the list
     // AND every chip count below, so no count promises games the
@@ -66785,17 +66798,30 @@ function apply(){
       }
       if(inPrice&&inWish&&isAbove&&!showAbove)counts.wishAbove++;
       if(inKind&&(!wishlistOnly||inWish)){
-        counts.all++;
-        if(price<=10)counts.le10++;
-        if(price<=20)counts.le20++;
-        if(price<=50)counts.le50++;
-        if(price<=100)counts.le100++;
+        // 上限 row counts respect the current floor, 下限 row
+        // counts respect the current cap: each number is what
+        // clicking that chip would show, other row included.
+        if(price>=priceFloor){
+          counts.all++;
+          if(price<=10)counts.le10++;
+          if(price<=20)counts.le20++;
+          if(price<=50)counts.le50++;
+          if(price<=100)counts.le100++;
+        }
+        if(price<=t.price){
+          counts.ge0++;
+          if(price>=20)counts.ge20++;
+          if(price>=50)counts.ge50++;
+          if(price>=100)counts.ge100++;
+        }
       }
       if(inKind&&inPrice&&inWish)counts.wishlist++;
     }
     if(inPool&&inSearch&&+c.dataset.discount>=t.discount&&inKind&&inPrice&&(!wishlistOnly||inWish)){
       if(+c.dataset.positive>=95&&+c.dataset.reviews>=500)counts.overwhelming++;
       if(+c.dataset.positive>=80&&+c.dataset.reviews>=500)counts.very++;
+      if(+c.dataset.positive>=70&&+c.dataset.positive<80&&+c.dataset.reviews>=500)counts.mostly++;
+      if(+c.dataset.positive>=40&&+c.dataset.positive<70&&+c.dataset.reviews>=500)counts.mixed++;
     }
     const ok=inThreshold&&inSearch&&inKind&&inPrice&&(!wishlistOnly||inWish);
     c.style.display=ok?'':'none'; if(ok)shown++;
@@ -66824,10 +66850,21 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
     b.classList.toggle('active',key===priceCap);
     b.setAttribute('aria-pressed',key===priceCap?'true':'false');
   });
+  document.querySelectorAll('[data-pricefloor]').forEach(b=>{
+    const key=b.dataset.pricefloor;
+    const label=key==='0'?'不限':'≥¥'+key;
+    b.textContent=label+' '+counts['ge'+key];
+    b.classList.toggle('active',+key===priceFloor);
+    b.setAttribute('aria-pressed',+key===priceFloor?'true':'false');
+  });
+  const prh=document.getElementById('price-range-hint');
+  const rangeEmpty=priceFloor>0&&isFinite(t.price)&&priceFloor>t.price;
+  prh.hidden=!rangeEmpty;
+  if(rangeEmpty)prh.textContent='下限 ¥'+priceFloor+' 高于上限 ¥'+t.price+'，区间为空';
   document.querySelectorAll('[data-positive-preset]').forEach(b=>{
     const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
-    const on=t.positive===preset.positive&&t.reviews===preset.reviews;
-    b.textContent=(b.dataset.positivePreset==='overwhelming'?'好评如潮 ':'特别好评 ')+counts[b.dataset.positivePreset];
+    const on=t.positive===preset.positive&&t.reviews===preset.reviews&&positiveCap===preset.cap;
+    b.textContent=preset.label+' '+counts[b.dataset.positivePreset];
     b.classList.toggle('active',on);
     b.setAttribute('aria-pressed',on?'true':'false');
   });
@@ -66836,7 +66873,11 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
   wb.classList.toggle('active',wishlistOnly);
   wb.setAttribute('aria-pressed',wishlistOnly?'true':'false');
   document.getElementById('shown').textContent=shown+' 款';
-  document.getElementById('empty').hidden=shown!==0;
+  const emptyEl=document.getElementById('empty');
+  emptyEl.hidden=shown!==0;
+  emptyEl.textContent=rangeEmpty
+    ?'价格下限 ¥'+priceFloor+' 高于上限 ¥'+t.price+'，区间为空，试试放宽一端'
+    :'没有符合的游戏，试试放宽筛选或清空搜索';
   const n=cards.filter(c=>hidden.has(c.dataset.appid)).length;
   const tg=document.getElementById('toggle-hidden');
   tg.textContent=view==='hidden'?'返回':'显示已隐藏 ('+n+')';
@@ -66918,6 +66959,17 @@ function sortCards(){
   }
   if(h.has('above'))showAbove=h.get('above')==='1';
   if(PRICE_CAPS.includes(h.get('pcap')))priceCap=h.get('pcap');
+  // Interval tiers / price floor: absent in legacy links (= no
+  // cap, floor 0, exactly what those links used to show). Invalid
+  // values (cap at/below the lower bound, negative floor) ignored.
+  if(h.has('pmax')){
+    const pmax=+h.get('pmax');
+    if(pmax>thresholds().positive&&pmax<=100)positiveCap=pmax;
+  }
+  if(h.has('pfloor')){
+    const pf=+h.get('pfloor');
+    if(isFinite(pf)&&pf>0)priceFloor=pf;
+  }
   if(h.get('chip')==='wishlist'||h.get('wish')==='1')wishlistOnly=true;
   if(['low','discount','price','positive','reviews'].includes(h.get('sort')))sortKey=h.get('sort');
   if(h.get('dir')==='asc')sortDir=1;
@@ -66930,7 +66982,12 @@ function sortCards(){
   else if(priceCap!=='all'){const t=thresholds();t.price=+priceCap;setThresholds(t);}
   document.getElementById('sort').value=sortKey;
 })();
-Object.values(els).forEach(el=>el.addEventListener('input',()=>{apply();writeHash();}));
+// Manual 好评 slider move drops the interval cap (the slider is
+// lower-bound only; keeping a stale cap would empty the list).
+// Programmatic preset clicks set .value without firing input, so
+// their cap survives. Other sliders leave the cap alone; preset
+// highlight is derived, so any manual move clears it.
+Object.values(els).forEach(el=>el.addEventListener('input',()=>{if(el===els.positive)positiveCap=null;apply();writeHash();}));
 // Debounced: apply() walks 3500+ cards, so wait for a typing pause
 // instead of refiltering on every keystroke.
 let searchTimer=null;
@@ -66938,7 +66995,7 @@ document.getElementById('search').addEventListener('input',e=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{searchQuery=e.target.value;apply();writeHash();},150);
 });
-document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;showAbove=false;priceCap='all';wishlistOnly=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
+document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;showAbove=false;priceCap='all';priceFloor=0;positiveCap=null;wishlistOnly=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply();writeHash();});
 document.querySelectorAll('[data-kind-toggle]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.kindToggle==='new')kindNew=!kindNew; else kindAt=!kindAt;
   apply(); writeHash();
@@ -66949,13 +67006,18 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>b.addEventListener('clic
   t.price=b.dataset.pricecap==='all'?Infinity:+b.dataset.pricecap;
   setThresholds(t); apply(); writeHash();
 }));
+document.querySelectorAll('[data-pricefloor]').forEach(b=>b.addEventListener('click',()=>{
+  priceFloor=+b.dataset.pricefloor;
+  apply(); writeHash();
+}));
 document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListener('click',()=>{
   const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
   const t=thresholds();
-  const on=t.positive===preset.positive&&t.reviews===preset.reviews;
-  // Clicking the active preset returns to default 好评/评价.
+  const on=t.positive===preset.positive&&t.reviews===preset.reviews&&positiveCap===preset.cap;
+  // Clicking the active preset returns to default 好评/评价, no cap.
   t.positive=on?DEFAULTS.positive:preset.positive;
   t.reviews=on?DEFAULTS.reviews:preset.reviews;
+  positiveCap=on?null:preset.cap;
   setThresholds(t); apply(); writeHash();
 }));
 document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply();writeHash();});
