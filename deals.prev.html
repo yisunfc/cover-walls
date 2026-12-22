@@ -78,7 +78,7 @@ footer a{color:var(--accent)}
 <body>
 <header>
   <h1>Steam 史低</h1>
-  <div class="stats">2026-12-21 23:54 · 1274 款 · 新史低 522 · 平史低 752</div>
+  <div class="stats">2026-12-21 23:54 · 1272 款 · 新史低 520 · 平史低 752</div>
 </header>
 <section class="thresholds" aria-label="筛选阈值">
   <div class="threshold"><label>折扣 <output id="out-discount"></output></label>
@@ -93,7 +93,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 454</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1022</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 829</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 18</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 520</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1272</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 453</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1020</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1225</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1272</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 828</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 16</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -470,25 +470,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/244450/" target="_blank" rel="noopener">Men of War: Assault Squad 2</a></h3>
     <div class="price">¥16.35 <s>¥109</s> <span class="low">史低 ¥14</span></div>
     <div class="meta"><span>★91% · 35,937评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="874260" data-search="遗忘之城 874260" data-kind="new" data-std-kind="new" data-price="13.8" data-std-price="13.8"
-  data-discount="85" data-std-discount="85" data-reviews="11432"
-  data-positive="95.0" data-wishlist="1"
-  data-original="92.0">
-  <a class="cover" href="https://store.steampowered.com/app/874260/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/874260/capsule_616x353.jpg?t=1769440598"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/874260/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/874260/header.jpg?t=1769440598|https://cdn.cloudflare.steamstatic.com/steam/apps/874260/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/874260/capsule_231x87.jpg?t=1769440598"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-new">新史低</span><span class="badge badge-wishlist">愿望单</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-85%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/874260/" target="_blank" rel="noopener">遗忘之城</a></h3>
-    <div class="price">¥13.8 <s>¥92</s> <span class="low">史低 ¥18</span></div>
-    <div class="meta"><span>★95% · 11,432评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="2378620" data-search="时空叛客 2378620" data-kind="new" data-std-kind="new" data-price="7.2" data-std-price="7.2"
@@ -4194,25 +4175,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/2486820/" target="_blank" rel="noopener">索尼克赛车 交叉世界</a></h3>
     <div class="price">¥99 <s>¥198</s> <span class="low">史低 ¥106</span></div>
     <div class="meta"><span>★92% · 12,494评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="2849080" data-search="王国保卫战 5 联盟 2849080" data-kind="new" data-std-kind="new" data-price="38.0" data-std-price="38.0"
-  data-discount="50" data-std-discount="50" data-reviews="10769"
-  data-positive="87.0" data-wishlist="1"
-  data-original="76.0">
-  <a class="cover" href="https://store.steampowered.com/app/2849080/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849080/20b0f472287a2e940b989a730b125e493db4996d/capsule_616x353.jpg?t=1797531230"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849080/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849080/header.jpg?t=1797531230|https://cdn.cloudflare.steamstatic.com/steam/apps/2849080/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2849080/2ce743872996dcc98153d14475817b0b4fe9198f/capsule_231x87.jpg?t=1797531230"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-new">新史低</span><span class="badge badge-wishlist">愿望单</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-50%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/2849080/" target="_blank" rel="noopener">王国保卫战 5：联盟</a></h3>
-    <div class="price">¥38 <s>¥76</s> <span class="low">史低 ¥72</span></div>
-    <div class="meta"><span>★87% · 10,769评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="2185060" data-search="双点博物馆 2185060" data-kind="new" data-std-kind="new" data-price="79.0" data-std-price="79.0"

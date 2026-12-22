@@ -78,7 +78,7 @@ footer a{color:var(--accent)}
 <body>
 <header>
   <h1>Steam 史低</h1>
-  <div class="stats">2026-12-21 23:54 · 1272 款 · 新史低 520 · 平史低 752</div>
+  <div class="stats">2026-12-21 23:54 · 1270 款 · 新史低 518 · 平史低 752</div>
 </header>
 <section class="thresholds" aria-label="筛选阈值">
   <div class="threshold"><label>折扣 <output id="out-discount"></output></label>
@@ -93,7 +93,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 520</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1371</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1272</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 160</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 453</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1020</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1225</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1272</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 828</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 16</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 518</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1370</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 159</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 452</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1018</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1223</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1270</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 827</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 251</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 47</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 15</button><span class="group-hint" id="wish-above-hint">愿望单中 27 款高于史低已隐藏</span></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -299,25 +299,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/996580/" target="_blank" rel="noopener">Spyro™ Reignited Trilogy</a></h3>
     <div class="price">¥25 <s>¥250</s> <span class="low">史低 ¥29</span></div>
     <div class="meta"><span>★92% · 14,555评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="8850" data-search="bioshock 2 8850" data-kind="new" data-std-kind="new" data-price="6.4" data-std-price="6.4"
-  data-discount="90" data-std-discount="90" data-reviews="11585"
-  data-positive="88.0" data-wishlist="0"
-  data-original="64.0">
-  <a class="cover" href="https://store.steampowered.com/app/8850/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8850/capsule_616x353.jpg?t=1796926904"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8850/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8850/header.jpg?t=1796926904|https://cdn.cloudflare.steamstatic.com/steam/apps/8850/header.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8850/capsule_231x87.jpg?t=1796926904"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-new">新史低</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-90%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/8850/" target="_blank" rel="noopener">BioShock® 2</a></h3>
-    <div class="price">¥6.4 <s>¥64</s> <span class="low">史低 ¥10</span></div>
-    <div class="meta"><span>★88% · 11,585评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="1042550" data-search="digimon story cyber sleuth complete edition 1042550" data-kind="new" data-std-kind="new" data-price="22.8" data-std-price="22.8"
@@ -2294,25 +2275,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/512890/" target="_blank" rel="noopener">Elsinore</a></h3>
     <div class="price">¥12.58 <s>¥37</s> <span class="low">史低 ¥24</span></div>
     <div class="meta"><span>★95% · 354评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="8870" data-search="生化奇兵 无限 8870" data-kind="new" data-std-kind="new" data-price="22.4" data-std-price="22.4"
-  data-discount="65" data-std-discount="65" data-reviews="110536"
-  data-positive="93.0" data-wishlist="1"
-  data-original="64.0">
-  <a class="cover" href="https://store.steampowered.com/app/8870/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/cbc9c07b3240a3716b60b14af235b80141294e0a/capsule_616x353_alt_assets_0_schinese.jpg?t=1797276202"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8870/6ce6991806bfe95823fb269e3e3fe09cd8052aa1/header_alt_assets_0_schinese.jpg?t=1797276202|https://cdn.cloudflare.steamstatic.com/steam/apps/8870/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8870/dadbf3c42fcaf90553af21248b121d7c7b498829/capsule_231x87_alt_assets_0_schinese.jpg?t=1797276202"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-new">新史低</span><span class="badge badge-wishlist">愿望单</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-65%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/8870/" target="_blank" rel="noopener">生化奇兵：无限</a></h3>
-    <div class="price">¥22.4 <s>¥64</s> <span class="low">史低 ¥0</span></div>
-    <div class="meta"><span>★93% · 11.1万评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="756800" data-search="contraband police 756800" data-kind="new" data-std-kind="new" data-price="38.49" data-std-price="38.49"
@@ -44341,25 +44303,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/47780/" target="_blank" rel="noopener">Dead Space™ 2</a></h3>
     <div class="price">¥19.6 <s>¥98</s> <span class="low">史低 ¥7</span></div>
     <div class="meta"><span>★94% · 26,738评</span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="7670" data-search="bioshocktm 2007 7670" data-kind="above" data-std-kind="above" data-price="12.8" data-std-price="12.8"
-  data-discount="80" data-std-discount="80" data-reviews="25428"
-  data-positive="93.0" data-wishlist="0"
-  data-original="64.0">
-  <a class="cover" href="https://store.steampowered.com/app/7670/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7670/capsule_616x353.jpg?t=1796926728"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7670/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7670/header.jpg?t=1796926728|https://cdn.cloudflare.steamstatic.com/steam/apps/7670/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7670/capsule_231x87.jpg?t=1796926728"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-above">未到史低</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-80%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/7670/" target="_blank" rel="noopener">BioShock™ (2007)</a></h3>
-    <div class="price">¥12.8 <s>¥64</s> <span class="low">史低 ¥0</span></div>
-    <div class="meta"><span>★93% · 25,428评</span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="557340" data-search="我的朋友佩德罗 557340" data-kind="above" data-std-kind="above" data-price="15.2" data-std-price="15.2"
