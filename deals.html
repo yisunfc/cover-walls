@@ -27,6 +27,7 @@ h1{margin:4px 0;font-size:26px}
 .threshold label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 .threshold output{color:var(--gold);font-weight:700}
 .threshold input[type=range]{width:100%;accent-color:var(--gold)}
+.threshold-note{color:var(--muted);font-size:11px}
 .reset{align-self:flex-end;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:rgba(23,32,46,.8);color:var(--fg);cursor:pointer;font-size:13px}
 .toolbar select{background:#17202e;color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:6px 10px}
 main{padding:6px 16px 24px}
@@ -74,16 +75,18 @@ footer a{color:var(--accent)}
 </header>
 <section class="thresholds" aria-label="筛选阈值">
   <div class="threshold"><label>折扣 <output id="out-discount"></output></label>
-    <input type="range" id="th-discount" min="0" max="90" step="5" value="10"></div>
+    <input type="range" id="th-discount" min="0" max="90" step="1" value="10"></div>
   <div class="threshold"><label>好评率 <output id="out-positive"></output></label>
-    <input type="range" id="th-positive" min="0" max="99" step="1" value="85"></div>
+    <input type="range" id="th-positive" min="0" max="99" step="1" value="85">
+    <span class="threshold-note">数据层好评≥80%，更低仅愿望单</span></div>
   <div class="threshold"><label>评价数 <output id="out-reviews"></output></label>
-    <input type="range" id="th-reviews" min="0" max="8" step="1" value="3"></div>
+    <input type="range" id="th-reviews" min="0" max="13" step="1" value="3">
+    <span class="threshold-note">数据层评价≥300，更低仅愿望单</span></div>
   <div class="threshold"><label>价格上限 <output id="out-price"></output></label>
-    <input type="range" id="th-price" min="0" max="9" step="1" value="9"></div>
+    <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><span class="group-hint" id="kind-hint" hidden>未选史低类型，显示全部</span></div><div class="filter-group" role="group" aria-label="价格"><span class="group-label">价格</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1023</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 17</button></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 522</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 752</button><span class="group-hint" id="kind-hint" hidden>未选史低类型，显示全部</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500">特别好评</button></div><div class="filter-group" role="group" aria-label="价格"><span class="group-label">价格</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1274</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 161</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 455</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1023</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1227</button></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 17</button></div></nav>
 <div class="toolbar"><label>排序 <select id="sort">
   <option value="low">史低优先</option>
   <option value="discount">折扣</option>
@@ -66680,8 +66683,12 @@ footer a{color:var(--accent)}
 <script>
 const grid=document.getElementById('grid');
 const cards=[...grid.children];
-const REVIEW_STEPS=[0,100,300,500,1000,3000,5000,10000,50000];
-const PRICE_STEPS=[10,20,30,50,80,100,150,200,300,Infinity];
+const REVIEW_STEPS=[0,100,300,500,750,1000,1500,2000,3000,5000,7500,10000,20000,50000];
+// Fine low-end price granularity; preset caps 10/20/50/100 are
+// steps of this same slider (one price layer, two granularities).
+const PRICE_STEPS=[5,10,15,20,25,30,40,50,65,80,100,125,150,200,250,300,Infinity];
+const PRICE_CAPS=['all','10','20','50','100'];
+const POSITIVE_PRESETS={overwhelming:{positive:95,reviews:500},very:{positive:80,reviews:500}};
 const LOW_ORDER={new:0,at:1,near:2,above:3,unknown:4};
 let sortKey='low',sortDir=-1;
 const DEFAULTS={discount:10,positive:85,reviews:500};
@@ -66738,8 +66745,11 @@ function writeHash(){
 }
 function apply(){
   const t=thresholds(); syncOutputs();
-  const counts={new:0,at:0,all:0,le50:0,le100:0,wishlist:0}; let shown=0;
-  const cap=priceCap==='all'?Infinity:+priceCap;
+  const counts={new:0,at:0,all:0,le10:0,le20:0,le50:0,le100:0,wishlist:0,overwhelming:0,very:0}; let shown=0;
+  // Price layer single source: the fine slider cap. priceCap is
+  // derived for chip highlight/hash: a preset value, 'all', or
+  // 'custom' when the slider sits between presets.
+  priceCap=!isFinite(t.price)?'all':PRICE_CAPS.includes(String(t.price))?String(t.price):'custom';
   for(const c of cards){
     const price=parseFloat(c.dataset.price||'0');
     const st=cardState(c);
@@ -66748,11 +66758,11 @@ function apply(){
     const inPool=view==='main'?(st==='normal'||st==='waiting-dropped')
       :view==='waiting'?(st==='waiting'||st==='waiting-dropped')
       :st==='hidden';
-    const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&+c.dataset.reviews>=t.reviews&&price<=t.price;
+    const inThreshold=inPool&&+c.dataset.discount>=t.discount&&+c.dataset.positive>=t.positive&&+c.dataset.reviews>=t.reviews;
     // 史低 layer: both toggles on = new∪at; one on = that kind only;
     // both off = every kind (接近/未到史低 included, hint shown).
     const inKind=(!kindNew&&!kindAt)||(kindNew&&c.dataset.kind==='new')||(kindAt&&c.dataset.kind==='at');
-    const inPrice=price<=cap;
+    const inPrice=price<=t.price;
     const inWish=c.dataset.wishlist==='1';
     if(inThreshold){
       // Each count is that control's category within the OTHER
@@ -66764,10 +66774,16 @@ function apply(){
       }
       if(inKind&&(!wishlistOnly||inWish)){
         counts.all++;
+        if(price<=10)counts.le10++;
+        if(price<=20)counts.le20++;
         if(price<=50)counts.le50++;
         if(price<=100)counts.le100++;
       }
       if(inKind&&inPrice&&inWish)counts.wishlist++;
+    }
+    if(inPool&&+c.dataset.discount>=t.discount&&inKind&&inPrice&&(!wishlistOnly||inWish)){
+      if(+c.dataset.positive>=95&&+c.dataset.reviews>=500)counts.overwhelming++;
+      if(+c.dataset.positive>=80&&+c.dataset.reviews>=500)counts.very++;
     }
     const ok=inThreshold&&inKind&&inPrice&&(!wishlistOnly||inWish);
     c.style.display=ok?'':'none'; if(ok)shown++;
@@ -66781,11 +66797,18 @@ function apply(){
   document.getElementById('kind-hint').hidden=kindNew||kindAt;
   document.querySelectorAll('[data-pricecap]').forEach(b=>{
     const key=b.dataset.pricecap;
-    const label=key==='all'?'不限':key==='50'?'≤¥50':'≤¥100';
-    const n=key==='all'?counts.all:key==='50'?counts.le50:counts.le100;
+    const label=key==='all'?'不限':'≤¥'+key;
+    const n=key==='all'?counts.all:counts['le'+key];
     b.textContent=label+' '+n;
     b.classList.toggle('active',key===priceCap);
     b.setAttribute('aria-pressed',key===priceCap?'true':'false');
+  });
+  document.querySelectorAll('[data-positive-preset]').forEach(b=>{
+    const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
+    const on=t.positive===preset.positive&&t.reviews===preset.reviews;
+    b.textContent=(b.dataset.positivePreset==='overwhelming'?'好评如潮 ':'特别好评 ')+counts[b.dataset.positivePreset];
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
   });
   const wb=document.getElementById('toggle-wishlist');
   wb.textContent='愿望单 '+counts.wishlist;
@@ -66852,13 +66875,16 @@ function sortCards(){
     if(legacy==='le50')priceCap='50';
     if(legacy==='le100')priceCap='100';
   }
-  if(['all','50','100'].includes(h.get('pcap')))priceCap=h.get('pcap');
+  if(PRICE_CAPS.includes(h.get('pcap')))priceCap=h.get('pcap');
   if(h.get('chip')==='wishlist'||h.get('wish')==='1')wishlistOnly=true;
   if(['low','discount','price','positive','reviews'].includes(h.get('sort')))sortKey=h.get('sort');
   if(h.get('dir')==='asc')sortDir=1;
   if(h.get('hidden')==='1')view='hidden';
   if(['waiting','hidden'].includes(h.get('view')))view=h.get('view');
+  // Price layer restore: explicit fine price wins; else preset cap
+  // (incl. legacy chip=le50/le100) drives the same slider.
   if(h.get('price')){const t=thresholds();t.price=+h.get('price');setThresholds(t);}
+  else if(priceCap!=='all'){const t=thresholds();t.price=+priceCap;setThresholds(t);}
   document.getElementById('sort').value=sortKey;
 })();
 Object.values(els).forEach(el=>el.addEventListener('input',()=>{apply();writeHash();}));
@@ -66868,7 +66894,18 @@ document.querySelectorAll('[data-kind-toggle]').forEach(b=>b.addEventListener('c
   apply(); writeHash();
 }));
 document.querySelectorAll('[data-pricecap]').forEach(b=>b.addEventListener('click',()=>{
-  priceCap=b.dataset.pricecap; apply(); writeHash();
+  const t=thresholds();
+  t.price=b.dataset.pricecap==='all'?Infinity:+b.dataset.pricecap;
+  setThresholds(t); apply(); writeHash();
+}));
+document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListener('click',()=>{
+  const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
+  const t=thresholds();
+  const on=t.positive===preset.positive&&t.reviews===preset.reviews;
+  // Clicking the active preset returns to default 好评/评价.
+  t.positive=on?DEFAULTS.positive:preset.positive;
+  t.reviews=on?DEFAULTS.reviews:preset.reviews;
+  setThresholds(t); apply(); writeHash();
 }));
 document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply();writeHash();});
 document.getElementById('sort').addEventListener('change',e=>{sortKey=e.target.value;sortCards();writeHash();});
