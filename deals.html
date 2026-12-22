@@ -66850,9 +66850,26 @@ function setThresholds(t){
   els.price.value=pidx;
 }
 function sortCards(){
-  const val=c=>sortKey==='low'?(LOW_ORDER[c.dataset.kind]??4):parseFloat(c.dataset[sortKey]||'0');
-  const sorted=[...cards].sort((a,b)=>(val(a)-val(b))*(sortKey==='low'?1:-1)*sortDir*-1);
-  sorted.forEach(c=>grid.appendChild(c));
+  // Direction semantics: sortDir<0 is 降序 — numeric keys largest
+  // first （评价数最多/好评最高/折扣最大/价格最贵在前）, 史低类型
+  // new before at before near. sortDir>0 （升序） reverses the
+  // primary key only. Ties break deterministically by reviews
+  // desc, then positive desc, then appid, so equal-value cards
+  // never sit in arbitrary scan order looking shuffled.
+  const num=(c,k)=>parseFloat(c.dataset[k]||'0')||0;
+  const primary=(a,b)=>sortKey==='low'
+    ? (LOW_ORDER[a.dataset.kind]??4)-(LOW_ORDER[b.dataset.kind]??4)
+    : num(b,sortKey)-num(a,sortKey);
+  const sorted=[...cards].sort((a,b)=>
+    (sortDir<0?primary(a,b):-primary(a,b))
+    || num(b,'reviews')-num(a,'reviews')
+    || num(b,'positive')-num(a,'positive')
+    || (+a.dataset.appid)-(+b.dataset.appid));
+  // One fragment append instead of thousands of appendChild moves
+  // (3500+ embedded cards): atomic reorder, no layout thrash.
+  const frag=document.createDocumentFragment();
+  sorted.forEach(c=>frag.appendChild(c));
+  grid.appendChild(frag);
   document.getElementById('sort-dir').textContent=sortDir<0?'降序 ↓':'升序 ↑';
 }
 // Restore from URL hash (#d=10&p=85&r=500&chip=new), else defaults.
@@ -66908,8 +66925,10 @@ document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListene
   setThresholds(t); apply(); writeHash();
 }));
 document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply();writeHash();});
-document.getElementById('sort').addEventListener('change',e=>{sortKey=e.target.value;sortCards();writeHash();});
-document.getElementById('sort-dir').addEventListener('click',()=>{sortDir*=-1;sortCards();writeHash();});
+// Changing sort scrolls back to the top: staying mid-list after a
+// reorder makes the new order look shuffled.
+document.getElementById('sort').addEventListener('change',e=>{sortKey=e.target.value;sortCards();apply();writeHash();window.scrollTo(0,0);});
+document.getElementById('sort-dir').addEventListener('click',()=>{sortDir*=-1;sortCards();apply();writeHash();window.scrollTo(0,0);});
 document.getElementById('toggle-hidden').addEventListener('click',()=>{view=view==='hidden'?'main':'hidden';apply();writeHash();});
 document.getElementById('toggle-waiting').addEventListener('click',()=>{view=view==='waiting'?'main':'waiting';apply();writeHash();});
 document.getElementById('clear-hidden').addEventListener('click',()=>{if(confirm('全部恢复已隐藏？')){hidden.clear();saveHidden();view='main';apply();writeHash();}});
