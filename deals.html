@@ -81,7 +81,7 @@ footer a{color:var(--accent)}
 <body>
 <header>
   <h1>Steam 史低</h1>
-  <div class="stats">2026-12-23 05:22 · 1280 款 · 新史低 503 · 平史低 777</div>
+  <div class="stats">2026-12-23 05:22 · 1279 款 · 新史低 503 · 平史低 776</div>
 </header>
 <section class="thresholds" aria-label="筛选阈值">
   <div class="threshold"><label>折扣 <output id="out-discount"></output></label>
@@ -96,7 +96,7 @@ footer a{color:var(--accent)}
     <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
   <button class="reset" id="th-reset" type="button">重置</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 503</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 777</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1352</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1280</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 159</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 448</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1007</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1222</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1280</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 841</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 272</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 58</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 17</button><span class="group-hint" id="wish-above-hint">愿望单中 24 款高于史低已隐藏</span></div><div class="filter-group price-group" role="group" aria-label="通关时长"><div class="price-row"><span class="group-label">通关上限</span><button class="chip" type="button" data-hltb-cap="0" aria-pressed="true">不限 1280</button><button class="chip" type="button" data-hltb-cap="5" aria-pressed="false">≤5h 3</button><button class="chip" type="button" data-hltb-cap="10" aria-pressed="false">≤10h 6</button><button class="chip" type="button" data-hltb-cap="20" aria-pressed="false">≤20h 8</button><button class="chip" type="button" data-hltb-cap="40" aria-pressed="false">≤40h 11</button></div><div class="price-row"><span class="group-label">通关下限</span><button class="chip" type="button" data-hltb-floor="0" aria-pressed="true">不限 1280</button><button class="chip" type="button" data-hltb-floor="5" aria-pressed="false">≥5h 10</button><button class="chip" type="button" data-hltb-floor="10" aria-pressed="false">≥10h 7</button><button class="chip" type="button" data-hltb-floor="20" aria-pressed="false">≥20h 5</button><button class="chip" type="button" data-hltb-floor="40" aria-pressed="false">≥40h 2</button><span class="group-hint" id="hltb-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="通关性价比"><span class="group-label">性价比</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="通关性价比=现价÷通关时长，越低越划算">不限 1280</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h 0</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h 4</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h 8</button><button class="chip" type="button" data-vph-cap="10" aria-pressed="false">≤¥10/h 13</button><button class="chip" type="button" data-vph-cap="20" aria-pressed="false">≤¥20/h 13</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="启用时长/性价比筛选时也显示通关/性价比未知的游戏">含未知 1267</button></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="史低类型"><span class="group-label">史低</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">新史低 503</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">平史低 776</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="接近/未到史低（含史低未知），默认隐藏">高于史低 1352</button><span class="group-hint" id="kind-hint" hidden>未选新/平史低，显示新+平</span></div><div class="filter-group" role="group" aria-label="好评"><span class="group-label">好评</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="Steam口径：好评率≥95% 且评价数≥500">好评如潮</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="Steam口径：好评率≥80% 且评价数≥500（含好评如潮）">特别好评</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="Steam口径：70%≤好评率&lt;80% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">多半好评</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="Steam口径：40%≤好评率&lt;70% 且评价数≥500；数据层好评≥80%，非愿望单基本不在数据层">褒贬不一</button><span class="group-hint">数据层好评≥80%，多半好评/褒贬不一仅愿望单可见</span></div><div class="filter-group price-group" role="group" aria-label="价格"><div class="price-row"><span class="group-label">价格上限</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">不限 1279</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10 158</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20 447</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50 1006</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100 1221</button></div><div class="price-row"><span class="group-label">价格下限</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">不限 1279</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20 841</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50 272</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100 58</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="愿望单"><span class="group-label">愿望单</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">愿望单 16</button><span class="group-hint" id="wish-above-hint">愿望单中 24 款高于史低已隐藏</span></div><div class="filter-group price-group" role="group" aria-label="通关时长"><div class="price-row"><span class="group-label">通关上限</span><button class="chip" type="button" data-hltb-cap="0" aria-pressed="true">不限 1279</button><button class="chip" type="button" data-hltb-cap="5" aria-pressed="false">≤5h 3</button><button class="chip" type="button" data-hltb-cap="10" aria-pressed="false">≤10h 5</button><button class="chip" type="button" data-hltb-cap="20" aria-pressed="false">≤20h 7</button><button class="chip" type="button" data-hltb-cap="40" aria-pressed="false">≤40h 10</button></div><div class="price-row"><span class="group-label">通关下限</span><button class="chip" type="button" data-hltb-floor="0" aria-pressed="true">不限 1279</button><button class="chip" type="button" data-hltb-floor="5" aria-pressed="false">≥5h 9</button><button class="chip" type="button" data-hltb-floor="10" aria-pressed="false">≥10h 7</button><button class="chip" type="button" data-hltb-floor="20" aria-pressed="false">≥20h 5</button><button class="chip" type="button" data-hltb-floor="40" aria-pressed="false">≥40h 2</button><span class="group-hint" id="hltb-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="通关性价比"><span class="group-label">性价比</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="通关性价比=现价÷通关时长，越低越划算">不限 1279</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h 0</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h 3</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h 7</button><button class="chip" type="button" data-vph-cap="10" aria-pressed="false">≤¥10/h 12</button><button class="chip" type="button" data-vph-cap="20" aria-pressed="false">≤¥20/h 12</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="启用时长/性价比筛选时也显示通关/性价比未知的游戏">含未知 1267</button></div></nav>
 <div class="toolbar"><label class="search">搜索 <input type="search" id="search" placeholder="游戏名 / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>排序 <select id="sort">
   <option value="low">史低优先</option>
@@ -11347,7 +11347,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/4659620/" target="_blank" rel="noopener">东方红魔乡：新典　～ the Embodiment of Scarlet Devil.</a></h3>
-    <div class="price">¥0 <s>¥69</s> <span class="low">史低 —</span></div>
+    <div class="price">— <s>¥69</s> <span class="low">史低 —</span></div>
     <div class="meta"><span>★98% · 6,404评 <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span><span class="hltb hltb-unknown">通关未知</span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
@@ -19182,27 +19182,6 @@ footer a{color:var(--accent)}
     <h3><a href="https://store.steampowered.com/app/1150440/" target="_blank" rel="noopener">Aliens: Dark Descent</a></h3>
     <div class="price">¥50.7 <s>¥169</s> <span class="low">史低 ¥50.7</span></div>
     <div class="meta"><span>★87% · 15,621评</span><span class="hltb hltb-unknown">通关未知</span></div>
-    <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
-  </div>
-</article><article class="card" data-appid="1093910" data-search="黑森町绮谭 tales of the black forest 1093910" data-kind="at" data-std-kind="at" data-price="5.4" data-std-price="5.4"
-  data-discount="70" data-std-discount="70" data-reviews="14992"
-  data-positive="97.0" data-wishlist="1"
-  data-hltb="5.3" data-hltb-source="hltb" data-vph="1.0188679245283019"
-  data-name-en="Tales of the Black Forest"
-  data-original="18.0">
-  <a class="cover" href="https://store.steampowered.com/app/1093910/" target="_blank" rel="noopener">
-    <img loading="lazy" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/capsule_616x353.jpg?t=1779333806"
-      data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/capsule_616x353.jpg|https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1093910/header.jpg?t=1779333806|https://cdn.cloudflare.steamstatic.com/steam/apps/1093910/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1093910/capsule_231x87.jpg?t=1779333806"
-      onerror="const f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else{this.onerror=null;}" alt="">
-    <span class="badge badge-at">平史低</span><span class="badge badge-wishlist">愿望单</span>
-    <span class="badge badge-dropped" data-dropped hidden></span>
-    <span class="badge badge-pref-local" data-pref-local hidden></span>
-    <span class="pct">-70%</span>
-  </a>
-  <div class="body">
-    <h3><a href="https://store.steampowered.com/app/1093910/" target="_blank" rel="noopener">黑森町绮谭</a></h3>
-    <div class="price">¥5.4 <s>¥18</s> <span class="low">史低 ¥5.4</span></div>
-    <div class="meta"><span>★97% · 14,992评</span><span class="hltb" title="HLTB 通关时长（HLTB 优先，IGDB 补缺）；性价比=现价÷通关时长">通关 5.3h · ¥1.0/h <small class="hltb-src">HLTB</small></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
 </article><article class="card" data-appid="1059990" data-search="trombone champ 1059990" data-kind="at" data-std-kind="at" data-price="15.0" data-std-price="15.0"
@@ -44422,7 +44401,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/1347780/" target="_blank" rel="noopener">Freedom Fighters</a></h3>
-    <div class="price">¥0 <s>¥68</s> <span class="low">史低 —</span></div>
+    <div class="price">— <s>¥68</s> <span class="low">史低 —</span></div>
     <div class="meta"><span>★94% · 2,661评</span><span class="hltb hltb-unknown">通关未知</span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
@@ -54061,7 +54040,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">STEINS;GATE ELITE</a></h3>
-    <div class="price">¥0 <s>¥310</s> <span class="low">史低 —</span></div>
+    <div class="price">— <s>¥310</s> <span class="low">史低 —</span></div>
     <div class="meta"><span>★90% · 1,600评</span><span class="hltb hltb-unknown">通关未知</span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
@@ -60214,7 +60193,7 @@ footer a{color:var(--accent)}
   </a>
   <div class="body">
     <h3><a href="https://store.steampowered.com/app/1151640/" target="_blank" rel="noopener">Horizon Zero Dawn™ Complete Edition</a></h3>
-    <div class="price">¥0 <s>¥345</s> <span class="low">史低 —</span></div>
+    <div class="price">— <s>¥345</s> <span class="low">史低 —</span></div>
     <div class="meta"><span>★87% · 96,047评</span><span class="hltb hltb-unknown">通关未知</span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="想买但等更低价">再等等</button><button class="hide-btn" type="button" data-hide title="不感兴趣">隐藏</button><button class="hide-btn" type="button" data-pref title="记住想买的版本">偏好版</button></div>
   </div>
