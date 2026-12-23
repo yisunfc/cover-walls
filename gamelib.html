@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>游戏库</title>
+<title>Game Library</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="public, max-age=3600">
@@ -129,84 +129,84 @@ body.layout-large .grid-v{grid-template-columns:repeat(2,1fr);}
 <body>
 <header>
   <div>
-    <div class="eyebrow">个人游戏记录 · 游戏库</div>
-    <h1>游戏库</h1>
-    <div class="stats" id="stats">共 716 款 · Epic 485 · Steam 231 · 170 已玩 · 13 未通关 · 546 未启动 · 累计 6,900 小时</div>
+    <div class="eyebrow">Game Records · Library</div>
+    <h1>Game Library</h1>
+    <div class="stats" id="stats">716 games · Epic 485 · Steam 231 · 170 played · 13 unfinished · 546 unplayed · 6,900 hours total</div>
   </div>
-  <div class="search"><input id="q" type="search" placeholder="搜索名称、ID / name, id…" autocomplete="off"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search name or ID…" autocomplete="off"></div>
 </header>
 <main>
 <aside id="sidebar" class="collapsed">
-  <div class="aside-header" id="sidebar-toggle" title="展开筛选" role="button" tabindex="0" aria-expanded="false" aria-controls="filter-body">
-    <h2><span>筛选</span></h2>
-    <button class="aside-toggle-btn" id="sidebar-toggle-btn" type="button" aria-label="展开筛选" tabindex="-1">▸</button>
+  <div class="aside-header" id="sidebar-toggle" title="Expand filters" role="button" tabindex="0" aria-expanded="false" aria-controls="filter-body">
+    <h2><span>Filters</span></h2>
+    <button class="aside-toggle-btn" id="sidebar-toggle-btn" type="button" aria-label="Expand filters" tabindex="-1">▸</button>
   </div>
   <div class="filter-body" id="filter-body">
     <div id="source-filter-block">
-      <h3>拥有</h3>
+      <h3>Ownership</h3>
       <div class="filter-group" data-group="source">
-        <label><input type="radio" name="source" value="" checked>全部</label>
-        <label><input type="radio" name="source" value="owned">我的</label>
-        <label><input type="radio" name="source" value="family">家庭共享</label>
+        <label><input type="radio" name="source" value="" checked>All</label>
+        <label><input type="radio" name="source" value="owned">Mine</label>
+        <label><input type="radio" name="source" value="family">Family sharing</label>
       </div>
     </div>
-    <h3>时长 (HLTB main)</h3>
+    <h3>Length (HLTB main)</h3>
     <div class="filter-group" data-group="hltb">
-      <label><input type="radio" name="hltb" value="" checked>全部</label>
+      <label><input type="radio" name="hltb" value="" checked>All</label>
       <label><input type="radio" name="hltb" value="lt10">&lt;10h</label>
       <label><input type="radio" name="hltb" value="10_30">10–30h</label>
       <label><input type="radio" name="hltb" value="30_60">30–60h</label>
       <label><input type="radio" name="hltb" value="gt60">60h+</label>
-      <label><input type="radio" name="hltb" value="none">无数据</label>
+      <label><input type="radio" name="hltb" value="none">No data</label>
     </div>
     <div id="status-block">
-      <h3>Notion 状态</h3>
+      <h3>Notion status</h3>
       <div class="filter-group" data-group="played">
-        <label><input type="radio" name="played" value="" checked>全部</label>
-        <label><input type="radio" name="played" value="yes">已玩</label>
-        <label><input type="radio" name="played" value="no">未玩 / 未启动</label>
-        <label><input type="radio" name="played" value="backlog">未通关 / ing（库存）</label>
+        <label><input type="radio" name="played" value="" checked>All</label>
+        <label><input type="radio" name="played" value="yes">Played</label>
+        <label><input type="radio" name="played" value="no">Unplayed</label>
+        <label><input type="radio" name="played" value="backlog">Unfinished / in progress</label>
       </div>
     </div>
-    <h3>类别 (Genre)</h3>
+    <h3>Genre</h3>
     <div class="filter-group hidden" data-group="genres" id="genres"></div>
-    <div class="more-toggle" id="more-genres" style="margin-bottom:12px;">展开类别筛选 ▾</div>
-    <h3>标签 (Tag)</h3>
+    <div class="more-toggle" id="more-genres" style="margin-bottom:12px;">Show genre filters ▾</div>
+    <h3>Tag</h3>
     <div class="filter-group hidden" data-group="tags" id="tags"></div>
-    <div class="more-toggle" id="more-tags">展开标签筛选 ▾</div>
-    <button class="reset" id="reset">重置筛选</button>
+    <div class="more-toggle" id="more-tags">Show tag filters ▾</div>
+    <button class="reset" id="reset">Reset filters</button>
   </div>
 </aside>
 <section class="content">
-  <div class="platform-switch" id="platform-switch" role="group" aria-label="平台切换">
+  <div class="platform-switch" id="platform-switch" role="group" aria-label="Platform">
     <button type="button" data-platform="steam" class="active" aria-pressed="true">Steam<span class="n" data-platform-count="steam"></span></button>
     <button type="button" data-platform="epic" aria-pressed="false">Epic<span class="n" data-platform-count="epic"></span></button>
-    <button type="button" data-platform="all" aria-pressed="false">全部<span class="n" data-platform-count="all"></span></button>
+    <button type="button" data-platform="all" aria-pressed="false">All<span class="n" data-platform-count="all"></span></button>
   </div>
-  <div class="quick-chips" id="quick-chips" role="group" aria-label="快捷筛选"></div>
+  <div class="quick-chips" id="quick-chips" role="group" aria-label="Quick filters"></div>
   <div class="toolbar">
     <div class="group" id="view-toggle">
-      <button data-view="grid-h" class="active">横向卡片</button>
-      <button data-view="grid-v">纵向卡片</button>
-      <button data-view="table">表格</button>
+      <button data-view="grid-h" class="active">Landscape cards</button>
+      <button data-view="grid-v">Portrait cards</button>
+      <button data-view="table">Table</button>
     </div>
-    <div class="group" id="layout-toggle" role="group" aria-label="布局">
-      <button type="button" data-layout="compact" class="active" aria-pressed="true">双列</button>
-      <button type="button" data-layout="large" aria-pressed="false">大图</button>
+    <div class="group" id="layout-toggle" role="group" aria-label="Layout">
+      <button type="button" data-layout="compact" class="active" aria-pressed="true">Compact</button>
+      <button type="button" data-layout="large" aria-pressed="false">Large</button>
     </div>
     <div class="sort-wrap">
-      <label for="sort" style="color:var(--muted);font-size:13px;">排序</label>
+      <label for="sort" style="color:var(--muted);font-size:13px;">Sort</label>
       <select id="sort">
-        <option value="acquired" selected>获取时间 (最新)</option>
-        <option value="rating">评分 (口碑/媒体)</option>
-        <option value="popularity">热度 (评测人数)</option>
-        <option value="name">名称</option>
-        <option value="hltb">HLTB 时长</option>
-        <option value="playtime">已玩时长</option>
-        <option value="year">发售年</option>
-        <option value="random">随机</option>
+        <option value="acquired" selected>Acquired (newest)</option>
+        <option value="rating">Rating</option>
+        <option value="popularity">Popularity (reviews)</option>
+        <option value="name">Name</option>
+        <option value="hltb">HLTB length</option>
+        <option value="playtime">Playtime</option>
+        <option value="year">Release year</option>
+        <option value="random">Random</option>
       </select>
-      <button id="sort-order" class="sort-order-btn" type="button" title="切换升序/降序" data-order="desc">降序 ▾</button>
+      <button id="sort-order" class="sort-order-btn" type="button" title="Toggle sort order" data-order="desc">Desc ▾</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -323,13 +323,13 @@ window.PLAYED_KNOWN = true;
   genres.forEach(([g,n])=>{gEl.insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${escape(g)}">${escape(g)} <span style="color:var(--muted)">(${n})</span></label>`);});
   const moreG = document.getElementById('more-genres');
   if(!genres.length){moreG.classList.add('hidden');}
-  moreG.addEventListener('click',()=>{gEl.classList.toggle('hidden');moreG.textContent = gEl.classList.contains('hidden')?'展开类别筛选 ▾':'收起类别筛选 ▴';});
+  moreG.addEventListener('click',()=>{gEl.classList.toggle('hidden');moreG.textContent = gEl.classList.contains('hidden')?'Show genre filters ▾':'Hide genre filters ▴';});
 
   const tEl = document.getElementById('tags');
   tags.forEach(([t,n])=>{tEl.insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${escape(t)}">${escape(t)} <span style="color:var(--muted)">(${n})</span></label>`);});
   const moreT = document.getElementById('more-tags');
   if(!tags.length){moreT.classList.add('hidden');}
-  moreT.addEventListener('click',()=>{tEl.classList.toggle('hidden');moreT.textContent = tEl.classList.contains('hidden')?'展开标签筛选 ▾':'收起标签筛选 ▴';});
+  moreT.addEventListener('click',()=>{tEl.classList.toggle('hidden');moreT.textContent = tEl.classList.contains('hidden')?'Show tag filters ▾':'Hide tag filters ▴';});
 
   // Sidebar collapse toggle
   const sidebar = document.getElementById('sidebar');
@@ -339,7 +339,7 @@ window.PLAYED_KNOWN = true;
     sidebar.classList.toggle('collapsed');
     const isCol = sidebar.classList.contains('collapsed');
     sidebarBtn.textContent = isCol ? '▸' : '◂';
-    sidebarToggle.title = isCol ? '展开筛选' : '收起筛选';
+    sidebarToggle.title = isCol ? 'Expand filters' : 'Collapse filters';
     sidebarToggle.setAttribute('aria-expanded', String(!isCol));
   }
   sidebarToggle.addEventListener('click', toggleSidebar);
@@ -366,11 +366,11 @@ window.PLAYED_KNOWN = true;
   sortOrderBtn.addEventListener('click', ()=>{
     currentSortOrder = (currentSortOrder === 'desc') ? 'asc' : 'desc';
     sortOrderBtn.setAttribute('data-order', currentSortOrder);
-    sortOrderBtn.textContent = (currentSortOrder === 'desc') ? '降序 ▾' : '升序 ▴';
+    sortOrderBtn.textContent = (currentSortOrder === 'desc') ? 'Desc ▾' : 'Asc ▴';
     render();
   });
   document.getElementById('sort').addEventListener('change', render);
-  document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input[type="radio"]').forEach(r=>{r.checked=(r.value=='')});document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);platformFilter=uniquePlats.has('steam')?'steam':([...uniquePlats][0]||'steam');syncPlatformSwitch();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}qEl.value='';q='';quickFilter='all';document.getElementById('sort').value='acquired';currentSortOrder='desc';sortOrderBtn.setAttribute('data-order','desc');sortOrderBtn.textContent='降序 ▾';document.querySelectorAll('.quick-chip').forEach(x=>{const on=x.dataset.quick==='all';x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});render();});
+  document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input[type="radio"]').forEach(r=>{r.checked=(r.value=='')});document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);platformFilter=uniquePlats.has('steam')?'steam':([...uniquePlats][0]||'steam');syncPlatformSwitch();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}qEl.value='';q='';quickFilter='all';document.getElementById('sort').value='acquired';currentSortOrder='desc';sortOrderBtn.setAttribute('data-order','desc');sortOrderBtn.textContent='Desc ▾';document.querySelectorAll('.quick-chip').forEach(x=>{const on=x.dataset.quick==='all';x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});render();});
 
   let currentView='grid-h';
   document.querySelectorAll('#view-toggle button').forEach(b=>b.addEventListener('click',()=>{
@@ -384,6 +384,10 @@ window.PLAYED_KNOWN = true;
   // Quick-filter chips: single-select, AND-composed with sidebar/search.
   const COMPLETED_STATUSES=['主线','无主线','云通关'];
   const BACKLOG_STATUSES=['未通','ing'];
+  const STATUS_LABELS={'主线':'Main Story','无主线':'No Main Story','云通关':'Cloud Completed','未通':'Unfinished','ing':'In Progress','全支线':'All Side Quests','全成就':'All Achievements','全DLC':'All DLC','全收集':'All Collectibles','隐藏结局':'Hidden Ending'};
+  const RATING_LABELS={'神作':'Masterpiece','推荐':'Recommended','有亮点':'Has Highlights','一般':'Average','不好玩':'Not Fun'};
+  const statusLabel=s=>STATUS_LABELS[s]||s;
+  const ratingLabel=r=>RATING_LABELS[r]||r;
   function hasStarted(g){return (g.playtime_minutes>0)||!!g.notion_started||!!g.started_date;}
   function isCompleted(g){return (g.notion_status||[]).some(s=>COMPLETED_STATUSES.includes(s));}
   function isBacklog(g){return !isCompleted(g)&&hasStarted(g)&&(g.notion_status||[]).some(s=>BACKLOG_STATUSES.includes(s));}
@@ -395,14 +399,14 @@ window.PLAYED_KNOWN = true;
     return best;
   }
   const QUICK_FILTERS=[
-    {id:'all',label:'全部',test:()=>true},
-    {id:'unplayed',label:'未启动',test:g=>isUnplayed(g)},
-    {id:'backlog',label:'未通关 · ing（库存）',test:g=>isBacklog(g)},
-    {id:'completed',label:'已通关',test:g=>isCompleted(g)},
-    {id:'short',label:'短流程 ≤10h',test:g=>g.hltb_main!=null&&g.hltb_main>0&&g.hltb_main<=600},
-    {id:'high',label:'高分 ≥85',test:g=>{const r=bestRating(g);return r!==null&&r>=85;}},
+    {id:'all',label:'All',test:()=>true},
+    {id:'unplayed',label:'Unplayed',test:g=>isUnplayed(g)},
+    {id:'backlog',label:'Unfinished',test:g=>isBacklog(g)},
+    {id:'completed',label:'Completed',test:g=>isCompleted(g)},
+    {id:'short',label:'Short ≤10h',test:g=>g.hltb_main!=null&&g.hltb_main>0&&g.hltb_main<=600},
+    {id:'high',label:'Top rated ≥85',test:g=>{const r=bestRating(g);return r!==null&&r>=85;}},
   ];
-  let quickFilter='all';document.getElementById('sort').value='acquired';currentSortOrder='desc';sortOrderBtn.setAttribute('data-order','desc');sortOrderBtn.textContent='降序 ▾';
+  let quickFilter='all';document.getElementById('sort').value='acquired';currentSortOrder='desc';sortOrderBtn.setAttribute('data-order','desc');sortOrderBtn.textContent='Desc ▾';
   const chipsEl=document.getElementById('quick-chips');
   QUICK_FILTERS.forEach(f=>{
     const n=L.filter(f.test).length;
@@ -508,13 +512,13 @@ window.PLAYED_KNOWN = true;
     const badges=[];
     const dispRating = getDisplayRating(g);
     if(dispRating) badges.push(`<span class="badge rating">${dispRating.text}</span>`);
-    if(g.source==='family') badges.push('<span class="badge family">家庭</span>');
-    if(isBacklog(g)) badges.push(`<span class="badge backlog">${escape((g.notion_status||[]).includes('ing')?'ing':'未通关')}</span>`);
-    else if(hasStarted(g)||isCompleted(g)) badges.push('<span class="badge played">已玩</span>');
+    if(g.source==='family') badges.push('<span class="badge family">Family</span>');
+    if(isBacklog(g)) badges.push(`<span class="badge backlog">${escape((g.notion_status||[]).includes('ing')?'In Progress':'Unfinished')}</span>`);
+    else if(hasStarted(g)||isCompleted(g)) badges.push('<span class="badge played">Played</span>');
     const sub=[];
-    if(g.playtime_minutes>0) sub.push(`已玩 ${Math.round(g.playtime_minutes/60)}h`);
+    if(g.playtime_minutes>0) sub.push(`Played ${Math.round(g.playtime_minutes/60)}h`);
     if(h!=null) sub.push(`HLTB ~${h}h`);
-    if(acqDate(g)) sub.push('获取 '+acqDate(g));
+    if(acqDate(g)) sub.push('Acquired '+acqDate(g));
     if(g.year) sub.push(g.year);
     if(g.genres.length) sub.push(escape(g.genres.slice(0,2).join(', ')));
     const dims = vertical?'width="300" height="450"':'width="460" height="215"';
@@ -534,13 +538,13 @@ window.PLAYED_KNOWN = true;
     const rows=list.map(g=>{
       const dispRating = getDisplayRating(g);
       const rStr = dispRating ? dispRating.text : '—';
-      const sourceTd = hasFamily ? `<td data-label="来源">${g.source==='family'?'家庭':'我的'}</td>` : '';
+      const sourceTd = hasFamily ? `<td data-label="Source">${g.source==='family'?'Family':'Mine'}</td>` : '';
       const extIdTd = hasSteam ? `<td data-label="External ID">${escape(g.appid)}</td>` : '';
-      return `<tr data-id="${escape(g.platform||'steam')}:${escape(g.appid)}" tabindex="0"><td data-label="名称">${escape(g.name)}</td><td data-label="评分">${rStr}</td>${extIdTd}<td data-label="年">${g.year||''}</td><td data-label="HLTB(h)">${hh(g.hltb_main)??''}</td><td data-label="已玩(h)">${Math.round((g.playtime_minutes||0)/60)}</td><td data-label="平台">${g.platform==='epic'?'Epic':'Steam'}</td>${sourceTd}<td data-label="Notion">${g.played?'✓':(g.played===false?'':'—')}</td><td data-label="商店"><a href="${g.store_url}" target="_blank" rel="noopener">${g.platform==='epic'?'Epic':'Steam'}</a></td></tr>`;
+      return `<tr data-id="${escape(g.platform||'steam')}:${escape(g.appid)}" tabindex="0"><td data-label="Name">${escape(g.name)}</td><td data-label="Rating">${rStr}</td>${extIdTd}<td data-label="Year">${g.year||''}</td><td data-label="HLTB(h)">${hh(g.hltb_main)??''}</td><td data-label="Played (h)">${Math.round((g.playtime_minutes||0)/60)}</td><td data-label="Platform">${g.platform==='epic'?'Epic':'Steam'}</td>${sourceTd}<td data-label="Notion">${g.played?'✓':(g.played===false?'':'—')}</td><td data-label="Store"><a href="${g.store_url}" target="_blank" rel="noopener">${g.platform==='epic'?'Epic':'Steam'}</a></td></tr>`;
     }).join('');
-    const sourceTh = hasFamily ? '<th>来源</th>' : '';
+    const sourceTh = hasFamily ? '<th>Source</th>' : '';
     const extIdTh = hasSteam ? '<th>External ID</th>' : '';
-    return `<div class="table-wrap" tabindex="0" role="region" aria-label="游戏库列表"><table class="tbl"><thead><tr><th>名称</th><th>评分</th>${extIdTh}<th>年</th><th>HLTB(h)</th><th>已玩(h)</th><th>平台</th>${sourceTh}<th>Notion</th><th>商店</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="Game library"><table class="tbl"><thead><tr><th>Name</th><th>Rating</th>${extIdTh}<th>Year</th><th>HLTB (h)</th><th>Played (h)</th><th>Platform</th>${sourceTh}<th>Notion</th><th>Store</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   const PAGE=60;
   let currentList=[],renderedCount=0,io=null;
@@ -623,21 +627,21 @@ window.PLAYED_KNOWN = true;
   function openDetail(g){
     const h=hh(g.hltb_main);
     const hasFamily = L.some(x=>x.source==='family');
-    const sourceHtml = hasFamily ? `<dt>来源</dt><dd>${g.source==='family'?'家庭共享':'我的'}</dd>` : '';
+    const sourceHtml = hasFamily ? `<dt>Source</dt><dd>${g.source==='family'?'Family sharing':'Mine'}</dd>` : '';
     const hasSteam = L.some(x=>x.platform==='steam');
     const extIdHtml = hasSteam ? `<dt>External ID</dt><dd><code>${escape(g.appid)}</code></dd>` : '';
     let playedText = '—';
     if(g.playtime_minutes > 0){
       const hrs = Math.round(g.playtime_minutes / 60);
-      playedText = `${hrs} h (${g.playtime_minutes} min)${g.playtime_source==='notion'?' <span style="color:var(--muted);font-size:12px;">(来自 Notion)</span>':''}`;
+      playedText = `${hrs} h (${g.playtime_minutes} min)${g.playtime_source==='notion'?' <span style="color:var(--muted);font-size:12px;">(from Notion)</span>':''}`;
     } else if(g.played){
-      playedText = '已入库 (未记录时长)';
+      playedText = 'In Notion (no hours recorded)';
     }
     const tagsCollapsed = (g.tags && g.tags.length > 8);
     const tagsHtml = (g.tags && g.tags.length)
       ? `<div>
            <div class="chips ${tagsCollapsed?'collapsed':''}" id="detail-tags">${g.tags.map(x=>`<span class="chip">${escape(x)}</span>`).join('')}</div>
-           ${tagsCollapsed?`<button type="button" class="chips-toggle" onclick="const el=document.getElementById('detail-tags');el.classList.toggle('collapsed');this.textContent=el.classList.contains('collapsed')?'展开全部标签 (${g.tags.length}) ▾':'收起标签 ▴';">展开全部标签 (${g.tags.length}) ▾</button>`:''}
+           ${tagsCollapsed?`<button type="button" class="chips-toggle" onclick="const el=document.getElementById('detail-tags');el.classList.toggle('collapsed');this.textContent=el.classList.contains('collapsed')?'Show all tags (${g.tags.length}) ▾':'Hide tags ▴';">Show all tags (${g.tags.length}) ▾</button>`:''}
          </div>`
       : '—';
     const body=`
@@ -646,25 +650,25 @@ window.PLAYED_KNOWN = true;
           <h1 id="detail-title">${escape(g.name)}</h1>
           ${g.name_en?`<div style="color:var(--muted)">${escape(g.name_en)}</div>`:''}
         </div>
-        <button type="button" class="close" aria-label="关闭详情" onclick="closeDetail()">×</button>
+        <button type="button" class="close" aria-label="Close details" onclick="closeDetail()">×</button>
       </div>
       ${(g.cover_horizontal||g.cover_vertical)?`<img src="${escape(g.cover_horizontal||g.cover_vertical)}" loading="lazy" decoding="async" alt="">`:''}
       <dl class="kv">
         ${sourceHtml}
-        <dt>评分</dt><dd>${(g.ratings&&Object.keys(g.ratings).length)?Object.entries(g.ratings).map(([k,v])=>`<span style="color:var(--accent);font-weight:600;">${k==='Steam'?'👍':(k==='Metacritic'?'★ MC':'★ '+escape(k))}: ${escape(v)}</span>`).join(' | '):'暂无评分'}</dd>
+        <dt>Ratings</dt><dd>${(g.ratings&&Object.keys(g.ratings).length)?Object.entries(g.ratings).map(([k,v])=>`<span style="color:var(--accent);font-weight:600;">${k==='Steam'?'👍':(k==='Metacritic'?'★ MC':'★ '+escape(k))}: ${escape(v)}</span>`).join(' | ') :'No ratings'}</dd>
         ${extIdHtml}
-        <dt>发售年</dt><dd>${g.year||'—'}</dd>
-        <dt>获取时间</dt><dd>${acqDate(g)||'未知'}${g.acquired_source==='first_seen'?'（首次发现）':g.acquired_source==='purchase_history'?'（购买历史）':g.acquired_source==='license'?'（许可证记录）':''}${!acqDate(g)&&g.source==='family'?'（家庭共享）':''}${!acqDate(g)&&g.acquired_at_approx?'（批量导入时间不作获取日期）':''}</dd>
-        <dt>已玩时长</dt><dd>${playedText}</dd>
-        <dt>HLTB 主线</dt><dd>${h??'—'} h</dd>
-        <dt>Notion</dt><dd>${g.played===null?'未知':(g.played?'已入库':'未入库')}</dd>
-        ${(g.notion_status&&g.notion_status.length)?`<dt>通关状态</dt><dd>${g.notion_status.map(x=>escape(x)).join(' · ')}</dd>`:''}
-        ${g.notion_rating?`<dt>我的评分</dt><dd>${escape(g.notion_rating)}</dd>`:''}
-        <dt>类别</dt><dd><div class="chips">${g.genres.map(x=>`<span class="chip">${escape(x)}</span>`).join('')||'—'}</div></dd>
-        <dt>标签</dt><dd>${tagsHtml}</dd>
+        <dt>Release year</dt><dd>${g.year||'—'}</dd>
+        <dt>Acquired</dt><dd>${acqDate(g)||'Unknown'}${g.acquired_source==='first_seen'?' (first seen)':g.acquired_source==='purchase_history'?' (purchase history)':g.acquired_source==='license'?' (license record)':''}${!acqDate(g)&&g.source==='family'?' (family sharing)':''}</dd>
+        <dt>Playtime</dt><dd>${playedText}</dd>
+        <dt>HLTB main</dt><dd>${h??'—'} h</dd>
+        <dt>Notion</dt><dd>${g.played===null?'Unknown':(g.played?'In Notion':'Not in Notion')}</dd>
+        ${(g.notion_status&&g.notion_status.length)?`<dt>Status</dt><dd>${g.notion_status.map(x=>escape(statusLabel(x))).join(' · ')}</dd>`:''}
+        ${g.notion_rating?`<dt>My rating</dt><dd>${escape(ratingLabel(g.notion_rating))}</dd>`:''}
+        <dt>Genres</dt><dd><div class="chips">${g.genres.map(x=>`<span class="chip">${escape(x)}</span>`).join('')||'—'}</div></dd>
+        <dt>Tags</dt><dd>${tagsHtml}</dd>
       </dl>
-      <a class="store" href="${g.store_url}" target="_blank" rel="noopener">${g.platform==='epic'?'在 Epic 商城打开':'在 Steam 打开'}</a>
-      ${g.platform==='epic'?`<a class="store" style="margin-left:8px;background:#313b4c;color:#fff;" href="com.epicgames.launcher://apps/${encodeURIComponent(g.appid)}?action=launch">启动 Epic 客户端</a>`:''}
+      <a class="store" href="${g.store_url}" target="_blank" rel="noopener">${g.platform==='epic'?'Open in Epic Store':'Open in Steam'}</a>
+      ${g.platform==='epic'?`<a class="store" style="margin-left:8px;background:#313b4c;color:#fff;" href="com.epicgames.launcher://apps/${encodeURIComponent(g.appid)}?action=launch">Launch in Epic</a>`:''}
     `;
     document.getElementById('detail-body').innerHTML=body;
     if (!detailDialog.open) detailDialog.showModal();
