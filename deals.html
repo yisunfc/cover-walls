@@ -39,6 +39,10 @@ h1{margin:4px 0;font-size:26px}
 .threshold input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:999px;border:2px solid #ffe6aa;background:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .threshold input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .threshold-note{color:var(--muted);font-size:10.5px}
+.threshold.range{flex:1 1 230px;max-width:330px}
+.range-row{display:flex;align-items:center;gap:8px}
+.range-row>span{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:26px;flex:0 0 auto}
+.range-row input[type=range]{flex:1;min-width:0}
 .reset{align-self:center;min-height:38px;padding:8px 18px;border-radius:12px;border:1px solid var(--border);background:rgba(19,28,41,.72);color:var(--fg);cursor:pointer;font-size:12px;font-weight:600;transition:background .16s ease,border-color .16s ease}
 .reset:hover{background:rgba(102,192,244,.14);border-color:rgba(102,192,244,.5)}
 .toolbar select{background:#17202e;color:var(--fg);border:1px solid var(--border);border-radius:11px;padding:8px 12px;min-height:36px}
@@ -153,11 +157,16 @@ footer a{color:var(--accent)}
   <div class="threshold"><label>Reviews <output id="out-reviews"></output></label>
     <input type="range" id="th-reviews" min="0" max="13" step="1" value="3">
     <span class="threshold-note">Data ≥300 reviews; lower is wishlist-only</span></div>
-  <div class="threshold"><label>Price max <output id="out-price"></output></label>
-    <input type="range" id="th-price" min="0" max="16" step="1" value="16"></div>
+  <div class="threshold range"><label>Price <output id="out-price"></output></label>
+    <div class="range-row"><span>Min</span><input type="range" id="th-price-min" min="0" max="14" step="1" value="0" aria-label="Price min"></div>
+    <div class="range-row"><span>Max</span><input type="range" id="th-price" min="0" max="16" step="1" value="10" aria-label="Price max"></div></div>
+  <div class="threshold range"><label>Hours <output id="out-hours"></output></label>
+    <div class="range-row"><span>Min</span><input type="range" id="th-hours-min" min="0" max="10" step="1" value="0" aria-label="Hours min"></div>
+    <div class="range-row"><span>Max</span><input type="range" id="th-hours-max" min="0" max="11" step="1" value="6" aria-label="Hours max"></div>
+    <span class="threshold-note">Unknown hours shown while min is 0</span></div>
   <button class="reset" id="th-reset" type="button">Reset</button>
 </section>
-<nav class="chips"><div class="filter-group" role="group" aria-label="Price low type"><span class="group-label">Low</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">New lows</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">Matched lows</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="Near/above/unknown low, hidden by default">Above low</button><span class="group-hint" id="kind-hint" hidden>No low type selected: showing new + matched</span></div><div class="filter-group" role="group" aria-label="Positive reviews"><span class="group-label">Positive</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="≥95% positive (reviews filter is separate)">Overwhelmingly Positive</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="≥80% positive (reviews filter is separate)">Very Positive</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="70–80% positive (reviews filter is separate)">Mostly Positive</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="40–70% positive (reviews filter is separate)">Mixed</button><span class="group-hint">Data ≥80% positive; Mostly/Mixed are wishlist-only</span></div><div class="filter-group price-group" role="group" aria-label="Price"><div class="price-row"><span class="group-label">Price max</span><button class="chip" type="button" data-pricecap="all" aria-pressed="true">Any</button><button class="chip" type="button" data-pricecap="10" aria-pressed="false">≤¥10</button><button class="chip" type="button" data-pricecap="20" aria-pressed="false">≤¥20</button><button class="chip" type="button" data-pricecap="50" aria-pressed="false">≤¥50</button><button class="chip" type="button" data-pricecap="100" aria-pressed="false">≤¥100</button></div><div class="price-row"><span class="group-label">Price min</span><button class="chip" type="button" data-pricefloor="0" aria-pressed="true">Any</button><button class="chip" type="button" data-pricefloor="20" aria-pressed="false">≥¥20</button><button class="chip" type="button" data-pricefloor="50" aria-pressed="false">≥¥50</button><button class="chip" type="button" data-pricefloor="100" aria-pressed="false">≥¥100</button><span class="group-hint" id="price-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="Wishlist"><span class="group-label">Wishlist</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">Wishlist</button><span class="group-hint" id="wish-above-hint">24 wishlist games above low are hidden</span></div><div class="filter-group price-group" role="group" aria-label="Completion hours"><div class="price-row"><span class="group-label">Hours max</span><button class="chip" type="button" data-hltb-cap="0" aria-pressed="true">Any</button><button class="chip" type="button" data-hltb-cap="5" aria-pressed="false">≤5h</button><button class="chip" type="button" data-hltb-cap="10" aria-pressed="false">≤10h</button><button class="chip" type="button" data-hltb-cap="20" aria-pressed="false">≤20h</button><button class="chip" type="button" data-hltb-cap="40" aria-pressed="false">≤40h</button></div><div class="price-row"><span class="group-label">Hours min</span><button class="chip" type="button" data-hltb-floor="0" aria-pressed="true">Any</button><button class="chip" type="button" data-hltb-floor="5" aria-pressed="false">≥5h</button><button class="chip" type="button" data-hltb-floor="10" aria-pressed="false">≥10h</button><button class="chip" type="button" data-hltb-floor="20" aria-pressed="false">≥20h</button><button class="chip" type="button" data-hltb-floor="40" aria-pressed="false">≥40h</button><span class="group-hint" id="hltb-range-hint" hidden></span></div></div><div class="filter-group" role="group" aria-label="Value per hour"><span class="group-label">Value</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="Value = price ÷ completion hours; lower is better">Any</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h</button><button class="chip" type="button" data-vph-cap="10" aria-pressed="false">≤¥10/h</button><button class="chip" type="button" data-vph-cap="20" aria-pressed="false">≤¥20/h</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="Also show games with unknown hours/value">Include unknown</button></div></nav>
+<nav class="chips"><div class="filter-group" role="group" aria-label="Price low type"><span class="group-label">Low</span><button class="chip" type="button" data-kind-toggle="new" aria-pressed="true">New lows</button><button class="chip" type="button" data-kind-toggle="at" aria-pressed="true">Matched lows</button><button class="chip" id="toggle-above" type="button" aria-pressed="false" title="Near/above/unknown low, hidden by default">Above low</button><span class="group-hint" id="kind-hint" hidden>No low type selected: showing new + matched</span></div><div class="filter-group" role="group" aria-label="Positive reviews"><span class="group-label">Positive</span><button class="chip" type="button" data-positive-preset="overwhelming" aria-pressed="false" title="≥95% positive (reviews filter is separate)">Overwhelmingly Positive</button><button class="chip" type="button" data-positive-preset="very" aria-pressed="false" title="≥80% positive (reviews filter is separate)">Very Positive</button><button class="chip" type="button" data-positive-preset="mostly" aria-pressed="false" title="70–80% positive (reviews filter is separate)">Mostly Positive</button><button class="chip" type="button" data-positive-preset="mixed" aria-pressed="false" title="40–70% positive (reviews filter is separate)">Mixed</button><span class="group-hint">Data ≥80% positive; Mostly/Mixed are wishlist-only</span></div><div class="filter-group" role="group" aria-label="Wishlist"><span class="group-label">Wishlist</span><button class="chip" id="toggle-wishlist" type="button" aria-pressed="false">Wishlist</button><span class="group-hint" id="wish-above-hint">24 wishlist games above low are hidden</span></div><div class="filter-group" role="group" aria-label="Value per hour"><span class="group-label">Value</span><button class="chip" type="button" data-vph-cap="0" aria-pressed="true" title="Value = price ÷ completion hours; lower is better">Any</button><button class="chip" type="button" data-vph-cap="1" aria-pressed="false">≤¥1/h</button><button class="chip" type="button" data-vph-cap="2" aria-pressed="false">≤¥2/h</button><button class="chip" type="button" data-vph-cap="5" aria-pressed="false">≤¥5/h</button><button class="chip" type="button" data-vph-cap="10" aria-pressed="false">≤¥10/h</button><button class="chip" type="button" data-vph-cap="20" aria-pressed="false">≤¥20/h</button><button class="chip" id="toggle-hltb-unknown" type="button" aria-pressed="false" title="Also show games with unknown hours/value">Include unknown</button></div></nav>
 <div class="toolbar"><label class="search">Search <input type="search" id="search" placeholder="Game name / appid" autocomplete="off" enterkeyhint="search"></label>
 <label>Sort <select id="sort">
   <option value="low">Low first</option>
@@ -91463,6 +91472,16 @@ const REVIEW_STEPS=[0,100,300,500,750,1000,1500,2000,3000,5000,7500,10000,20000,
 // steps of this same slider (one price layer, two granularities).
 const PRICE_STEPS=[5,10,15,20,25,30,40,50,65,80,100,125,150,200,250,300,Infinity];
 const PRICE_CAPS=['all','10','20','50','100'];
+// Price/Hours are single range selectors (min+max sliders,
+// 2026-12-25 David: 分档按钮去掉,自选区间). Defaults are the
+// common range by data distribution: price ¥0-100 (~96% of
+// cards, p95 ¥97) and hours 0-50h (~96% of known, p95 45h).
+// Max slider top step = Any. Unknown hours pass while the
+// hours min is 0 (a default cap must not hide them); a min
+// above 0 or a value cap excludes them unless Include unknown.
+const PRICE_MIN_STEPS=[0,5,10,15,20,25,30,40,50,65,80,100,125,150,200];
+const HOURS_MIN_STEPS=[0,2,5,10,15,20,30,40,50,75,100];
+const HOURS_MAX_STEPS=[5,10,15,20,30,40,50,75,100,150,200,Infinity];
 // 好评 tiers (Steam 好评率口径): 好评如潮/特别好评 are lower
 // bounds (cap:null, 好评如潮 ⊂ 特别好评); 多半好评/褒贬不一 are
 // intervals with an exclusive cap. Data layer is 好评≥80%, so
@@ -91473,7 +91492,7 @@ const PRICE_CAPS=['all','10','20','50','100'];
 const POSITIVE_PRESETS={overwhelming:{label:'Overwhelmingly Positive',positive:95,cap:null},very:{label:'Very Positive',positive:80,cap:null},mostly:{label:'Mostly Positive',positive:70,cap:80},mixed:{label:'Mixed',positive:40,cap:70}};
 const LOW_ORDER={new:0,at:1,near:2,above:3,unknown:4};
 let sortKey='low',sortDir=-1;
-const DEFAULTS={discount:10,positive:85,reviews:500};
+const DEFAULTS={discount:10,positive:85,reviews:500,price:100,priceFloor:0,hltbFloor:0,hltbCap:50};
 let kindNew=true,kindAt=true;
 let kindAbove=false; // 高于史低 (near/above/unknown), off by default
 let priceCap='all';
@@ -91484,7 +91503,7 @@ let wishlistOnly=false;
 // [hltbFloor, hltbCap], 0 = 不限 each end. 性价比 cap is a
 // separate group; the two intersect. Unknown hours
 // (data-hltb=0) fail an active condition unless 含未知.
-let hltbCap=0, hltbFloor=0;
+let hltbCap=50, hltbFloor=0; // default range 0-50h, max=Infinity is Any
 let vphCap=0; // 0 = 不限, else ¥/h ceiling
 let hltbUnknown=false;
 let searchQuery='';
@@ -91655,23 +91674,27 @@ function setCardState(c,state){
   if(state==='waiting')waiting[id]={price:parseFloat(c.dataset.price||'0'),ts:Date.now(),name:cardBaseName(c)};
   saveHidden(); saveWaiting();
 }
-const els={discount:document.getElementById('th-discount'),positive:document.getElementById('th-positive'),reviews:document.getElementById('th-reviews'),price:document.getElementById('th-price')};
+const els={discount:document.getElementById('th-discount'),positive:document.getElementById('th-positive'),reviews:document.getElementById('th-reviews'),price:document.getElementById('th-price'),priceMin:document.getElementById('th-price-min'),hoursMin:document.getElementById('th-hours-min'),hoursMax:document.getElementById('th-hours-max')};
 function thresholds(){
-  return {discount:+els.discount.value,positive:+els.positive.value,reviews:REVIEW_STEPS[+els.reviews.value],price:PRICE_STEPS[+els.price.value]};
+  priceFloor=PRICE_MIN_STEPS[+els.priceMin.value]??0;
+  hltbFloor=HOURS_MIN_STEPS[+els.hoursMin.value]??0;
+  hltbCap=HOURS_MAX_STEPS[+els.hoursMax.value]??Infinity;
+  return {discount:+els.discount.value,positive:+els.positive.value,reviews:REVIEW_STEPS[+els.reviews.value],price:PRICE_STEPS[+els.price.value],priceFloor,hltbFloor,hltbCap};
 }
 function syncOutputs(){
   const t=thresholds();
   document.getElementById('out-discount').textContent='≥'+t.discount+'%';
   document.getElementById('out-positive').textContent='≥'+t.positive+'%'+(positiveCap?' and <'+positiveCap+'%':'');
   document.getElementById('out-reviews').textContent='≥'+t.reviews.toLocaleString();
-  document.getElementById('out-price').textContent=isFinite(t.price)?'≤¥'+t.price:'Any';
+  document.getElementById('out-price').textContent='¥'+t.priceFloor+' – '+(isFinite(t.price)?'¥'+t.price:'Any');
+  document.getElementById('out-hours').textContent=t.hltbFloor+' – '+(isFinite(t.hltbCap)?t.hltbCap+'h':'Any');
 }
 function writeHash(){
   const t=thresholds();
   const kinds=(kindNew&&kindAt)?'new,at':kindNew?'new':kindAt?'at':'none';
   // pmax/pfloor only when set, so default/legacy-shaped hashes
   // stay byte-identical to before these layers existed.
-  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+(positiveCap?'&pmax='+positiveCap:'')+'&kinds='+kinds+'&above='+(kindAbove?'1':'0')+'&pcap='+priceCap+(priceFloor?'&pfloor='+priceFloor:'')+(wishlistOnly?'&wish=1':'')+(hltbCap?'&hcap='+hltbCap:'')+(hltbFloor?'&hfloor='+hltbFloor:'')+(vphCap?'&vph='+vphCap:'')+(hltbUnknown?'&hunk=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
+  history.replaceState(null,'','#d='+t.discount+'&p='+t.positive+'&r='+t.reviews+(positiveCap?'&pmax='+positiveCap:'')+'&kinds='+kinds+'&above='+(kindAbove?'1':'0')+'&pcap='+priceCap+(priceFloor?'&pfloor='+priceFloor:'')+(wishlistOnly?'&wish=1':'')+'&hcap='+(isFinite(hltbCap)?hltbCap:'')+(hltbFloor?'&hfloor='+hltbFloor:'')+(vphCap?'&vph='+vphCap:'')+(hltbUnknown?'&hunk=1':'')+'&price='+(isFinite(t.price)?t.price:'')+'&sort='+sortKey+'&dir='+(sortDir<0?'desc':'asc')+(view!=='main'?'&view='+view:'')+(searchQuery?'&q='+encodeURIComponent(searchQuery):''));
 }
 // Filter-result toast (replaces the per-tier counts): a user
 // filter change announces how many games are now shown, once.
@@ -91730,8 +91753,9 @@ function apply(announce){
     // pass an active row only with 含未知 on.
     const hours=parseFloat(c.dataset.hltb||'0');
     const vph=parseFloat(c.dataset.vph||'0');
-    const hCapOk=c=>!c||(hours>0&&hours<=c)||(hltbUnknown&&!hours);
-    const hFloorOk=f=>!f||(hours>0&&hours>=f)||(hltbUnknown&&!hours);
+    const unkHours=hltbUnknown||!hltbFloor;
+    const hCapOk=c=>!isFinite(c)||(hours>0&&hours<=c)||(unkHours&&!hours);
+    const hFloorOk=f=>!f||(hours>0&&hours>=f)||(unkHours&&!hours);
     const capOk=cap=>vph>0&&vph<=cap;
     const inBucket=hCapOk(hltbCap)&&hFloorOk(hltbFloor);
     const inVph=!vphCap||capOk(vphCap)||(hltbUnknown&&!vph);
@@ -91767,22 +91791,7 @@ function apply(announce){
   const wah=document.getElementById('wish-above-hint');
   wah.hidden=!wishAbove;
   wah.textContent=wishAbove+' wishlist games above low are hidden';
-document.querySelectorAll('[data-pricecap]').forEach(b=>{
-    const key=b.dataset.pricecap;
-    b.textContent=key==='all'?'Any':'≤¥'+key;
-    b.classList.toggle('active',key===priceCap);
-    b.setAttribute('aria-pressed',key===priceCap?'true':'false');
-  });
-  document.querySelectorAll('[data-pricefloor]').forEach(b=>{
-    const key=b.dataset.pricefloor;
-    b.textContent=key==='0'?'Any':'≥¥'+key;
-    b.classList.toggle('active',+key===priceFloor);
-    b.setAttribute('aria-pressed',+key===priceFloor?'true':'false');
-  });
-  const prh=document.getElementById('price-range-hint');
-  const rangeEmpty=priceFloor>0&&isFinite(t.price)&&priceFloor>t.price;
-  prh.hidden=!rangeEmpty;
-  if(rangeEmpty)prh.textContent='Min ¥'+priceFloor+' is above max ¥'+t.price+'; empty range';
+const rangeEmpty=priceFloor>0&&isFinite(t.price)&&priceFloor>t.price;
   document.querySelectorAll('[data-positive-preset]').forEach(b=>{
     const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
     const on=t.positive===preset.positive&&positiveCap===preset.cap;
@@ -91794,22 +91803,7 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
   wb.textContent='Wishlist';
   wb.classList.toggle('active',wishlistOnly);
   wb.setAttribute('aria-pressed',wishlistOnly?'true':'false');
-  document.querySelectorAll('[data-hltb-cap]').forEach(b=>{
-    const key=b.dataset.hltbCap;
-    b.textContent=key==='0'?'Any':'≤'+key+'h';
-    b.classList.toggle('active',+key===hltbCap);
-    b.setAttribute('aria-pressed',+key===hltbCap?'true':'false');
-  });
-  document.querySelectorAll('[data-hltb-floor]').forEach(b=>{
-    const key=b.dataset.hltbFloor;
-    b.textContent=key==='0'?'Any':'≥'+key+'h';
-    b.classList.toggle('active',+key===hltbFloor);
-    b.setAttribute('aria-pressed',+key===hltbFloor?'true':'false');
-  });
-  const hrh=document.getElementById('hltb-range-hint');
-  const hRangeEmpty=hltbFloor>0&&hltbCap>0&&hltbFloor>hltbCap;
-  hrh.hidden=!hRangeEmpty;
-  if(hRangeEmpty)hrh.textContent='Min '+hltbFloor+'h is above max '+hltbCap+'h; empty range';
+  const hRangeEmpty=hltbFloor>0&&isFinite(hltbCap)&&hltbFloor>hltbCap;
   document.querySelectorAll('[data-vph-cap]').forEach(b=>{
     const key=b.dataset.vphCap;
     b.textContent=key==='0'?'Any':'≤¥'+key+'/h';
@@ -91873,11 +91867,28 @@ document.querySelectorAll('[data-pricecap]').forEach(b=>{
   });
 }
 function setThresholds(t){
-  els.discount.value=t.discount; els.positive.value=t.positive;
-  let idx=REVIEW_STEPS.findIndex(v=>v>=t.reviews); if(idx<0)idx=REVIEW_STEPS.length-1;
-  els.reviews.value=idx;
-  let pidx=PRICE_STEPS.findIndex(v=>v>=(t.price??Infinity)); if(pidx<0)pidx=PRICE_STEPS.length-1;
-  els.price.value=pidx;
+  if(t.discount!==undefined)els.discount.value=t.discount;
+  if(t.positive!==undefined)els.positive.value=t.positive;
+  if(t.reviews!==undefined){
+    let idx=REVIEW_STEPS.findIndex(v=>v>=t.reviews); if(idx<0)idx=REVIEW_STEPS.length-1;
+    els.reviews.value=idx;
+  }
+  if(t.price!==undefined){
+    let pidx=PRICE_STEPS.findIndex(v=>v>=t.price); if(pidx<0)pidx=PRICE_STEPS.length-1;
+    els.price.value=pidx;
+  }
+  if(t.priceFloor!==undefined){
+    let i=PRICE_MIN_STEPS.findIndex(v=>v>=t.priceFloor); if(i<0)i=PRICE_MIN_STEPS.length-1;
+    els.priceMin.value=i;
+  }
+  if(t.hltbFloor!==undefined){
+    let i=HOURS_MIN_STEPS.findIndex(v=>v>=t.hltbFloor); if(i<0)i=HOURS_MIN_STEPS.length-1;
+    els.hoursMin.value=i;
+  }
+  if(t.hltbCap!==undefined){
+    let i=HOURS_MAX_STEPS.findIndex(v=>v>=t.hltbCap); if(i<0)i=HOURS_MAX_STEPS.length-1;
+    els.hoursMax.value=i;
+  }
 }
 function sortCards(){
   // Direction semantics: sortDir<0 is 降序 — numeric keys largest
@@ -91950,12 +91961,14 @@ function sortCards(){
   // 时长 interval; legacy hltb=le10|mid|ge30 links map onto it
   // (mid was 10–30h, boundaries now inclusive).
   if(h.has('hcap')||h.has('hfloor')){
-    const hc=+h.get('hcap'),hf=+h.get('hfloor');
-    if(isFinite(hc)&&hc>0)hltbCap=hc;
+    const hc=h.get('hcap')?+h.get('hcap'):Infinity,hf=+h.get('hfloor');
+    hltbCap=isFinite(hc)&&hc>0?hc:Infinity;
     if(isFinite(hf)&&hf>0)hltbFloor=hf;
   }else if(h.get('hltb')==='le10')hltbCap=10;
   else if(h.get('hltb')==='mid'){hltbFloor=10;hltbCap=30;}
-  else if(h.get('hltb')==='ge30')hltbFloor=30;
+  else if(h.get('hltb')==='ge30'){hltbFloor=30;hltbCap=Infinity;}
+  else if(location.hash.length>1)hltbCap=Infinity; // legacy hash: no cap
+  setThresholds({priceFloor,hltbFloor,hltbCap});
   if(['1','2','5','10','20'].includes(h.get('vph')))vphCap=+h.get('vph');
   if(h.get('hunk')==='1')hltbUnknown=true;
   if(h.get('dir')==='asc')sortDir=1;
@@ -91964,8 +91977,9 @@ function sortCards(){
   if(['waiting','hidden'].includes(h.get('view')))view=h.get('view');
   // Price layer restore: explicit fine price wins; else preset cap
   // (incl. legacy chip=le50/le100) drives the same slider.
-  if(h.get('price')){const t=thresholds();t.price=+h.get('price');setThresholds(t);}
-  else if(priceCap!=='all'){const t=thresholds();t.price=+priceCap;setThresholds(t);}
+  if(h.has('price'))setThresholds({price:h.get('price')?+h.get('price'):Infinity});
+  else if(priceCap!=='all')setThresholds({price:+priceCap});
+  else if(location.hash.length>1)setThresholds({price:Infinity}); // legacy: Any
   document.getElementById('sort').value=sortKey;
 })();
 // Manual 好评 slider move drops the interval cap (the slider is
@@ -91973,7 +91987,21 @@ function sortCards(){
 // Programmatic preset clicks set .value without firing input, so
 // their cap survives. Other sliders leave the cap alone; preset
 // highlight is derived, so any manual move clears it.
-Object.values(els).forEach(el=>el.addEventListener('input',()=>{if(el===els.positive)positiveCap=null;apply(true);writeHash();}));
+Object.values(els).forEach(el=>el.addEventListener('input',()=>{
+  if(el===els.positive)positiveCap=null;
+  // Range clamp: dragging one end past the other pulls the
+  // other end along instead of producing an empty interval.
+  const t=thresholds();
+  if(el===els.priceMin&&isFinite(t.price)&&t.priceFloor>t.price)
+    setThresholds({price:t.priceFloor});
+  if(el===els.price&&isFinite(t.price)&&t.price<t.priceFloor)
+    setThresholds({priceFloor:t.price});
+  if(el===els.hoursMin&&isFinite(t.hltbCap)&&t.hltbFloor>t.hltbCap)
+    setThresholds({hltbCap:t.hltbFloor});
+  if(el===els.hoursMax&&isFinite(t.hltbCap)&&t.hltbCap<t.hltbFloor)
+    setThresholds({hltbFloor:t.hltbCap});
+  apply(true);writeHash();
+}));
 // Debounced: apply() walks 3500+ cards, so wait for a typing pause
 // instead of refiltering on every keystroke.
 let searchTimer=null;
@@ -91981,21 +92009,12 @@ document.getElementById('search').addEventListener('input',e=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(()=>{searchQuery=e.target.value;apply(true);writeHash();},150);
 });
-document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;kindAbove=false;priceCap='all';priceFloor=0;positiveCap=null;wishlistOnly=false;hltbCap=0;hltbFloor=0;vphCap=0;hltbUnknown=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply(true);writeHash();});
+document.getElementById('th-reset').addEventListener('click',()=>{kindNew=true;kindAt=true;kindAbove=false;priceCap='custom';priceFloor=0;positiveCap=null;wishlistOnly=false;hltbCap=50;hltbFloor=0;vphCap=0;hltbUnknown=false;searchQuery='';clearTimeout(searchTimer);document.getElementById('search').value='';sortKey='low';sortDir=-1;document.getElementById('sort').value='low';setThresholds(DEFAULTS);sortCards();apply(true);writeHash();});
 document.querySelectorAll('[data-kind-toggle]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.kindToggle==='new')kindNew=!kindNew; else kindAt=!kindAt;
   apply(true); writeHash();
 }));
 document.getElementById('toggle-above').addEventListener('click',()=>{kindAbove=!kindAbove;apply(true);writeHash();});
-document.querySelectorAll('[data-pricecap]').forEach(b=>b.addEventListener('click',()=>{
-  const t=thresholds();
-  t.price=b.dataset.pricecap==='all'?Infinity:+b.dataset.pricecap;
-  setThresholds(t); apply(true); writeHash();
-}));
-document.querySelectorAll('[data-pricefloor]').forEach(b=>b.addEventListener('click',()=>{
-  priceFloor=+b.dataset.pricefloor;
-  apply(true); writeHash();
-}));
 document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListener('click',()=>{
   const preset=POSITIVE_PRESETS[b.dataset.positivePreset];
   const t=thresholds();
@@ -92007,8 +92026,6 @@ document.querySelectorAll('[data-positive-preset]').forEach(b=>b.addEventListene
   setThresholds(t); apply(true); writeHash();
 }));
 document.getElementById('toggle-wishlist').addEventListener('click',()=>{wishlistOnly=!wishlistOnly;apply(true);writeHash();});
-document.querySelectorAll('[data-hltb-cap]').forEach(b=>b.addEventListener('click',()=>{hltbCap=+b.dataset.hltbCap;apply(true);writeHash();}));
-document.querySelectorAll('[data-hltb-floor]').forEach(b=>b.addEventListener('click',()=>{hltbFloor=+b.dataset.hltbFloor;apply(true);writeHash();}));
 document.querySelectorAll('[data-vph-cap]').forEach(b=>b.addEventListener('click',()=>{vphCap=+b.dataset.vphCap;apply(true);writeHash();}));
 document.getElementById('toggle-hltb-unknown').addEventListener('click',()=>{hltbUnknown=!hltbUnknown;apply(true);writeHash();});
 // Changing sort scrolls back to the top: staying mid-list after a
