@@ -6,6 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <style>
+.site-nav{display:flex;gap:4px;flex-wrap:wrap;
+  align-items:center;padding:8px 14px;font-size:13px;line-height:1.4;
+  background:rgba(127,127,127,.14);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(127,127,127,.35)}
+.site-nav a{color:inherit;text-decoration:none;font-weight:600;opacity:.72;
+  padding:5px 11px;border-radius:999px;white-space:nowrap}
+.site-nav a:hover{opacity:1;background:rgba(127,127,127,.22)}
+.site-nav a.is-current{opacity:1;background:rgba(127,127,127,.34)}
+@media (max-width:560px){.site-nav{padding:6px 8px;font-size:12.5px;gap:2px}
+  .site-nav a{padding:5px 8px}}
 :root{color-scheme:dark;--bg:#0d1117;--panel:rgba(23,32,46,.72);--fg:#e6edf3;--muted:#8fa0b8;--gold:#d4a94e;--accent:#66c0f4;--border:#253247}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(212,169,78,.14),transparent),radial-gradient(800px 500px at 0% 0%,rgba(102,192,244,.12),transparent),var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -144,6 +154,7 @@ footer a{color:var(--accent)}
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Site"><a href="index.html">Home</a><a href="completed.html">Completed</a><a href="gamelib.html">Library</a><a class="is-current" aria-current="page" href="deals.html">Deals</a><a href="spending.html">Spending</a><a href="movies.html">Movies</a></nav>
 <header>
   <h1>Steam Price Lows</h1>
   <div class="stats">2026-12-28 01:00 · 58 games · new lows 13 · matched lows 45</div>
@@ -13974,10 +13985,10 @@ while avoiding abyssal zombies and traps at school."
   </button>
   <div class="body">
     <h3><button class="title-btn" type="button" data-expand aria-haspopup="dialog">东方红魔乡：新典　～ the Embodiment of Scarlet Devil.</button></h3>
-    <div class="price">¥0 <s>¥69</s> <span class="low">Low —</span></div>
+    <div class="price">— <s>¥69</s> <span class="low">Low —</span></div>
     <div class="meta"><span>★98% · 6,459 reviews <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">· SteamDB</a></span><span class="hltb" title="HLTB completion time; value = price ÷ hours">1.7h <small class="hltb-src">HLTB</small></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="Wait for a lower price">Wait</button><button class="hide-btn" type="button" data-hide title="Not interested">Hide</button><button class="hide-btn" type="button" data-pref title="Preferred edition">Edition</button></div>
-    <div class="details" id="details-4659620" hidden><dl><div><dt>Genre</dt><dd>弹幕射击 · 清版射击 · 女性主角 · 低容错 · 好评原声音轨 · 信仰 · 单人 · 动作</dd></div><div><dt>Price</dt><dd>¥0 · was ¥69 · -20%</dd></div><div><dt>Low</dt><dd>New low · ¥0 · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB</a></dd></div><div><dt>Reviews</dt><dd>★98% · 6,459 reviews</dd></div><div><dt>Hours</dt><dd>1.7h HLTB</dd></div><div><dt>Developer</dt><dd>上海アリス幻樂団, 上海アリスReprise</dd></div><div><dt>Steam</dt><dd>App 4659620 · Touhou Koumakyou: New Classic - the Embodiment of Scarlet Devil</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/4659620/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
+    <div class="details" id="details-4659620" hidden><dl><div><dt>Genre</dt><dd>弹幕射击 · 清版射击 · 女性主角 · 低容错 · 好评原声音轨 · 信仰 · 单人 · 动作</dd></div><div><dt>Price</dt><dd>— · was ¥69 · -20%</dd></div><div><dt>Low</dt><dd>New low · — · <a href="https://steamdb.info/sales/" target="_blank" rel="noopener">SteamDB</a></dd></div><div><dt>Reviews</dt><dd>★98% · 6,459 reviews</dd></div><div><dt>Hours</dt><dd>1.7h HLTB</dd></div><div><dt>Developer</dt><dd>上海アリス幻樂団, 上海アリスReprise</dd></div><div><dt>Steam</dt><dd>App 4659620 · Touhou Koumakyou: New Classic - the Embodiment of Scarlet Devil</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/4659620/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
   </div>
 </article><article class="card" data-appid="5133900" data-search="can em all can em all 5133900" data-kind="new" data-std-kind="new" data-price="23.2" data-std-price="23.2"
   data-discount="20" data-std-discount="20" data-reviews="5615"
@@ -55338,10 +55349,10 @@ One Piece Burning Blood is a dynamic and colourful new fighting game featuring t
   </button>
   <div class="body">
     <h3><button class="title-btn" type="button" data-expand aria-haspopup="dialog">Freedom Fighters</button></h3>
-    <div class="price">¥0 <s>¥68</s> <span class="low">Low —</span></div>
+    <div class="price">— <s>¥68</s> <span class="low">Low —</span></div>
     <div class="meta"><span>★94% · 2,661 reviews</span><span class="hltb" title="HLTB completion time; value = price ÷ hours">7.7h <small class="hltb-src">HLTB</small></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="Wait for a lower price">Wait</button><button class="hide-btn" type="button" data-hide title="Not interested">Hide</button><button class="hide-btn" type="button" data-pref title="Preferred edition">Edition</button></div>
-    <div class="details" id="details-1347780" hidden><dl><div><dt>Genre</dt><dd>动作 · 第三人称射击 · 射击 · 冷战 · 单人 · 3D · 经典 · 战斗</dd></div><div><dt>Price</dt><dd>¥0 · was ¥68 · -90%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★94% · 2,661 reviews</dd></div><div><dt>Hours</dt><dd>7.7h HLTB</dd></div><div><dt>Developer</dt><dd>IO Interactive A/S</dd></div><div><dt>Steam</dt><dd>App 1347780</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/1347780/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
+    <div class="details" id="details-1347780" hidden><dl><div><dt>Genre</dt><dd>动作 · 第三人称射击 · 射击 · 冷战 · 单人 · 3D · 经典 · 战斗</dd></div><div><dt>Price</dt><dd>— · was ¥68 · -90%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★94% · 2,661 reviews</dd></div><div><dt>Hours</dt><dd>7.7h HLTB</dd></div><div><dt>Developer</dt><dd>IO Interactive A/S</dd></div><div><dt>Steam</dt><dd>App 1347780</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/1347780/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
   </div>
 </article><article class="card" data-appid="353640" data-search="train valley train valley 353640" data-kind="above" data-std-kind="above" data-price="3.6" data-std-price="3.6"
   data-discount="90" data-std-discount="90" data-reviews="2639"
@@ -67706,10 +67717,10 @@ DUEL STANDBY !"
   </button>
   <div class="body">
     <h3><button class="title-btn" type="button" data-expand aria-haspopup="dialog">STEINS;GATE ELITE</button></h3>
-    <div class="price">¥0 <s>¥310</s> <span class="low">Low —</span></div>
+    <div class="price">— <s>¥310</s> <span class="low">Low —</span></div>
     <div class="meta"><span>★90% · 1,600 reviews</span><span class="hltb" title="HLTB completion time; value = price ÷ hours">24.5h <small class="hltb-src">HLTB</small></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="Wait for a lower price">Wait</button><button class="hide-btn" type="button" data-hide title="Not interested">Hide</button><button class="hide-btn" type="button" data-pref title="Preferred edition">Edition</button></div>
-    <div class="details" id="details-819030" hidden><dl><div><dt>Genre</dt><dd>视觉小说 · 动漫 · 时空旅行 · 科幻 · 剧情丰富 · 冒险 · 好评原声音轨 · 单人</dd></div><div><dt>Price</dt><dd>¥0 · was ¥310 · -75%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★90% · 1,600 reviews</dd></div><div><dt>Hours</dt><dd>24.5h HLTB</dd></div><div><dt>Developer</dt><dd>MAGES. Inc.</dd></div><div><dt>Steam</dt><dd>App 819030</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
+    <div class="details" id="details-819030" hidden><dl><div><dt>Genre</dt><dd>视觉小说 · 动漫 · 时空旅行 · 科幻 · 剧情丰富 · 冒险 · 好评原声音轨 · 单人</dd></div><div><dt>Price</dt><dd>— · was ¥310 · -75%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★90% · 1,600 reviews</dd></div><div><dt>Hours</dt><dd>24.5h HLTB</dd></div><div><dt>Developer</dt><dd>MAGES. Inc.</dd></div><div><dt>Steam</dt><dd>App 819030</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/819030/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
   </div>
 </article><article class="card" data-appid="1233070" data-search="海天岛传说 isles of sea and sky 1233070" data-kind="above" data-std-kind="above" data-price="12.0" data-std-price="12.0"
   data-discount="75" data-std-discount="75" data-reviews="1586"
@@ -76062,10 +76073,10 @@ Choose your path through a branching narrative so dense that you&#x27;ll see les
   </button>
   <div class="body">
     <h3><button class="title-btn" type="button" data-expand aria-haspopup="dialog">Horizon Zero Dawn™ Complete Edition</button></h3>
-    <div class="price">¥0 <s>¥345</s> <span class="low">Low —</span></div>
+    <div class="price">— <s>¥345</s> <span class="low">Low —</span></div>
     <div class="meta"><span>★87% · 96,047 reviews</span><span class="hltb" title="HLTB completion time; value = price ÷ hours">28.9h <small class="hltb-src">HLTB</small></span></div>
     <div class="actions"><button class="hide-btn" type="button" data-wait title="Wait for a lower price">Wait</button><button class="hide-btn" type="button" data-hide title="Not interested">Hide</button><button class="hide-btn" type="button" data-pref title="Preferred edition">Edition</button></div>
-    <div class="details" id="details-1151640" hidden><dl><div><dt>Genre</dt><dd>开放世界 · 冒险 · 女性主角 · 单人 · 剧情丰富 · 角色扮演 · 动作 · 后末日</dd></div><div><dt>Price</dt><dd>¥0 · was ¥345 · -50%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★87% · 96,047 reviews</dd></div><div><dt>Hours</dt><dd>28.9h HLTB</dd></div><div><dt>Developer</dt><dd>Guerrilla</dd></div><div><dt>Steam</dt><dd>App 1151640</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/1151640/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
+    <div class="details" id="details-1151640" hidden><dl><div><dt>Genre</dt><dd>开放世界 · 冒险 · 女性主角 · 单人 · 剧情丰富 · 角色扮演 · 动作 · 后末日</dd></div><div><dt>Price</dt><dd>— · was ¥345 · -50%</dd></div><div><dt>Low</dt><dd>Above low · —</dd></div><div><dt>Reviews</dt><dd>★87% · 96,047 reviews</dd></div><div><dt>Hours</dt><dd>28.9h HLTB</dd></div><div><dt>Developer</dt><dd>Guerrilla</dd></div><div><dt>Steam</dt><dd>App 1151640</dd></div></dl><a class="steam-btn" href="https://store.steampowered.com/app/1151640/" target="_blank" rel="noopener">Open in Steam ↗</a></div>
   </div>
 </article><article class="card" data-appid="1454400" data-search="cookie clicker cookie clicker 1454400" data-kind="above" data-std-kind="above" data-price="11.0" data-std-price="11.0"
   data-discount="50" data-std-discount="50" data-reviews="89766"
